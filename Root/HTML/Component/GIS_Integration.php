@@ -20,6 +20,7 @@
 			<div class='gis-guide-card'><strong>Your GIS keeps</strong><span>The original geometry, feature ID, attributes, coordinate reference system, and business rules.</span></div>
 		</div>
 		<p class='gis-guide-note'>The grid spacing is about 2 m. Rounding to the nearest grid point can shift a decoded location by up to about 1 m north/south and 1 m east/west, or about 1.4 m horizontally in the worst case (half the cell diagonal). This rounding error is additional to any error in the source geometry, GNSS, or survey measurements. Keep the original GIS coordinates when finer precision is required.</p>
+		<p class='gis-guide-note'><strong>Coordinate precision (decimal degrees):</strong> a 2 m grid step corresponds to about 0.000018&deg; of latitude (0.065 arcseconds), with up to about &plusmn;0.000009&deg; (0.032 arcseconds) of latitude rounding error. At latitude &phi;, the longitude step is approximately 0.000018&deg; / cos(&phi;), with half that step as the rounding bound. This is metre-level spatial resolution, broadly comparable to five decimal places in decimal degrees near the equator. Decimal places describe coordinate precision, not positional accuracy; additional displayed digits do not recover detail lost to the grid. Retain the original coordinates at their supplied precision.</p>
 	</section>
 
 	<section class='gis-guide-section'>
