@@ -80,6 +80,6 @@ point = wolo.decode(code, reference)</code></pre>
 	</section>
 
 	<footer class='gis-guide-footer'>
-		<p>More background: <a href='/paper' data-target='paper' class='content-link XURL'>Wolo's technical paper</a> and the <a href='https://wcodes.org/wordlist' target='_blank' rel='noopener'>Wolo word list</a>.</p>
+		<p>More background: <a href='/paper' data-target='paper' class='content-link XURL'>Wolo Code's technical paper</a> and the <a href='https://wcodes.org/wordlist' target='_blank' rel='noopener'>Wolo Code word list</a>.</p>
 	</footer>
 </div>
