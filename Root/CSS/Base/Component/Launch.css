@@ -1,0 +1,116 @@
+#message > .launch-page,
+html[data-layout="wide"] #message > .launch-page {
+	box-sizing: border-box;
+	width: min(100%, 920px);
+	margin: 0 auto;
+	padding: 0 12px 2rem;
+}
+
+.launch-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	align-items: center;
+	overflow: hidden;
+	border: 1px solid #4a788c;
+	border-radius: 16px;
+	background: #203951;
+	color: #eef9fb;
+}
+
+.launch-art {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.launch-intro {
+	display: grid;
+	justify-items: start;
+	gap: .9rem;
+	padding: clamp(1rem, 3vw, 2rem);
+}
+
+#message .launch-intro h2 {
+	margin: 0;
+	padding: 0;
+	color: #f2fafb !important;
+	font-size: clamp(1.75rem, 4vw, 2.75rem);
+	line-height: 1.12;
+}
+
+#message .launch-intro p {
+	margin: 0;
+	padding: 0;
+	color: #cfe3e9;
+	line-height: 1.5;
+}
+
+.launch-wcode {
+	display: inline-flex;
+	align-items: center;
+	gap: .25em;
+	vertical-align: baseline;
+	font-family: ui-monospace, Consolas, monospace !important;
+	font-size: .88em;
+	white-space: nowrap;
+}
+
+#message .launch-intro .launch-wcode {
+	color: #eef9fb;
+}
+
+.launch-word {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 4rem;
+	padding: .15em 0;
+	border-radius: 2px;
+	background: rgb(86 180 209 / 15%);
+	text-align: center;
+}
+
+#message .launch-app-link {
+	display: inline-flex;
+	gap: .5em;
+	align-items: center;
+	color: #bde9f4 !important;
+	font-weight: 650;
+}
+
+.launch-body {
+	max-width: 70ch;
+	margin: 1.75rem auto 0;
+	line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+	#main-wrapper:has(:is(.launch-page, .paper-container)) {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+	}
+
+	#canvas-wrapper:has(:is(.launch-page, .paper-container)) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#canvas-wrapper:has(.launch-page) #title-container {
+		max-height: none;
+	}
+
+	#canvas-wrapper:has(.launch-page) #title {
+		font-size: 1.35rem;
+		white-space: normal;
+	}
+
+	.launch-hero {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.launch-art {
+		height: auto;
+		aspect-ratio: 16 / 8;
+		object-fit: cover;
+	}
+}
