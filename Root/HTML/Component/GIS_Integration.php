@@ -6,7 +6,7 @@
 		<p class='gis-guide-lead'>Give locations in your GIS a shareable Wolo Code: a city or regional reference and three everyday words. Try a coordinate lookup in the Wolo web app, or contact us to discuss an SDK integration for your platform. Your GIS remains the system of record for geometry, attributes, and spatial analysis.</p>
 		<div class='gis-guide-actions'>
 			<a class='gis-guide-button gis-guide-button-primary' href='<?= $gisMeetingUrl ?>' target='_blank' rel='noopener'>Schedule a meeting</a>
-			<a class='gis-guide-button' href='/gis-integration-guide.pdf' target='_blank' rel='noopener'>Download the PDF</a>
+			<a class='gis-guide-button' href='/gis-integration-guide.pdf' download='wolo-gis-and-location-platform-integration-guide.pdf' rel='noopener'>Download the PDF</a>
 			<a class='gis-guide-button' href='https://wolo.codes/?q=12.9731,77.5964' target='_blank' rel='noopener'>Open a sample point</a>
 		</div>
 	</header>
