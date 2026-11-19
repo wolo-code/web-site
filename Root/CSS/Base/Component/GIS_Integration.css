@@ -1,0 +1,308 @@
+.gis-guide {
+	--gis-accent: #16869e;
+	--gis-ink: #26343a;
+	--gis-muted: #66767d;
+	--gis-line: #dce6e9;
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 12px 0 28px;
+	color: var(--gis-ink);
+}
+
+.gis-guide h2,
+.gis-guide h3,
+.gis-guide p,
+.gis-guide ul,
+.gis-guide ol {
+	margin-top: 0;
+}
+
+.gis-guide-intro {
+	padding: 30px 32px;
+	border: 1px solid var(--gis-line);
+	border-radius: 18px;
+	background: linear-gradient(135deg, #f2fafb, #ffffff 68%);
+}
+
+.gis-guide-eyebrow,
+.gis-guide-code-label {
+	margin-bottom: 8px;
+	color: var(--gis-accent);
+	font-size: .76rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.gis-guide-intro h2 {
+	max-width: 720px;
+	margin-bottom: 12px;
+	font-size: clamp(1.55rem, 4vw, 2.25rem);
+	line-height: 1.15;
+}
+
+.gis-guide-lead {
+	max-width: 720px;
+	margin-bottom: 20px;
+	color: var(--gis-muted);
+	font-size: 1.08rem;
+	line-height: 1.6;
+}
+
+.gis-guide-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.gis-guide-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 42px;
+	padding: 0 16px;
+	border: 1px solid #b9d1d8;
+	border-radius: 10px;
+	color: #16576a !important;
+	font-weight: 650;
+	text-decoration: none !important;
+}
+
+.gis-guide-button-primary {
+	border-color: var(--gis-accent);
+	background: var(--gis-accent);
+	color: white !important;
+}
+
+.gis-guide-section {
+	margin-top: 28px;
+	padding: 0 8px;
+}
+
+.gis-guide-section > h2 {
+	margin-bottom: 12px;
+	font-size: 1.35rem;
+}
+
+.gis-guide-section p,
+.gis-guide-list,
+.gis-guide-checklist {
+	line-height: 1.65;
+}
+
+.gis-guide-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin: 18px 0;
+}
+
+.gis-guide-card {
+	padding: 16px;
+	border: 1px solid var(--gis-line);
+	border-radius: 12px;
+	background: #fbfdfe;
+}
+
+.gis-guide-card strong,
+.gis-guide-card span {
+	display: block;
+}
+
+.gis-guide-card strong {
+	margin-bottom: 6px;
+	color: var(--gis-accent);
+}
+
+.gis-guide-card span {
+	color: var(--gis-muted);
+	font-size: .94rem;
+	line-height: 1.5;
+}
+
+.gis-guide-note {
+	padding-left: 12px;
+	border-left: 3px solid #acd5df;
+	color: var(--gis-muted);
+}
+
+.gis-guide-option {
+	display: grid;
+	grid-template-columns: 34px minmax(0, 1fr);
+	gap: 12px;
+	margin: 18px 0;
+}
+
+.gis-guide-option-number {
+	color: var(--gis-accent);
+	font-size: 1.1rem;
+	font-weight: 750;
+}
+
+.gis-guide-option h3 {
+	margin-bottom: 6px;
+	font-size: 1.08rem;
+}
+
+.gis-guide pre {
+	overflow-x: auto;
+	margin: 10px 0;
+	padding: 14px 16px;
+	border: 1px solid #dce6e9;
+	border-radius: 10px;
+	background: #f5f8fa;
+	color: #26343a;
+	font: .84rem/1.55 Consolas, 'Courier New', monospace;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.gis-guide code {
+	font-family: Consolas, 'Courier New', monospace;
+	font-size: .92em;
+}
+
+.gis-guide-code-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin: 14px 0;
+}
+
+.gis-guide-code-grid > div {
+	min-width: 0;
+}
+
+.gis-guide-code-grid p {
+	font-size: .93rem;
+}
+
+.gis-guide-list,
+.gis-guide-checklist {
+	padding-left: 24px;
+}
+
+.gis-guide-list li,
+.gis-guide-checklist li {
+	margin-bottom: 10px;
+	padding-left: 4px;
+}
+
+.gis-guide-boundary {
+	padding: 20px 22px 10px;
+	border: 1px solid var(--gis-line);
+	border-radius: 12px;
+	background: #f8fbfc;
+}
+
+.gis-guide-footer {
+	margin: 26px 8px 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--gis-line);
+	color: var(--gis-muted);
+	font-size: .92rem;
+}
+
+html.dark-mode .gis-guide {
+	--gis-ink: #e5eef0;
+	--gis-muted: #b2c0c4;
+	--gis-line: #3d5158;
+}
+
+html.dark-mode .gis-guide-intro {
+	background: linear-gradient(135deg, #203d45, #192b31 68%);
+}
+
+html.dark-mode .gis-guide-card,
+html.dark-mode .gis-guide-boundary {
+	background: #1d3036;
+}
+
+html.dark-mode .gis-guide pre {
+	border-color: #3d5158;
+	background: #142328;
+	color: #e5eef0;
+}
+
+html.dark-mode .gis-guide-button {
+	border-color: #527d88;
+	color: #d3f2fa !important;
+}
+
+html.dark-mode .gis-guide-button-primary {
+	border-color: var(--gis-accent);
+	color: white !important;
+}
+
+@media (max-width: 680px) {
+	.gis-guide-intro {
+		padding: 23px 20px;
+	}
+
+	.gis-guide-cards,
+	.gis-guide-code-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.gis-guide-section {
+		padding: 0 2px;
+	}
+}
+
+@media print {
+	.gis-guide {
+		max-width: none;
+		padding: 0;
+		color: #26343a;
+		font-size: 9.5pt;
+	}
+
+	.gis-guide-intro,
+	.gis-guide-card,
+	.gis-guide-boundary,
+	.gis-guide pre {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	.gis-guide-intro {
+		padding: 20px 22px;
+		break-inside: avoid;
+	}
+
+	.gis-guide-section {
+		margin-top: 18px;
+		padding: 0;
+	}
+
+	.gis-guide-cards,
+	.gis-guide-code-grid {
+		gap: 8px;
+	}
+
+	.gis-guide-card {
+		padding: 11px;
+	}
+
+	.gis-guide-option,
+	.gis-guide-card,
+	.gis-guide-list li,
+	.gis-guide-checklist li,
+	.gis-guide-boundary {
+		break-inside: avoid;
+	}
+
+	.gis-guide pre {
+		padding: 9px 11px;
+		font-size: 7.2pt;
+	}
+
+	.gis-guide a {
+		color: #155a6d !important;
+		text-decoration: underline;
+	}
+
+	.gis-guide-button {
+		display: none;
+	}
+}
