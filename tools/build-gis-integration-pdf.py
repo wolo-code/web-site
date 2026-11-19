@@ -4,6 +4,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import subprocess
 import textwrap
 
 
@@ -27,6 +28,7 @@ class GuideParser(HTMLParser):
         self.card = None
         self.card_field = None
         self.pending_option = ""
+        self.link_url = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -40,6 +42,10 @@ class GuideParser(HTMLParser):
         if tag == "a" and "gis-guide-button" in classes:
             self.skip = 1
             return
+        if tag == "a" and "gis-guide-booking-link" in classes:
+            self.flush()
+            self.mode = "link"
+            self.link_url = attrs["href"]
         if tag == "header" and "gis-guide-intro" in classes:
             self.in_intro += 1
         if tag == "div" and "gis-guide-card" in classes:
@@ -80,7 +86,7 @@ class GuideParser(HTMLParser):
         if self.skip:
             self.skip -= 1
             return
-        if tag in ("p", "h2", "h3", "li", "pre"):
+        if tag in ("p", "h2", "h3", "li", "pre") or (tag == "a" and self.mode == "link"):
             self.flush()
         elif tag == "strong" and self.card is not None:
             self.card_field = None
@@ -117,6 +123,10 @@ class GuideParser(HTMLParser):
         if mode == "option_number":
             self.pending_option = value
             return
+        if mode == "link":
+            self.blocks.append((mode, value, self.link_url))
+            self.link_url = None
+            return
         if mode == "h3" and self.pending_option:
             value = self.pending_option + "   " + value
             self.pending_option = ""
@@ -142,6 +152,7 @@ def pdf_string(value):
 class PdfGuide:
     def __init__(self):
         self.pages = []
+        self.links = []
         self.commands = []
         self.cursor = 88
         self.new_page()
@@ -168,6 +179,7 @@ class PdfGuide:
         if self.commands:
             self.pages.append("\n".join(self.commands))
         self.commands = []
+        self.links.append([])
         number = len(self.pages) + 1
         self.rect(LEFT, 31, CONTENT_W, 2, (0.08, 0.52, 0.61))
         self.text("WOLO CODE", LEFT, 40, 10, "F2", (0.08, 0.45, 0.54))
@@ -188,6 +200,18 @@ class PdfGuide:
 
     def render(self, block):
         kind = block[0]
+        if kind == "link":
+            _, label, url = block
+            self.ensure(20)
+            self.text(label, LEFT, self.cursor, 9.5, "F2", (0.08, 0.45, 0.54))
+            top = PAGE_H - self.cursor
+            right = LEFT + len(label) * 6
+            self.links[-1].append(
+                f"<< /Type /Annot /Subtype /Link /Rect [{LEFT} {top-12:.1f} {right} {top:.1f}] "
+                f"/Border [0 0 0] /A << /S /URI /URI {pdf_string(url)} >> >>"
+            )
+            self.cursor += 20
+            return
         if kind in ("hero", "h2", "h3", "eyebrow"):
             value = block[1]
             if kind == "hero":
@@ -199,14 +223,14 @@ class PdfGuide:
                     self.cursor += 26
                 self.cursor += 7
             elif kind == "h2":
-                self.ensure(34)
+                self.ensure(76)
                 self.cursor += 9
                 self.text(value, LEFT, self.cursor, 14, "F2", (0.08, 0.45, 0.54))
                 self.cursor += 23
                 self.line(LEFT, self.cursor, LEFT+42, self.cursor, (0.08, 0.52, 0.61), 1.5)
                 self.cursor += 9
             elif kind == "h3":
-                self.ensure(22)
+                self.ensure(65)
                 self.cursor += 3
                 self.text(value, LEFT, self.cursor, 10.5, "F2", (0.15, 0.21, 0.24))
                 self.cursor += 17
@@ -278,7 +302,8 @@ class PdfGuide:
             content_id = page_id + 1
             page_refs.append(f"{page_id} 0 R")
             stream_bytes = stream.encode("ascii", "replace")
-            objects.append((f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {PAGE_W} {PAGE_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents {content_id} 0 R >>").encode("ascii"))
+            annotations = f" /Annots [{' '.join(self.links[index])}]" if self.links[index] else ""
+            objects.append((f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {PAGE_W} {PAGE_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents {content_id} 0 R{annotations} >>").encode("ascii"))
             objects.append(b"<< /Length " + str(len(stream_bytes)).encode("ascii") + b" >>\nstream\n" + stream_bytes + b"\nendstream")
         objects[2] = (f"<< /Type /Pages /Kids [{' '.join(page_refs)}] /Count {len(self.pages)} >>").encode("ascii")
         output = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
@@ -298,7 +323,7 @@ class PdfGuide:
 
 def main():
     parser = GuideParser()
-    parser.feed(SOURCE.read_text(encoding="utf-8"))
+    parser.feed(subprocess.check_output(["php", str(SOURCE)], encoding="utf-8"))
     parser.close()
     renderer = PdfGuide()
     for block in parser.blocks:

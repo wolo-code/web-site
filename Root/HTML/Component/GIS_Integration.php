@@ -1,17 +1,19 @@
+<?php $gisMeetingUrl = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ01yviNN-9I3NNE00O3oJkJGs1S9PEZ1Qd7aixpSyJLZIo5ZTlAxeESBicaaxaFXhZ5oQ5NWM94'; ?>
 <div id='message' class='gis-guide'>
 	<header class='gis-guide-intro'>
 		<p class='gis-guide-eyebrow'>For GIS and location platform teams</p>
 		<h2>Evaluate Wolo alongside your existing GIS</h2>
-		<p class='gis-guide-lead'>Wolo's planned client integration is SDK-first: encode and decode locations inside your GIS application or data pipeline. Your GIS remains the system of record for geometry, attributes, and spatial analysis.</p>
+		<p class='gis-guide-lead'>Give locations in your GIS a shareable Wolo Code: a city or regional reference and three everyday words. Try a coordinate lookup in the Wolo web app, or contact us to discuss an SDK integration for your platform. Your GIS remains the system of record for geometry, attributes, and spatial analysis.</p>
 		<div class='gis-guide-actions'>
-			<a class='gis-guide-button gis-guide-button-primary' href='/gis-integration-guide.pdf' target='_blank' rel='noopener'>Download the PDF</a>
+			<a class='gis-guide-button gis-guide-button-primary' href='<?= $gisMeetingUrl ?>' target='_blank' rel='noopener'>Schedule a meeting</a>
+			<a class='gis-guide-button' href='/gis-integration-guide.pdf' target='_blank' rel='noopener'>Download the PDF</a>
 			<a class='gis-guide-button' href='https://wolo.codes/?q=12.9731,77.5964' target='_blank' rel='noopener'>Open a sample point</a>
 		</div>
 	</header>
 
 	<section class='gis-guide-section'>
 		<h2>What Wolo contributes</h2>
-		<p>A Wolo Code identifies a point using a Wolo city or named regional reference, followed by three words from a fixed, ordered 1,024-word list. Regional codes also carry an anchor index. The planned SDK is designed to encode and decode locally, without a hosted API request for each point.</p>
+		<p>A Wolo Code identifies a point using a Wolo city or named regional reference, followed by three words from a fixed, ordered 1,024-word list. Regional codes also carry an anchor index.</p>
 		<div class='gis-guide-cards'>
 			<div class='gis-guide-card'><strong>Your input</strong><span>A point with latitude and longitude, plus its Wolo city or regional reference.</span></div>
 			<div class='gis-guide-card'><strong>Wolo output</strong><span>A Wolo reference and three dictionary words for the point. The grid targets roughly two-metre spacing.</span></div>
@@ -32,11 +34,10 @@
 		</div>
 		<div class='gis-guide-option'>
 			<div class='gis-guide-option-number'>02</div>
-			<div><h3>Use an SDK in the GIS workflow</h3>
-				<p>The planned SDK approach keeps the codec and ordered word list in the client application or pipeline. A pilot can evaluate encoding selected features, processing a local dataset in a batch, or decoding shared Wolo Codes without making one web request per location.</p>
-				<p>The integration flow is simple: provide the feature's geographic coordinates and a Wolo city or regional reference; receive the three-word code; decode that code with the same reference when coordinates are needed again.</p>
-				<pre><code># Conceptual pseudocode; method names are illustrative
-reference = wolo.reference("Bengaluru")
+			<div><h3>Integrate with an SDK</h3>
+				<p>An SDK integration runs the codec in your application or data pipeline. With the ordered word list and Wolo reference data available locally, you can encode and decode points offline.</p>
+				<p>Encode a point using its geographic coordinates and Wolo reference. Use the same reference to decode the words back to coordinates. The example shows the workflow in pseudocode.</p>
+				<pre><code>reference = wolo.reference("Bengaluru")
 code = wolo.encode(latitude, longitude, reference)
 point = wolo.decode(code, reference)</code></pre>
 			</div>
@@ -73,8 +74,9 @@ point = wolo.decode(code, reference)</code></pre>
 	</section>
 
 	<section class='gis-guide-section gis-guide-boundary'>
-		<h2>SDK scope and pilot planning</h2>
-		<p>SDKs are the intended integration path. Package targets, method signatures, reference coverage, versioning, updates, and distribution terms will be agreed during a pilot. No hosted API is required. To scope a pilot, share your GIS, runtime, workflow, data volume, and offline needs with <a href='mailto:support@wolo.codes'>support@wolo.codes</a>.</p>
+		<h2>Discuss your integration</h2>
+		<p>Contact us with your requirements at <a class='link' href='mailto:support@wolo.codes'>support@wolo.codes</a>. Tell us which GIS and runtime you use, what you want to build, and whether you need offline or batch processing.</p>
+		<p><a class='link gis-guide-booking-link' href='<?= $gisMeetingUrl ?>' target='_blank' rel='noopener'>Schedule a meeting</a></p>
 	</section>
 
 	<footer class='gis-guide-footer'>

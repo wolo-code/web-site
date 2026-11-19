@@ -9,6 +9,10 @@
 	color: var(--gis-ink);
 }
 
+#main-wrapper:has(#content .gis-guide) > #footer-wrapper {
+	width: min(100%, 980px);
+}
+
 .gis-guide h2,
 .gis-guide h3,
 .gis-guide p,

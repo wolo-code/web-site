@@ -19,7 +19,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Length 5519 >>
+<< /Length 5127 >>
 stream
 0.080 0.520 0.610 rg
 48.0 809.0 499.0 2.0 re f
@@ -31,65 +31,62 @@ stream
 0.080 0.450 0.540 rg BT /F2 8.0 Tf 1 0 0 1 540.0 21.0 Tm (1) Tj ET
 0.080 0.450 0.540 rg BT /F2 8.0 Tf 1 0 0 1 48.0 750.0 Tm (FOR GIS AND LOCATION PLATFORM TEAMS) Tj ET
 0.120 0.210 0.240 rg BT /F2 21.0 Tf 1 0 0 1 48.0 719.0 Tm (Evaluate Wolo alongside your existing GIS) Tj ET
-0.380 0.460 0.490 rg BT /F1 10.0 Tf 1 0 0 1 48.0 697.0 Tm (Wolo's planned client integration is SDK-first: encode and decode locations inside your GIS) Tj ET
-0.380 0.460 0.490 rg BT /F1 10.0 Tf 1 0 0 1 48.0 682.0 Tm (application or data pipeline. Your GIS remains the system of record for geometry, attributes,) Tj ET
-0.380 0.460 0.490 rg BT /F1 10.0 Tf 1 0 0 1 48.0 667.0 Tm (and spatial analysis.) Tj ET
-0.080 0.450 0.540 rg BT /F2 14.0 Tf 1 0 0 1 48.0 631.0 Tm (What Wolo contributes) Tj ET
-0.080 0.520 0.610 RG 1.5 w 48.0 622.0 m 90.0 622.0 l S
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 603.8 Tm (A Wolo Code identifies a point using a Wolo city or named regional reference, followed by three) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 590.8 Tm (words from a fixed, ordered 1,024-word list. Regional codes also carry an anchor index. The) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 577.8 Tm (planned SDK is designed to encode and decode locally, without a hosted API request for each point.) Tj ET
+0.380 0.460 0.490 rg BT /F1 10.0 Tf 1 0 0 1 48.0 697.0 Tm (Give locations in your GIS a shareable Wolo Code: a city or regional reference and three) Tj ET
+0.380 0.460 0.490 rg BT /F1 10.0 Tf 1 0 0 1 48.0 682.0 Tm (everyday words. Try a coordinate lookup in the Wolo web app, or contact us to discuss an SDK) Tj ET
+0.380 0.460 0.490 rg BT /F1 10.0 Tf 1 0 0 1 48.0 667.0 Tm (integration for your platform. Your GIS remains the system of record for geometry, attributes,) Tj ET
+0.380 0.460 0.490 rg BT /F1 10.0 Tf 1 0 0 1 48.0 652.0 Tm (and spatial analysis.) Tj ET
+0.080 0.450 0.540 rg BT /F2 14.0 Tf 1 0 0 1 48.0 616.0 Tm (What Wolo contributes) Tj ET
+0.080 0.520 0.610 RG 1.5 w 48.0 607.0 m 90.0 607.0 l S
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 588.8 Tm (A Wolo Code identifies a point using a Wolo city or named regional reference, followed by three) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 575.8 Tm (words from a fixed, ordered 1,024-word list. Regional codes also carry an anchor index.) Tj ET
 0.960 0.980 0.985 rg
 0.840 0.890 0.900 RG 0.7 w
-48.0 538.0 499.0 28.0 re B
-0.080 0.450 0.540 rg BT /F2 9.2 Tf 1 0 0 1 59.0 549.8 Tm (Your input) Tj ET
-0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 550.5 Tm (A point with latitude and longitude, plus its Wolo city or regional reference.) Tj ET
+48.0 536.0 499.0 28.0 re B
+0.080 0.450 0.540 rg BT /F2 9.2 Tf 1 0 0 1 59.0 547.8 Tm (Your input) Tj ET
+0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 548.5 Tm (A point with latitude and longitude, plus its Wolo city or regional reference.) Tj ET
 0.960 0.980 0.985 rg
 0.840 0.890 0.900 RG 0.7 w
-48.0 494.0 499.0 39.0 re B
-0.080 0.450 0.540 rg BT /F2 9.2 Tf 1 0 0 1 59.0 516.8 Tm (Wolo output) Tj ET
-0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 517.5 Tm (A Wolo reference and three dictionary words for the point. The grid targets) Tj ET
-0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 506.5 Tm (roughly two-metre spacing.) Tj ET
+48.0 492.0 499.0 39.0 re B
+0.080 0.450 0.540 rg BT /F2 9.2 Tf 1 0 0 1 59.0 514.8 Tm (Wolo output) Tj ET
+0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 515.5 Tm (A Wolo reference and three dictionary words for the point. The grid targets) Tj ET
+0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 504.5 Tm (roughly two-metre spacing.) Tj ET
 0.960 0.980 0.985 rg
 0.840 0.890 0.900 RG 0.7 w
-48.0 450.0 499.0 39.0 re B
-0.080 0.450 0.540 rg BT /F2 9.2 Tf 1 0 0 1 59.0 472.8 Tm (Your GIS keeps) Tj ET
-0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 473.5 Tm (The original geometry, feature ID, attributes, coordinate reference system, and) Tj ET
-0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 462.5 Tm (business rules.) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 435.8 Tm (A Wolo Code is a convenient location reference. It does not improve the accuracy of the source) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 422.8 Tm (geometry or replace your GIS coordinates.) Tj ET
-0.080 0.450 0.540 rg BT /F2 14.0 Tf 1 0 0 1 48.0 388.0 Tm (Ways to evaluate an integration) Tj ET
-0.080 0.520 0.610 RG 1.5 w 48.0 379.0 m 90.0 379.0 l S
-0.150 0.210 0.240 rg BT /F2 10.5 Tf 1 0 0 1 48.0 356.5 Tm (01   Add a Wolo link to a GIS feature) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 340.8 Tm (For a quick proof of concept, add a link in a feature popup or table. The coordinate lookup URL) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 327.8 Tm (opens the point in the Wolo web app:) Tj ET
+48.0 448.0 499.0 39.0 re B
+0.080 0.450 0.540 rg BT /F2 9.2 Tf 1 0 0 1 59.0 470.8 Tm (Your GIS keeps) Tj ET
+0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 471.5 Tm (The original geometry, feature ID, attributes, coordinate reference system, and) Tj ET
+0.310 0.390 0.420 rg BT /F1 8.5 Tf 1 0 0 1 147.0 460.5 Tm (business rules.) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 433.8 Tm (A Wolo Code is a convenient location reference. It does not improve the accuracy of the source) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 420.8 Tm (geometry or replace your GIS coordinates.) Tj ET
+0.080 0.450 0.540 rg BT /F2 14.0 Tf 1 0 0 1 48.0 386.0 Tm (Ways to evaluate an integration) Tj ET
+0.080 0.520 0.610 RG 1.5 w 48.0 377.0 m 90.0 377.0 l S
+0.150 0.210 0.240 rg BT /F2 10.5 Tf 1 0 0 1 48.0 354.5 Tm (01   Add a Wolo link to a GIS feature) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 338.8 Tm (For a quick proof of concept, add a link in a feature popup or table. The coordinate lookup URL) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 325.8 Tm (opens the point in the Wolo web app:) Tj ET
 0.950 0.970 0.980 rg
 0.840 0.890 0.900 RG 0.7 w
-48.0 293.2 499.0 22.8 re B
-0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 302.4 Tm (https://wolo.codes/?q=12.9731,77.5964) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 277.0 Tm (After a code is generated, the app can share a direct Wolo Code URL, such as) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 264.0 Tm (wolo.codes/austin.jackal.quick.mask.) Tj ET
-0.150 0.210 0.240 rg BT /F2 10.5 Tf 1 0 0 1 48.0 238.7 Tm (02   Use an SDK in the GIS workflow) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 223.0 Tm (The planned SDK approach keeps the codec and ordered word list in the client application or) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 210.0 Tm (pipeline. A pilot can evaluate encoding selected features, processing a local dataset in a batch,) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 197.0 Tm (or decoding shared Wolo Codes without making one web request per location.) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 176.0 Tm (The integration flow is simple: provide the feature's geographic coordinates and a Wolo city or) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 163.0 Tm (regional reference; receive the three-word code; decode that code with the same reference when) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 150.0 Tm (coordinates are needed again.) Tj ET
+48.0 291.2 499.0 22.8 re B
+0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 300.4 Tm (https://wolo.codes/?q=12.9731,77.5964) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 275.0 Tm (After a code is generated, the app can share a direct Wolo Code URL, such as) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 262.0 Tm (wolo.codes/austin.jackal.quick.mask.) Tj ET
+0.150 0.210 0.240 rg BT /F2 10.5 Tf 1 0 0 1 48.0 236.7 Tm (02   Integrate with an SDK) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 221.0 Tm (An SDK integration runs the codec in your application or data pipeline. With the ordered word list) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 208.0 Tm (and Wolo reference data available locally, you can encode and decode points offline.) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 187.0 Tm (Encode a point using its geographic coordinates and Wolo reference. Use the same reference to) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 174.0 Tm (decode the words back to coordinates. The example shows the workflow in pseudocode.) Tj ET
 0.950 0.970 0.980 rg
 0.840 0.890 0.900 RG 0.7 w
-48.0 83.0 499.0 55.2 re B
-0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 124.6 Tm (# Conceptual pseudocode; method names are illustrative) Tj ET
-0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 113.8 Tm (reference = wolo.reference\("Bengaluru"\)) Tj ET
-0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 103.0 Tm (code = wolo.encode\(latitude, longitude, reference\)) Tj ET
-0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 92.2 Tm (point = wolo.decode\(code, reference\)) Tj ET
+48.0 117.8 499.0 44.4 re B
+0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 148.6 Tm (reference = wolo.reference\("Bengaluru"\)) Tj ET
+0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 137.8 Tm (code = wolo.encode\(latitude, longitude, reference\)) Tj ET
+0.160 0.240 0.270 rg BT /F3 7.6 Tf 1 0 0 1 58.0 127.0 Tm (point = wolo.decode\(code, reference\)) Tj ET
 endstream
 endobj
 8 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [48 120.0 156 132.0] /Border [0 0 0] /A << /S /URI /URI (https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ01yviNN-9I3NNE00O3oJkJGs1S9PEZ1Qd7aixpSyJLZIo5ZTlAxeESBicaaxaFXhZ5oQ5NWM94) >> >>] >>
 endobj
 9 0 obj
-<< /Length 6038 >>
+<< /Length 5851 >>
 stream
 0.080 0.520 0.610 rg
 48.0 809.0 499.0 2.0 re f
@@ -143,12 +140,11 @@ stream
 0.080 0.450 0.540 rg BT /F2 9.5 Tf 1 0 0 1 51.0 230.5 Tm (-) Tj ET
 0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 63.0 230.8 Tm (Review how codes will be stored, refreshed when source geometry changes, and handled) Tj ET
 0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 63.0 217.8 Tm (when a city reference is unavailable.) Tj ET
-0.080 0.450 0.540 rg BT /F2 14.0 Tf 1 0 0 1 48.0 184.0 Tm (SDK scope and pilot planning) Tj ET
+0.080 0.450 0.540 rg BT /F2 14.0 Tf 1 0 0 1 48.0 184.0 Tm (Discuss your integration) Tj ET
 0.080 0.520 0.610 RG 1.5 w 48.0 175.0 m 90.0 175.0 l S
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 156.8 Tm (SDKs are the intended integration path. Package targets, method signatures, reference coverage,) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 143.8 Tm (versioning, updates, and distribution terms will be agreed during a pilot. No hosted API is) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 130.8 Tm (required. To scope a pilot, share your GIS, runtime, workflow, data volume, and offline needs with) Tj ET
-0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 117.8 Tm (support@wolo.codes.) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 156.8 Tm (Contact us with your requirements at support@wolo.codes. Tell us which GIS and runtime you use,) Tj ET
+0.150 0.210 0.240 rg BT /F1 9.2 Tf 1 0 0 1 48.0 143.8 Tm (what you want to build, and whether you need offline or batch processing.) Tj ET
+0.080 0.450 0.540 rg BT /F2 9.5 Tf 1 0 0 1 48.0 122.5 Tm (Schedule a meeting) Tj ET
 endstream
 endobj
 xref
@@ -161,10 +157,10 @@ xref
 0000000272 00000 n 
 0000000340 00000 n 
 0000000486 00000 n 
-0000006057 00000 n 
-0000006203 00000 n 
+0000005665 00000 n 
+0000006067 00000 n 
 trailer
 << /Size 10 /Root 1 0 R >>
 startxref
-12293
+11970
 %%EOF
