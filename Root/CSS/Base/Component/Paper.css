@@ -14,7 +14,7 @@
 	box-sizing: border-box;
 }
 
-html.dark-mode .paper-container {
+html.dark-mode #message > .paper-container {
 	color: #d8dee9;
 }
 
@@ -305,7 +305,6 @@ html.dark-mode .paper-code-example {
 	background: #f8fafc;
 	border: 1px solid #e2e8f0;
 	border-radius: 8px;
-	overflow-x: auto;
 	box-sizing: border-box;
 }
 
@@ -322,6 +321,8 @@ html.dark-mode .paper-equation {
 	min-width: 0;
 	max-width: 100%;
 	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
 }
 
 html.dark-mode .eq-math {
@@ -332,6 +333,10 @@ html.dark-mode .eq-math {
 	font-style: italic;
 	font-family: "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
 	padding: 0 1px;
+}
+
+.math-var-upright {
+	font-style: normal;
 }
 
 .eq-num {
@@ -371,9 +376,10 @@ html.dark-mode .eq-num {
 }
 
 html.dark-mode .paper-figure-card {
-	background: #ffffff; /* SVGs have black strokes and transparent backgrounds; light card ensures crisp visibility */
+	background: #1c2333;
 	border-color: #3b4252;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+	isolation: isolate;
 }
 
 .paper-figure-card img {
@@ -383,6 +389,12 @@ html.dark-mode .paper-figure-card {
 	margin: 0 auto;
 }
 
+html.dark-mode .paper-figure-card img {
+	/* Invert the PDF artwork. Screening lets its original white fills take the card color. */
+	filter: invert(1) brightness(.9);
+	mix-blend-mode: screen;
+}
+
 .paper-figcaption {
 	margin-top: 12px;
 	font-size: 0.92rem;
@@ -390,7 +402,7 @@ html.dark-mode .paper-figure-card {
 }
 
 html.dark-mode .paper-figcaption {
-	color: #94a3b8;
+	color: #cbd5e1;
 }
 
 .paper-figcaption strong {

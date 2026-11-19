@@ -106,8 +106,8 @@
 				First we find the relative position of the given point <span class='math-var'>P</span>(<span class='math-var'>&phi;</span>, <span class='math-var'>&lambda;</span>) on the grid <span class='math-var'>G</span>, as <span class='math-var'>P'</span>(<span class='math-var'>x</span>, <span class='math-var'>y</span>).
 			</p>
 			<p>
-				Let <span class='math-var'>&Delta;</span> be the minimum distance in meters we want to resolve.<br>
-				<span class='math-var'>&Delta;</span> is thus the distance between two consecutive integral points of the grid on any given axis.
+				Let <span class='math-var math-var-upright'>&Delta;</span> be the minimum distance in meters we want to resolve.<br>
+				<span class='math-var math-var-upright'>&Delta;</span> is thus the distance between two consecutive integral points of the grid on any given axis.
 			</p>
 			<p>Then the total distance spanned by each side of the grid is:</p>
 			<div class='paper-equation'>
@@ -117,10 +117,10 @@
 				<div class='eq-num'>(5)</div>
 			</div>
 			<p>
-				Let <span class='math-var'>&Theta;</span> be the angle that spans that total distance <span class='math-var'>D</span>.
+				Let <span class='math-var math-var-upright'>&Theta;</span> (capital theta) be the angle that spans the total distance <span class='math-var'>D</span>.
 			</p>
 			<p>
-				Similarly, <span class='math-var'>&theta;</span> is the angle that spans that distance <span class='math-var'>&Delta;</span>.
+				Similarly, <span class='math-var'>&theta;</span> (lowercase theta) spans the distance <span class='math-var math-var-upright'>&Delta;</span>.
 			</p>
 			<p>The grid <span class='math-var'>G</span>'s origin <span class='math-var'>C'</span> has global co-ordinates:</p>
 			<div class='paper-equation'>
@@ -370,7 +370,7 @@
 			<!-- Subsection J: Latitude adjustment -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>J.</span><span>Latitude adjustment</span></h3>
 			<p>
-				The span angle <span class='math-var'>&Theta;</span> for latitude is independent of longitude but has to be adjusted based on latitude.<br>
+				The span angle <span class='math-var math-var-upright'>&Theta;</span> for latitude is independent of longitude but has to be adjusted based on latitude.<br>
 				Since, the length of a degree of latitude is given by the following equation <a class='paper-citation' href='#ref-2'>[2]</a>:
 			</p>
 			<div class='paper-equation'>
@@ -380,7 +380,7 @@
 				<div class='eq-num'>(15)</div>
 			</div>
 			<p>
-				Then the latitude angle <span class='math-var'>&theta;</span><sub>lat</sub> spanning distance <span class='math-var'>&Delta;</span> with a resolution of 2 m, is given by:
+				Then the latitude angle <span class='math-var'>&theta;</span><sub>lat</sub> spanning distance <span class='math-var math-var-upright'>&Delta;</span> with a resolution of 2 m, is given by:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
@@ -389,7 +389,7 @@
 				<div class='eq-num'>(16)</div>
 			</div>
 			<p>
-				and, the total span angle <span class='math-var'>&Theta;</span><sub>lat</sub> becomes:
+				and, the total span angle <span class='math-var math-var-upright'>&Theta;</span><sub>lat</sub> becomes:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
@@ -410,7 +410,7 @@
 				<div class='eq-num'>(18)</div>
 			</div>
 			<p>
-				Then the longitude angle <span class='math-var'>&theta;</span><sub>lng</sub> spanning distance <span class='math-var'>&Delta;</span> with a resolution of 2 m, is given by:
+				Then the longitude angle <span class='math-var'>&theta;</span><sub>lng</sub> spanning distance <span class='math-var math-var-upright'>&Delta;</span> with a resolution of 2 m, is given by:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
@@ -419,7 +419,7 @@
 				<div class='eq-num'>(19)</div>
 			</div>
 			<p>
-				and, the total span angle <span class='math-var'>&Theta;</span><sub>lng</sub> becomes:
+				and, the total span angle <span class='math-var math-var-upright'>&Theta;</span><sub>lng</sub> becomes:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
