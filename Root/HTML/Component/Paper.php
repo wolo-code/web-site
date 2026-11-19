@@ -3,7 +3,6 @@
 
 		<!-- Paper Header -->
 		<header class='paper-header'>
-			<div class='paper-meta-badge'>IEEE Conference Paper Format</div>
 			<h1 class='paper-main-title'>A method of encoding geographic latitude and longitude into sequence of words</h1>
 			<div class='paper-authors'>
 				<div class='paper-author-name'>Ujjwal Singh</div>
@@ -14,11 +13,14 @@
 				</div>
 			</div>
 			<div class='paper-actions'>
+				<strong class='paper-meta-badge'>IEEE Conference Paper Format</strong>
+				<span aria-hidden='true'>|</span>
+				<span class='paper-version-tag'>doc v1.2.0</span>
+				<span aria-hidden='true'>|</span>
 				<a class='paper-btn paper-btn-primary' href='/paper/wolo-technical-paper.pdf' target='_blank' rel='noopener' title='Download complete paper in original IEEE PDF format'>
 					<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z'/></svg>
 					<span>Download PDF</span>
 				</a>
-				<span class='paper-version-tag'>doc v1.2.0</span>
 			</div>
 		</header>
 
@@ -453,8 +455,8 @@
 
 		<!-- Footer metadata -->
 		<footer class='paper-footer-meta'>
-			<div>Original Paper: <em>A method of encoding geographic latitude and longitude into sequence of words</em></div>
 			<div><strong>doc v1.2.0</strong></div>
+			<div>Original Paper: <em>A method of encoding geographic latitude and longitude into sequence of words</em></div>
 		</footer>
 
 	</article>

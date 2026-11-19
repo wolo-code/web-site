@@ -147,6 +147,42 @@ html.dark-mode .paper-version-tag {
 	color: #94a3b8;
 }
 
+/* Keep paper format, version and download together on one line. */
+.paper-actions {
+	flex-wrap: nowrap;
+	gap: 8px;
+	white-space: nowrap;
+	font-size: clamp(0.55rem, 1.8vw, 0.82rem);
+}
+
+.paper-actions .paper-meta-badge,
+.paper-actions .paper-version-tag,
+.paper-actions .paper-btn {
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	font-size: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.paper-actions .paper-btn {
+	color: #0284c7 !important;
+	gap: 4px;
+}
+
+html.dark-mode .paper-actions .paper-btn {
+	color: #38bdf8 !important;
+}
+
+.paper-actions .paper-btn svg {
+	width: 1em;
+	height: 1em;
+}
+
 /* Abstract & Keywords */
 .paper-abstract-box {
 	background: #f8fafc;
