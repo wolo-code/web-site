@@ -317,20 +317,18 @@ html.dark-mode .paper-equation {
 .eq-math {
 	font-family: "Cambria Math", "Latin Modern Math", "STIX Two Math", "Times New Roman", serif;
 	font-size: 1.18rem;
-	letter-spacing: 0.02em;
 	color: #0f172a;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
 	text-align: center;
-	margin: 0 auto;
+	min-width: 0;
+	max-width: 100%;
+	overflow-x: auto;
 }
 
 html.dark-mode .eq-math {
 	color: #f8fafc;
 }
 
-.eq-math i, .math-var {
+.math-var {
 	font-style: italic;
 	font-family: "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
 	padding: 0 1px;
@@ -355,39 +353,6 @@ html.dark-mode .eq-num {
 	color: #94a3b8;
 }
 
-/* Fractions */
-.fraction {
-	display: inline-flex;
-	flex-direction: column;
-	vertical-align: middle;
-	text-align: center;
-	padding: 0 4px;
-	font-size: 0.9em;
-	line-height: 1.15;
-}
-
-.fraction .num {
-	border-bottom: 1.5px solid currentColor;
-	padding-bottom: 2px;
-}
-
-.fraction .den {
-	padding-top: 2px;
-}
-
-/* Square Root */
-.sqrt-symbol {
-	font-size: 1.25em;
-	vertical-align: -0.05em;
-	margin-right: -1px;
-}
-
-.sqrt-body {
-	border-top: 1.5px solid currentColor;
-	padding-top: 1px;
-	display: inline-block;
-}
-
 /* Figures */
 .paper-figure {
 	margin: 28px 0;
@@ -397,6 +362,7 @@ html.dark-mode .eq-num {
 .paper-figure-card {
 	display: inline-block;
 	max-width: 100%;
+	box-sizing: border-box;
 	background: #ffffff;
 	border: 1px solid #e2e8f0;
 	border-radius: 12px;
@@ -509,23 +475,45 @@ html.dark-mode .paper-table td {
 	padding-left: 36px;
 	text-indent: -36px;
 	line-height: 1.6;
+	scroll-margin-top: 5rem;
+}
+
+.paper-ref-list li:target {
+	background: rgb(86 180 209 / 12%);
 }
 
 .paper-ref-num {
 	font-weight: 600;
-	color: #56b4d1;
+	color: #036b99;
 	display: inline-block;
 	width: 32px;
+	text-indent: 0;
 }
 
-.paper-ref-link {
-	word-break: break-all;
-	color: #0284c7;
+#message .paper-ref-link,
+#message .paper-citation {
+	color: #036b99 !important;
 	text-decoration: underline;
+	text-underline-offset: .17em;
 }
 
-html.dark-mode .paper-ref-link {
-	color: #38bdf8;
+#message .paper-ref-link {
+	display: block;
+	text-indent: 0;
+	overflow-wrap: anywhere;
+}
+
+#message .paper-citation {
+	white-space: nowrap;
+}
+
+html.dark-mode #message .paper-ref-link,
+html.dark-mode #message .paper-citation {
+	color: #8bd6ed !important;
+}
+
+html.dark-mode .paper-ref-num {
+	color: #8bd6ed;
 }
 
 /* Footer / Version */
@@ -560,12 +548,6 @@ html.dark-mode .paper-footer-meta {
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-	}
-	.eq-math {
-		width: 100%;
-		justify-content: center;
-		text-align: center;
-		overflow-x: auto;
 	}
 	.eq-num {
 		position: static;

@@ -48,7 +48,9 @@
 			</p>
 			<p>where,</p>
 			<div class='paper-equation'>
-				<div class='eq-math'><span class='math-var'>N</span> = 2<sup><span class='math-var'>L</span></sup></div>
+				<div class='eq-math'>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>L</mi></msup></mrow><annotation encoding="application/x-tex">N = 2^{L}</annotation></semantics></math>
+				</div>
 				<div class='eq-num' id='eq-1'>(1)</div>
 			</div>
 			<p>
@@ -56,22 +58,22 @@
 			</p>
 			<p>Since,</p>
 			<div class='paper-equation'>
-				<div class='eq-math'>2<sup>10</sup> = 1024</div>
+				<div class='eq-math'>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>10</mn></msup><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">2^{10} = 1024</annotation></semantics></math>
+				</div>
 				<div class='eq-num'>(2)</div>
 			</div>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>L</span> =
-					<span class='fraction'>
-						<span class='num'>3 &times; 10</span>
-						<span class='den'>2</span>
-					</span> = 15
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mo>×</mo><mn>10</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">L = \frac{3 \times 10}{2} = 15</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(3)</div>
 			</div>
-			<p>thus, from (1):</p>
+			<p>thus, from <a class='paper-citation' href='#eq-1'>(1)</a>:</p>
 			<div class='paper-equation'>
-				<div class='eq-math'><span class='math-var'>N</span> = 2<sup>15</sup> = 32,768</div>
+				<div class='eq-math'>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msup><mn>2</mn><mn>15</mn></msup><mo>=</mo><mn>32</mn><mo>,</mo><mn>768</mn></mrow><annotation encoding="application/x-tex">N = 2^{15} = 32{,}768</annotation></semantics></math>
+				</div>
 				<div class='eq-num' id='eq-4'>(4)</div>
 			</div>
 			<p>
@@ -81,7 +83,7 @@
 			<!-- Figure 1 -->
 			<figure class='paper-figure'>
 				<div class='paper-figure-card'>
-					<img src='/paper/fig1.svg' width='332' height='288' loading='lazy' alt='Grid G with city boundary circle S and point P'>
+					<img src='/paper/fig1.svg' width='332' height='316' loading='lazy' alt='Grid G with city boundary circle S, points P and P prime, and latitude and longitude axes'>
 				</div>
 				<figcaption class='paper-figcaption'><strong>Fig. 1.</strong> Grid <em>G</em></figcaption>
 			</figure>
@@ -93,7 +95,7 @@
 			<!-- Figure 2 -->
 			<figure class='paper-figure'>
 				<div class='paper-figure-card'>
-					<img src='/paper/fig2.svg' width='232' height='320' loading='lazy' alt='Procedure flowchart: Input coordinates to Word code and reverse'>
+					<img src='/paper/fig2.svg' width='232' height='320' loading='lazy' alt='Procedure flowchart from position through city, relative position, packing, mapping, and appending the locality'>
 				</div>
 				<figcaption class='paper-figcaption'><strong>Fig. 2.</strong> Procedure</figcaption>
 			</figure>
@@ -109,7 +111,9 @@
 			</p>
 			<p>Then the total distance spanned by each side of the grid is:</p>
 			<div class='paper-equation'>
-				<div class='eq-math'><span class='math-var'>D</span> = <span class='math-var'>N</span> &times; <span class='math-var'>&Delta;</span></div>
+				<div class='eq-math'>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>N</mi><mo>×</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">D = N \times \Delta</annotation></semantics></math>
+				</div>
 				<div class='eq-num'>(5)</div>
 			</div>
 			<p>
@@ -121,19 +125,7 @@
 			<p>The grid <span class='math-var'>G</span>'s origin <span class='math-var'>C'</span> has global co-ordinates:</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>C'</span><sub>(lat, lng)</sub> =
-					&Bigl(
-					<span class='math-var'>C</span><sub>lat</sub> &minus;
-					<span class='fraction'>
-						<span class='num'><span class='math-var'>&Theta;</span></span>
-						<span class='den'>2</span>
-					</span>, &ensp;
-					<span class='math-var'>C</span><sub>lng</sub> &minus;
-					<span class='fraction'>
-						<span class='num'><span class='math-var'>&Theta;</span></span>
-						<span class='den'>2</span>
-					</span>
-					&Bigr)
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><mfrac><mi mathvariant="normal">Θ</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>C</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><mfrac><mi mathvariant="normal">Θ</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C&#39;_{(\mathrm{lat},\mathrm{lng})} = \left(C_{\mathrm{lat}} - \frac{\Theta}{2},\ C_{\mathrm{lng}} - \frac{\Theta}{2}\right)</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(6)</div>
 			</div>
@@ -145,24 +137,14 @@
 			<p>Thus,</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>P'<sub>x</sub></span> = round&Biggl(
-					<span class='fraction'>
-						<span class='num'><span class='math-var'>P</span><sub>lat</sub> &minus; <span class='math-var'>C'</span><sub>lat</sub></span>
-						<span class='den'><span class='math-var'>&theta;</span></span>
-					</span>
-					&Biggr)
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mi>x</mi></msub><mo>=</mo><mi>round</mi><mo>&#8289;</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><mi>θ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P&#39;_x = \operatorname{round}\left(\frac{P_{\mathrm{lat}} - C&#39;_{\mathrm{lat}}}{\theta}\right)</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(7)</div>
 			</div>
 			<p>and</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>P'<sub>y</sub></span> = round&Biggl(
-					<span class='fraction'>
-						<span class='num'><span class='math-var'>P</span><sub>lng</sub> &minus; <span class='math-var'>C'</span><sub>lng</sub></span>
-						<span class='den'><span class='math-var'>&theta;</span></span>
-					</span>
-					&Biggr)
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mi>y</mi></msub><mo>=</mo><mi>round</mi><mo>&#8289;</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub></mrow><mi>θ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P&#39;_y = \operatorname{round}\left(\frac{P_{\mathrm{lng}} - C&#39;_{\mathrm{lng}}}{\theta}\right)</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(8)</div>
 			</div>
@@ -179,7 +161,7 @@
 			<!-- Figure 3 -->
 			<figure class='paper-figure'>
 				<div class='paper-figure-card'>
-					<img src='/paper/fig3.svg' width='273' height='147' loading='lazy' alt='Bit packing diagram of P_prime and W variables'>
+					<img src='/paper/fig3.svg' width='273' height='144' loading='lazy' alt='Packing two 15-bit coordinates into three 10-bit word indices'>
 				</div>
 				<figcaption class='paper-figcaption'><strong>Fig. 3.</strong> Bits of <em>P'</em> and <em>W</em> variables</figcaption>
 			</figure>
@@ -293,14 +275,14 @@
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>P'</span><sub>lat</sub> = <span class='math-var'>C'</span><sub>lat</sub> + <span class='math-var'>P'<sub>x</sub></span> &times; <span class='math-var'>&theta;</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><msub><msup><mi>P</mi><mo>′</mo></msup><mi>x</mi></msub><mo>×</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">P&#39;_{\mathrm{lat}} = C&#39;_{\mathrm{lat}} + P&#39;_x \times \theta</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(9)</div>
 			</div>
 			<p>and</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>P'</span><sub>lng</sub> = <span class='math-var'>C'</span><sub>lng</sub> + <span class='math-var'>P'<sub>y</sub></span> &times; <span class='math-var'>&theta;</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>+</mo><msub><msup><mi>P</mi><mo>′</mo></msup><mi>y</mi></msub><mo>×</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">P&#39;_{\mathrm{lng}} = C&#39;_{\mathrm{lng}} + P&#39;_y \times \theta</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(10)</div>
 			</div>
@@ -308,10 +290,12 @@
 			<!-- Subsection G: Total unique addresses -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>G.</span><span>Total unique addresses</span></h3>
 			<p>
-				From eq (<a href='#eq-4'>4</a>) the total addressable points <span class='math-var'>T</span> on the grid <span class='math-var'>G</span> become:
+				From eq <a class='paper-citation' href='#eq-4'>(4)</a> the total addressable points <span class='math-var'>T</span> on the grid <span class='math-var'>G</span> become:
 			</p>
 			<div class='paper-equation'>
-				<div class='eq-math'><span class='math-var'>T</span> = <span class='math-var'>N</span> &times; <span class='math-var'>N</span> = 1,073,741,824</div>
+				<div class='eq-math'>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>N</mi><mo>×</mo><mi>N</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>073</mn><mo>,</mo><mn>741</mn><mo>,</mo><mn>824</mn></mrow><annotation encoding="application/x-tex">T = N \times N = 1{,}073{,}741{,}824</annotation></semantics></math>
+				</div>
 				<div class='eq-num'>(11)</div>
 			</div>
 
@@ -321,7 +305,9 @@
 				Targeting a resolution of 2 m, we set:
 			</p>
 			<div class='paper-equation'>
-				<div class='eq-math'><span class='math-var'>&Delta;</span> = 2 m</div>
+				<div class='eq-math'>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">\Delta = 2\ \mathrm{m}</annotation></semantics></math>
+				</div>
 				<div class='eq-num'>(12)</div>
 			</div>
 			<p>
@@ -329,7 +315,9 @@
 				And,
 			</p>
 			<div class='paper-equation'>
-				<div class='eq-math'><span class='math-var'>D</span> = 65.534 km</div>
+				<div class='eq-math'>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>65.534</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">D = 65.534\ \mathrm{km}</annotation></semantics></math>
+				</div>
 				<div class='eq-num'>(13)</div>
 			</div>
 
@@ -339,14 +327,14 @@
 			<!-- Figure 4 -->
 			<figure class='paper-figure'>
 				<div class='paper-figure-card'>
-					<img src='/paper/fig4.svg' width='301' height='197' loading='lazy' alt='Lateral projection of spheroid representing Earth'>
+					<img src='/paper/fig4.svg' width='301' height='201' loading='lazy' alt='Lateral projection of the Earth spheroid with axes a and b and latitude angle phi'>
 				</div>
 				<figcaption class='paper-figcaption'><strong>Fig. 4.</strong> Lateral projection of spheroid representing Earth</figcaption>
 			</figure>
 
 			<p>
 				Since the surface of Earth is not a perfect sphere as it is compressed from top and bottom, it is best represented by a spheroid.<br>
-				The maths used below assumes this approximation and conforms to World Geodetic System &ndash; WGS84 [<a href='#ref-1'>1</a>].<br>
+				The maths used below assumes this approximation and conforms to World Geodetic System &ndash; WGS84 <a class='paper-citation' href='#ref-1'>[1]</a>.<br>
 				The values of the axes of the WGS84 ellipsoid is as given below:
 			</p>
 
@@ -374,11 +362,7 @@
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>e</span><sup>2</sup> =
-					<span class='fraction'>
-						<span class='num'><span class='math-var'>a</span><sup>2</sup> &minus; <span class='math-var'>b</span><sup>2</sup></span>
-						<span class='den'><span class='math-var'>a</span><sup>2</sup></span>
-					</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><msup><mi>a</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">e^2 = \frac{a^2-b^2}{a^2}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(14)</div>
 			</div>
@@ -387,15 +371,11 @@
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>J.</span><span>Latitude adjustment</span></h3>
 			<p>
 				The span angle <span class='math-var'>&Theta;</span> for latitude is independent of longitude but has to be adjusted based on latitude.<br>
-				Since, the length of a degree of latitude is given by the following equation [<a href='#ref-2'>2</a>]:
+				Since, the length of a degree of latitude is given by the following equation <a class='paper-citation' href='#ref-2'>[2]</a>:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>&Delta;</span><sup>1</sup><sub>lat</sub> =
-					<span class='fraction'>
-						<span class='num'>&pi; &middot; <span class='math-var'>a</span> &middot; (1 &minus; <span class='math-var'>e</span><sup>2</sup>)</span>
-						<span class='den'>180&deg; (1 &minus; <span class='math-var'>e</span><sup>2</sup> sin<sup>2</sup><span class='math-var'>&phi;</span>)<sup>3/2</sup></span>
-					</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mn>1</mn></msubsup><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width="0.167em"></mspace><mi>a</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msup><mn>180</mn><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><msup><mi>sin</mi><mo>&#8289;</mo><mn>2</mn></msup><mi>ϕ</mi><msup><mo stretchy="false" form="postfix">)</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{lat}}^1 = \frac{\pi\,a\,(1-e^2)}{180^\circ (1-e^2 \sin^2\phi)^{\frac{3}{2}}}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(15)</div>
 			</div>
@@ -404,11 +384,7 @@
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>&theta;</span><sub>lat</sub> = 2 &middot;
-					<span class='fraction'>
-						<span class='num'>1</span>
-						<span class='den'><span class='math-var'>&Delta;</span><sup>1</sup><sub>lat</sub></span>
-					</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mfrac><mn>1</mn><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mn>1</mn></msubsup></mfrac></mrow><annotation encoding="application/x-tex">\theta_{\mathrm{lat}} = 2\ \frac{1}{\Delta_{\mathrm{lat}}^1}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(16)</div>
 			</div>
@@ -417,11 +393,7 @@
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>&Theta;</span><sub>lat</sub> = 2 &middot;
-					<span class='fraction'>
-						<span class='num'><span class='math-var'>N</span></span>
-						<span class='den'><span class='math-var'>&Delta;</span><sup>1</sup><sub>lat</sub></span>
-					</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Θ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mfrac><mi>N</mi><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mn>1</mn></msubsup></mfrac></mrow><annotation encoding="application/x-tex">\Theta_{\mathrm{lat}} = 2\ \frac{N}{\Delta_{\mathrm{lat}}^1}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(17)</div>
 			</div>
@@ -429,15 +401,11 @@
 			<!-- Subsection K: Longitude adjustment -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>K.</span><span>Longitude adjustment</span></h3>
 			<p>
-				As the lines of longitude converge at the poles, the distance spanned by them changes based on the latitude. It depends only on the radius of a circle of latitude. The length of a degree of longitude is given by the following equation [<a href='#ref-3'>3</a>]:
+				As the lines of longitude converge at the poles, the distance spanned by them changes based on the latitude. It depends only on the radius of a circle of latitude. The length of a degree of longitude is given by the following equation <a class='paper-citation' href='#ref-3'>[3]</a>:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>&Delta;</span><sup>1</sup><sub>lng</sub> =
-					<span class='fraction'>
-						<span class='num'>&pi; &middot; <span class='math-var'>a</span> &middot; cos <span class='math-var'>&phi;</span></span>
-						<span class='den'>180&deg; <span class='sqrt-symbol'>&radic;</span><span class='sqrt-body'>1 &minus; <span class='math-var'>e</span><sup>2</sup> sin<sup>2</sup><span class='math-var'>&phi;</span></span></span>
-					</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mn>1</mn></msubsup><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width="0.167em"></mspace><mi>a</mi><mspace width="0.167em"></mspace><mi>cos</mi><mo>&#8289;</mo><mi>ϕ</mi></mrow><mrow><msup><mn>180</mn><mo>∘</mo></msup><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><msup><mi>sin</mi><mo>&#8289;</mo><mn>2</mn></msup><mi>ϕ</mi></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{lng}}^1 = \frac{\pi\,a\,\cos\phi}{180^\circ \sqrt{1-e^2 \sin^2\phi}}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(18)</div>
 			</div>
@@ -446,11 +414,7 @@
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>&theta;</span><sub>lng</sub> = 2 &middot;
-					<span class='fraction'>
-						<span class='num'>1</span>
-						<span class='den'><span class='math-var'>&Delta;</span><sup>1</sup><sub>lng</sub></span>
-					</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mfrac><mn>1</mn><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mn>1</mn></msubsup></mfrac></mrow><annotation encoding="application/x-tex">\theta_{\mathrm{lng}} = 2\ \frac{1}{\Delta_{\mathrm{lng}}^1}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(19)</div>
 			</div>
@@ -459,11 +423,7 @@
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<span class='math-var'>&Theta;</span><sub>lng</sub> = 2 &middot;
-					<span class='fraction'>
-						<span class='num'><span class='math-var'>N</span></span>
-						<span class='den'><span class='math-var'>&Delta;</span><sup>1</sup><sub>lng</sub></span>
-					</span>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Θ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mfrac><mi>N</mi><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mn>1</mn></msubsup></mfrac></mrow><annotation encoding="application/x-tex">\Theta_{\mathrm{lng}} = 2\ \frac{N}{\Delta_{\mathrm{lng}}^1}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(20)</div>
 			</div>
