@@ -453,8 +453,8 @@
 
 		<!-- Footer metadata -->
 		<footer class='paper-footer-meta'>
-			<div><strong>doc v1.2.0</strong></div>
 			<div>Original Paper: <em>A method of encoding geographic latitude and longitude into sequence of words</em></div>
+			<div><strong>doc v1.2.0</strong></div>
 		</footer>
 
 	</article>
