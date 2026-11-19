@@ -19,7 +19,7 @@
 			<div class='gis-guide-card'><strong>Wolo output</strong><span>A Wolo reference and three dictionary words for the point. The grid targets roughly two-metre spacing.</span></div>
 			<div class='gis-guide-card'><strong>Your GIS keeps</strong><span>The original geometry, feature ID, attributes, coordinate reference system, and business rules.</span></div>
 		</div>
-		<p class='gis-guide-note'>A Wolo Code is a convenient location reference. It does not improve the accuracy of the source geometry or replace your GIS coordinates.</p>
+		<p class='gis-guide-note'>The grid spacing is about 2 m. Rounding to the nearest grid point can shift a decoded location by up to about 1 m north/south and 1 m east/west, or about 1.4 m horizontally in the worst case (half the cell diagonal). This rounding error is additional to any error in the source geometry, GNSS, or survey measurements. Keep the original GIS coordinates when finer precision is required.</p>
 	</section>
 
 	<section class='gis-guide-section'>
