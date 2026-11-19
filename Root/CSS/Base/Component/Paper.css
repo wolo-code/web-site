@@ -147,12 +147,27 @@ html.dark-mode .paper-version-tag {
 	color: #94a3b8;
 }
 
-/* Keep paper format, version and download together on one line. */
+/* Equal side columns anchor the version group at the page center. */
 .paper-actions {
-	flex-wrap: nowrap;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	gap: 8px;
 	white-space: nowrap;
 	font-size: clamp(0.55rem, 1.8vw, 0.82rem);
+}
+
+.paper-actions > .paper-meta-badge {
+	justify-self: end;
+}
+
+.paper-version-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.paper-actions > .paper-btn {
+	justify-self: start;
 }
 
 .paper-actions .paper-meta-badge,
