@@ -1,1 +1,3 @@
-/* Footer offset is flex-based in Framework Shell.css, not a length pull-up. */
+#main-wrapper > #footer-wrapper {
+	width: min(100%, 980px);
+}
