@@ -79,6 +79,11 @@ class GuideParser(HTMLParser):
             self.flush()
             self.mode = "code"
             self.buffer = []
+        elif tag == "input":
+            value = (attrs.get("value") or "").strip()
+            if value:
+                self.flush()
+                self.blocks.append(("code", value))
         elif tag == "br" and self.mode:
             self.buffer.append("\n")
 
@@ -186,7 +191,7 @@ class PdfGuide:
         self.text("GIS INTEGRATION GUIDE  |  CLIENT BRIEF", LEFT + 94, 40, 8, "F2", (0.38, 0.46, 0.49))
         self.line(LEFT, 64, PAGE_W-RIGHT, 64, (0.82, 0.87, 0.88))
         self.line(LEFT, 803, PAGE_W-RIGHT, 803, (0.82, 0.87, 0.88))
-        self.text("wolo.codes  |  SDK-first evaluation", LEFT, 813, 8, "F1", (0.38, 0.46, 0.49))
+        self.text("wolo.codes  |  evaluation guide", LEFT, 813, 8, "F1", (0.38, 0.46, 0.49))
         self.text(f"{number}", PAGE_W-RIGHT-7, 813, 8, "F2", (0.08, 0.45, 0.54))
         self.cursor = 84
 

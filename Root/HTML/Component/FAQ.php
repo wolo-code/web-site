@@ -66,13 +66,19 @@
 		<li>
 			<div class='content-li-title'>What if my city is not listed?</div>
 			<p>
-				Request it from the app. Until it is added, use a nearby listed city, or change the city used for the same point.
+				Request it from the app. You can also use a nearby listed city, or a region code: the region name, an index, and three words, for example India 1112 candle kiwi mango.
 			</p>
 		</li>
 		<li>
 			<div class='content-li-title'>Can I change the city for the same location?</div>
 			<p>
 				Yes. The same coordinates encode to different three-word codes relative to different cities.
+			</p>
+		</li>
+		<li>
+			<div class='content-li-title'>Can I use Wolo in my GIS?</div>
+			<p>
+				Yes. See the <a href='/gis_integration' data-target='gis_integration' class='content-link XURL'>GIS integration guide</a>.
 			</p>
 		</li>
 		<li>

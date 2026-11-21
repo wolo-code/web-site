@@ -52,6 +52,7 @@
 .gis-guide-actions {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: flex-end;
 	gap: 10px;
 }
 
@@ -162,6 +163,58 @@
 	font-size: .92em;
 }
 
+
+.gis-guide-url {
+	display: flex;
+	align-items: stretch;
+	margin: 10px 0;
+	border: 1px solid #dce6e9;
+	border-radius: 10px;
+	background: #f5f8fa;
+	min-width: 0;
+}
+
+.gis-guide-url:focus-within {
+	outline: 2px solid var(--gis-accent);
+	outline-offset: 1px;
+}
+
+.gis-guide-url input {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	padding: 14px 12px 14px 16px;
+	border: 0;
+	background: transparent;
+	color: #26343a;
+	font: .84rem/1.55 Consolas, 'Courier New', monospace;
+	outline: none;
+}
+
+.gis-guide-url-open {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 44px;
+	width: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0 10px 10px 0;
+	background: transparent;
+	color: #16576a !important;
+	text-decoration: none;
+	box-sizing: border-box;
+	cursor: pointer;
+}
+
+.gis-guide-url-open:hover,
+.gis-guide-url-open:focus-visible {
+	background: #e6eef1;
+	color: var(--gis-accent);
+	outline: none;
+}
+
 .gis-guide-code-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -203,6 +256,11 @@
 	font-size: .92rem;
 }
 
+.gis-guide a:not(.gis-guide-button):not(.gis-guide-url-open) {
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
 html.dark-mode .gis-guide {
 	--gis-ink: #e5eef0;
 	--gis-muted: #b2c0c4;
@@ -222,6 +280,25 @@ html.dark-mode .gis-guide pre {
 	border-color: #3d5158;
 	background: #142328;
 	color: #e5eef0;
+}
+
+html.dark-mode .gis-guide-url {
+	border-color: #3d5158;
+	background: #142328;
+}
+
+html.dark-mode .gis-guide-url input {
+	color: #e5eef0;
+}
+
+html.dark-mode .gis-guide-url-open {
+	color: #d3f2fa;
+}
+
+html.dark-mode .gis-guide-url-open:hover,
+html.dark-mode .gis-guide-url-open:focus-visible {
+	background: #1d3036;
+	color: #fff;
 }
 
 html.dark-mode .gis-guide-button {

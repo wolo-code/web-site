@@ -4,3 +4,5 @@
 public
 interim
 tools/label-generator/node_modules
+docs/_*
+docs/tmp/

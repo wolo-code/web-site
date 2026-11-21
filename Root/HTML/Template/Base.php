@@ -3,7 +3,8 @@
 <head>
 	<meta http-equiv='X-UA-Compatible' content='IE=edge' >
 	<meta http-equiv='Content-Type' content="text/html; charset=UTF-8" >
-	<meta name='title' content="<?php echo $desc.' - '.$config['project_title'] ?>" >
+	<meta name='title' content="<?php echo $title.' - '.$config['project_title'] ?>" >
+	<meta name='description' content="<?php echo $desc ?>" >
 	<meta name='author' content="<?php echo $config['author'] ?>" >
 	<meta name='viewport' content="width=device-width, initial-scale=1.0, viewport-fit=cover" >
 	<meta name='format-detection' content='telephone=no'>
@@ -16,7 +17,7 @@
 	<link rel='apple-touch-icon' type='image/png' href='/apple-touch-icon.png' >
 	<link rel='manifest' href='/manifest.json' >
 	<link href="<?php echo $config['base_url']; if($id != 'root') echo '/'.$id ?>" rel='canonical' >
-	<title><?php echo $desc.' - '.$config['project_title']; ?></title>
+	<title><?php echo $title.' - '.$config['project_title']; ?></title>
 <?php if($bPublish) {
 		require '../JS/Fragment/GA_HeadScript.php';
 		require '../JS/Fragment/GA_track.js'; ?>
