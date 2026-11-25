@@ -3,7 +3,7 @@
 
 		<!-- Paper Header -->
 		<header class='paper-header'>
-			<h1 class='paper-main-title'>A method of encoding geographic latitude and longitude into sequence of words</h1>
+			<h1 class='paper-main-title'>Wolo Codes for Geographic Grid Addresses and Exact Decimal Coordinates</h1>
 			<div class='paper-authors'>
 				<div class='paper-author-name'>Ujjwal Singh</div>
 				<div class='paper-author-affil'>
@@ -14,7 +14,7 @@
 			</div>
 			<div class='paper-actions'>
 				<strong class='paper-meta-badge'>IEEE Conference Paper Format</strong>
-				<span class='paper-version-group'><span aria-hidden='true'>|</span> <span class='paper-version-tag'>doc v1.2.0</span> <span aria-hidden='true'>|</span></span>
+				<span class='paper-version-group'><span aria-hidden='true'>|</span> <span class='paper-version-tag'>doc v1.3.0</span> <span aria-hidden='true'>|</span></span>
 				<a class='paper-btn paper-btn-primary' href='/paper/wolo-technical-paper.pdf' target='_blank' rel='noopener' title='Download complete paper in original IEEE PDF format'>
 					<span>Download PDF</span>
 					<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z'/></svg>
@@ -25,7 +25,7 @@
 		<!-- Abstract & Keywords -->
 		<div class='paper-abstract-box'>
 			<p>
-				<span class='paper-abstract-title'>Abstract&mdash;</span>Geographic coordinates are long complex set of numbers and symbols that are difficult to communicate e.g. 27.9881 N, 86.9250 E. The solution presented here transforms geo coordinates into a sequence of three words preceded with the name of the locality it belongs to, which is generally a city (e.g. Bangalore cat apple tomato) or a region with an anchor index for rural and global coverage (e.g. Nepal 1112 candle kiwi mango). The size of the dictionary of the words used is only 1024 words. Thereby allowing the most simple words to be chosen that are unambiguous and easy to communicate.
+				<span class='paper-abstract-title'>Abstract&mdash;</span>The short Wolo Code represents a geographic position by a locality reference and three words from a 1024-word dictionary. The locality reference identifies a city or an indexed regional anchor. The three words resolve to a point on a grid with nominal 2&nbsp;m spacing. This paper proposes a Precision Wolo Code whose dot suffix identifies a decimal coordinate pair within the existing grid cell.
 			</p>
 			<div class='paper-keywords'>
 				<strong>Keywords:</strong> Geographic latitude longitude, word encoding
@@ -36,7 +36,7 @@
 		<section>
 			<h2 class='paper-sec-heading'><span class='paper-sec-num'>I.</span><span>Introduction</span></h2>
 			<p>
-				It is generally difficult to communicate coordinates, and to manually input them into a computer system. On the other hand words are easy &ndash; both to communicate and input; and also to remember. Thus transforming the geographic co-ordinates into words, from which the original data can be retrieved &ndash; makes it easy to handle. Of the output code &ndash; the name of the locality in the beginning (a city name, or a region name followed by a local anchor index) specifies the central reference point and the next three words specify the exact point relative to it. Additionally if the locality is implicit, the three words alone suffice.
+				Words can make coordinates easier to communicate, enter, and remember. In the short format, the locality reference specifies the grid and the three words identify the rounded grid point. If the locality is implicit, the three words alone suffice to identify that point. Multiple input positions can share the same short code. The proposed precision suffix uses the grid cell to narrow the set of possible decimal coordinates. Exactness refers to the recovery of the encoded values. Measurement accuracy depends on the source.
 			</p>
 		</section>
 
@@ -169,11 +169,7 @@
 			<!-- Subsection D: Mapping -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>D.</span><span>Mapping</span></h3>
 			<p>
-				A number system is based on the progressive series of weighted symbols.<br>
-				In wcode we use 1024 symbols.
-			</p>
-			<p>
-				The 3 10-bit numbers of the output code are mapped to words from a dictionary of 2<sup>10</sup> = 1024 weighted words.
+				Wolo maps each 10-bit value to the word at the corresponding zero-based index in the ordered 1,024-word WCode dictionary <a class='paper-citation' href='#ref-1'>[1]</a>. The examples use wordlist version 7.
 			</p>
 
 			<!-- Table 1 -->
@@ -193,19 +189,19 @@
 							<td style='text-align: right;'>1</td>
 							<td style='text-align: center;'>0</td>
 							<td style='text-align: center; font-family: monospace;'>00000 00000</td>
-							<td style='text-align: left;'>apple</td>
+							<td style='text-align: left;'>act</td>
 						</tr>
 						<tr>
 							<td style='text-align: right;'>2</td>
 							<td style='text-align: center;'>1</td>
 							<td style='text-align: center; font-family: monospace;'>00000 00001</td>
-							<td style='text-align: left;'>mango</td>
+							<td style='text-align: left;'>actor</td>
 						</tr>
 						<tr>
 							<td style='text-align: right;'>3</td>
 							<td style='text-align: center;'>2</td>
 							<td style='text-align: center; font-family: monospace;'>00000 00010</td>
-							<td style='text-align: left;'>tomato</td>
+							<td style='text-align: left;'>air</td>
 						</tr>
 						<tr>
 							<td style='text-align: right;'>&hellip;</td>
@@ -217,7 +213,7 @@
 							<td style='text-align: right;'>1024</td>
 							<td style='text-align: center;'>1023</td>
 							<td style='text-align: center; font-family: monospace;'>11111 11111</td>
-							<td style='text-align: left;'>zebra</td>
+							<td style='text-align: left;'>zinc</td>
 						</tr>
 					</tbody>
 				</table>
@@ -264,14 +260,14 @@
 					<strong>E.g.</strong> <code>Nepal 1112 candle kiwi mango</code> &ensp;<em>(or <code>India 1112 candle kiwi mango</code>)</em>
 				</p>
 				<p>
-					Here, the numeric <code>&lt;index&gt;</code> identifies the 1-based local anchor tile within that region's namespace, establishing the local grid origin <span class='math-var'>C'</span>. The subsequent three words specify the exact relative point within that tile at the standard 2&nbsp;m resolution using the identical 30-bit word encoding algorithm and 1024-word dictionary.
+					Here, the numeric <code>&lt;index&gt;</code> identifies the 1-based local anchor tile within that region's namespace, establishing the local grid origin <span class='math-var'>C'</span>. The subsequent three words identify the rounded point on the nominal 2&nbsp;m grid using the same 30-bit packing and dictionary.
 				</p>
 			</div>
 
 			<!-- Subsection F: Reversal -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>F.</span><span>Reversal</span></h3>
 			<p>
-				The above process is reversed to obtain the original co-ordinates of the point <span class='math-var'>P'</span> from the output code <span class='math-var'>W</span> by:
+				The above process is reversed to obtain the coordinates of the point <span class='math-var'>P'</span> from the output code <span class='math-var'>W</span> by:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
@@ -311,12 +307,11 @@
 				<div class='eq-num'>(12)</div>
 			</div>
 			<p>
-				Thus effectively the resolution on either side is only 1 m.<br>
-				And,
+				Rounding to a valid grid point introduces up to half a step of error along each grid axis. The nominal grid span is
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>65.534</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">D = 65.534\ \mathrm{km}</annotation></semantics></math>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>65.536</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">D = 65.536\ \mathrm{km}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(13)</div>
 			</div>
@@ -334,7 +329,7 @@
 
 			<p>
 				Since the surface of Earth is not a perfect sphere as it is compressed from top and bottom, it is best represented by a spheroid.<br>
-				The maths used below assumes this approximation and conforms to World Geodetic System &ndash; WGS84 <a class='paper-citation' href='#ref-1'>[1]</a>.<br>
+				The maths used below assumes this approximation and conforms to World Geodetic System &ndash; WGS84 <a class='paper-citation' href='#ref-2'>[2]</a>.<br>
 				The values of the axes of the WGS84 ellipsoid is as given below:
 			</p>
 
@@ -371,7 +366,7 @@
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>J.</span><span>Latitude adjustment</span></h3>
 			<p>
 				The span angle <span class='math-var math-var-upright'>&Theta;</span> for latitude is independent of longitude but has to be adjusted based on latitude.<br>
-				Since, the length of a degree of latitude is given by the following equation <a class='paper-citation' href='#ref-2'>[2]</a>:
+				Since, the length of a degree of latitude is given by the following equation <a class='paper-citation' href='#ref-3'>[3]</a>:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
@@ -401,7 +396,7 @@
 			<!-- Subsection K: Longitude adjustment -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>K.</span><span>Longitude adjustment</span></h3>
 			<p>
-				As the lines of longitude converge at the poles, the distance spanned by them changes based on the latitude. It depends only on the radius of a circle of latitude. The length of a degree of longitude is given by the following equation <a class='paper-citation' href='#ref-3'>[3]</a>:
+				As the lines of longitude converge at the poles, the distance spanned by them changes based on the latitude. It depends only on the radius of a circle of latitude. The length of a degree of longitude is given by the following equation <a class='paper-citation' href='#ref-4'>[4]</a>:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
@@ -429,22 +424,63 @@
 			</div>
 		</section>
 
+		<section>
+			<h2 class='paper-sec-heading'><span class='paper-sec-num'>III.</span><span>Precision Wolo Code</span></h2>
+			<p>A Precision Wolo Code appends a dot and a space-separated suffix to the three words of a short Wolo Code. The suffix carries the decimal precision and the rank of the input pair within that grid cell. Removing the suffix recovers the short code.</p>
+			<p>Let <var>p</var> be the greater of the two supplied decimal-place counts, including trailing zeros, and let <var>S</var> = 10<sup><var>p</var></sup>. The decoder returns both axes to <var>p</var> places. The format uses the same ordered dictionary and writes the most significant digit first.</p>
+
+			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>A.</span><span>Ranking positions within a cell</span></h3>
+			<p>The web precision profile rounds the grid origin to 12 decimal places and the angular steps to 15, then uses those values as exact decimals. The grid parameters must stay stable for previously issued codes. A reversible transformation, such as reflection or translation by whole degrees, places the input on the grid's decimal lattice.</p>
+			<p>For axis <var>j</var>, let <var>o</var><sub>j</sub> be its origin, <var>d</var><sub>j</sub> its angular step, and <var>i</var><sub>j</sub> its short-code index. Halfway ties round toward the larger index. The first eligible scaled integer and the number of eligible integers are</p>
+			<div class='paper-equation' id='eq-21'>
+				<div class='eq-math'>L<sub>j</sub> = ⌈S(o<sub>j</sub> + (i<sub>j</sub> − ½)d<sub>j</sub>)⌉</div>
+				<div class='eq-num'>(21)</div>
+			</div>
+			<div class='paper-equation' id='eq-22'>
+				<div class='eq-math'>n<sub>j</sub> = ⌈S(o<sub>j</sub> + (i<sub>j</sub> + ½)d<sub>j</sub>)⌉ − L<sub>j</sub></div>
+				<div class='eq-num'>(22)</div>
+			</div>
+			<p>For the scaled pair (<var>x</var>, <var>y</var>) in the grid frame, the rank is</p>
+			<div class='paper-equation' id='eq-23'>
+				<div class='eq-math'>r = (x − L<sub>1</sub>)n<sub>2</sub> + (y − L<sub>2</sub>)</div>
+				<div class='eq-num'>(23)</div>
+			</div>
+
+			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>B.</span><span>Encoding the suffix</span></h3>
+			<p>Each offset must lie in [0, <var>n</var><sub>j</sub>). Encode the precision in base 512, adding 512 to each digit except the last. Use a leading zero digit only for zero itself. Encode the rank in exactly <var>k</var> base-1024 words, padding with zero digits on the left. Use the least nonnegative <var>k</var> for which 1024<sup><var>k</var></sup> ≥ <var>n</var><sub>1</sub><var>n</var><sub>2</sub>. A cell with one eligible pair needs only the precision field.</p>
+
+			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>C.</span><span>Decoding and validation</span></h3>
+			<p>Read the precision through the first dictionary index below 512. Compute the cell bounds and divide the rank by <var>n</var><sub>2</sub>. The quotient and remainder give the two offsets. Reject malformed fields, empty cells, and incorrect rank lengths or values. The decoded pair must invert to valid geographic coordinates and reproduce the short prefix. Use latitude and longitude directly when the grid cannot preserve the pair.</p>
+
+			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>D.</span><span>Worked example</span></h3>
+			<p>For (28.2101130, 83.9901909) in decimal degrees, Nepal 45 has grid indices (14173, 28202). At seven decimal places, the cell has scaled minima (282101008, 839901851) and axis counts (180, 203). The rank 24824 takes two words after the precision word.</p>
+			<div class='paper-code-example'>
+				<code>Nepal 45 judge task tsunami.angle axle dinosaur</code>
+			</div>
+		</section>
+
 		<!-- References -->
 		<section>
-			<h2 class='paper-sec-heading'><span class='paper-sec-num'>III.</span><span>References</span></h2>
+			<h2 class='paper-sec-heading'><span>References</span></h2>
 			<ol class='paper-ref-list'>
 				<li id='ref-1'>
 					<span class='paper-ref-num'>[1]</span>
-					World Geodetic System &ndash; 1984 (WGS84) Manual.<br>
-					<a class='content-link paper-ref-link' href='https://gis.icao.int/eganp/webpdf/REF08-Doc9674.pdf' target='_blank' rel='noopener'>https://gis.icao.int/eganp/webpdf/REF08-Doc9674.pdf</a>
+					WCode, <em>WordList</em>, version 7.<br>
+					<a class='content-link paper-ref-link' href='https://wcodes.org/wordlist'>Public wordlist</a> and
+					<a class='content-link paper-ref-link' href='https://github.com/wcodes-org/wordlist/blob/5e5cf4f86f3ad8cd2e95aa1f38f3b22e213d4148/wordlist.json'>versioned JSON snapshot</a>.
 				</li>
 				<li id='ref-2'>
 					<span class='paper-ref-num'>[2]</span>
-					Osborne, Peter (2013). &ldquo;Chapters 5, 6&rdquo;. <em>The Mercator Projections</em>. doi:10.5281/zenodo.35392. for LaTeX code and figures.<br>
-					<a class='content-link paper-ref-link' href='https://doi.org/10.5281/zenodo.35392' target='_blank' rel='noopener'>https://doi.org/10.5281/zenodo.35392</a>
+					World Geodetic System &ndash; 1984 (WGS84) Manual.<br>
+					<a class='content-link paper-ref-link' href='https://gis.icao.int/eganp/webpdf/REF08-Doc9674.pdf' target='_blank' rel='noopener'>https://gis.icao.int/eganp/webpdf/REF08-Doc9674.pdf</a>
 				</li>
 				<li id='ref-3'>
 					<span class='paper-ref-num'>[3]</span>
+					Osborne, Peter (2013). &ldquo;Chapters 5, 6&rdquo;. <em>The Mercator Projections</em>. doi:10.5281/zenodo.35392. for LaTeX code and figures.<br>
+					<a class='content-link paper-ref-link' href='https://doi.org/10.5281/zenodo.35392' target='_blank' rel='noopener'>https://doi.org/10.5281/zenodo.35392</a>
+				</li>
+				<li id='ref-4'>
+					<span class='paper-ref-num'>[4]</span>
 					Rapp, Richard H. (1991). &ldquo;Chapter 3&rdquo;. <em>Geometric Geodesy, Part I</em>. Columbus, OH: Dept. of Geodetic Science and Surveying, Ohio State Univ.<br>
 					<a class='content-link paper-ref-link' href='http://hdl.handle.net/1811/24333' target='_blank' rel='noopener'>http://hdl.handle.net/1811/24333</a>
 				</li>
@@ -453,8 +489,8 @@
 
 		<!-- Footer metadata -->
 		<footer class='paper-footer-meta'>
-			<div>Original Paper: <em>A method of encoding geographic latitude and longitude into sequence of words</em></div>
-			<div><strong>doc v1.2.0</strong></div>
+			<div><em>Wolo Codes for Geographic Grid Addresses and Exact Decimal Coordinates</em></div>
+			<div><strong>doc v1.3.0</strong></div>
 		</footer>
 
 	</article>
