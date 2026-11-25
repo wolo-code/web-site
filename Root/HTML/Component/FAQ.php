@@ -15,10 +15,11 @@
 			</p>
 		</li>
 		<li>
-			<div class='content-li-title'>Is it unique?</div>
+			<div class='content-li-title'>Can one location have more than one Wolo Code?</div>
 			<p>
-				City plus three words is unique.<br>
-				The three words by themselves are unique only inside that city, so always share the city name with the words.
+				Each full Wolo Code identifies one location. A location can have several valid codes when different references cover it.
+				City and region names serve as geographic reference points only. Their use implies no position on political boundaries or sovereignty.
+				When sharing a code, include the city name or the region name and index, along with all three words.
 			</p>
 		</li>
 		<li>
