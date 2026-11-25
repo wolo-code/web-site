@@ -15,7 +15,7 @@
 			<div class='paper-actions'>
 				<strong class='paper-meta-badge'>IEEE Conference Paper Format</strong>
 				<span class='paper-version-group'><span aria-hidden='true'>|</span> <span class='paper-version-tag'>doc v1.3.0</span> <span aria-hidden='true'>|</span></span>
-				<a class='paper-btn paper-btn-primary' href='/paper/wolo-technical-paper.pdf?v=fig1-label' target='_blank' rel='noopener' title='Download complete paper in original IEEE PDF format'>
+				<a class='paper-btn paper-btn-primary' href='/paper/wolo-technical-paper.pdf?v=figure-and-spacing' target='_blank' rel='noopener' title='Download complete paper in original IEEE PDF format'>
 					<span>Download PDF</span>
 					<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z'/></svg>
 				</a>
@@ -235,10 +235,10 @@
 					For locations within a registered city boundary, the name of the city precedes the three words of output code <span class='math-var'>W'</span>:
 				</p>
 				<div class='paper-code-example'>
-					<code>&#92; &lt;city&gt; &lt;word<sub>1</sub>&gt; &lt;word<sub>2</sub>&gt; &lt;word<sub>3</sub>&gt; /</code>
+					<code>&#92;&nbsp;&lt;city&gt; &lt;word<sub>1</sub>&gt; &lt;word<sub>2</sub>&gt; &lt;word<sub>3</sub>&gt;&nbsp;/</code>
 				</div>
 				<p class='paper-example-caption'>
-					<strong>E.g.</strong> <code>&#92; Bangalore cat apple tomato /</code>
+					<strong>E.g.</strong> <code>&#92;&nbsp;Bangalore cat apple tomato&nbsp;/</code>
 				</p>
 			</div>
 
@@ -251,10 +251,10 @@
 					The globe is partitioned into a fixed grid of half-degree anchor tiles (360 rows &times; 720 columns, each tile spanning 0.5&deg; &times; 0.5&deg;). Each named geographic region or administrative territory (countries, states, physical features) maintains a deterministic, frozen index of its intersecting global anchor tiles.
 				</p>
 				<div class='paper-code-example'>
-					<code>&#92; &lt;region&gt; &lt;index&gt; &lt;word<sub>1</sub>&gt; &lt;word<sub>2</sub>&gt; &lt;word<sub>3</sub>&gt; /</code>
+					<code>&#92;&nbsp;&lt;region&gt; &lt;index&gt; &lt;word<sub>1</sub>&gt; &lt;word<sub>2</sub>&gt; &lt;word<sub>3</sub>&gt;&nbsp;/</code>
 				</div>
 				<p class='paper-example-caption'>
-					<strong>E.g.</strong> <code>&#92; Nepal 1112 candle kiwi mango /</code> &ensp;<em>(or <code>&#92; India 1112 candle kiwi mango /</code>)</em>
+					<strong>E.g.</strong> <code>&#92;&nbsp;Nepal 1112 candle kiwi mango&nbsp;/</code> &ensp;<em>(or <code>&#92;&nbsp;India 1112 candle kiwi mango&nbsp;/</code>)</em>
 				</p>
 				<p>
 					Here, the numeric <code>&lt;index&gt;</code> identifies the 1-based local anchor tile within that region's namespace, establishing the local grid origin <span class='math-var'>C'</span>. The subsequent three words identify the rounded point on the nominal 2&nbsp;m grid using the same 30-bit packing and dictionary.
@@ -452,7 +452,7 @@
 			<p>For (28.2101130, 83.9901909) in decimal degrees, the Nepal 45 grid gives indices (14173, 28202). Packing these indices gives dictionary indices (442, 881, 938), which map to <em>judge task tsunami</em>.</p>
 			<p>At seven decimal places, the cell has scaled minima (282101008, 839901851) and axis counts (180, 203). The scaled input (282101130, 839901909) gives offsets (122, 58), so the rank is 122 &times; 203 + 58 = 24824. The precision index 7 maps to <em>angle</em>. The two base-1024 rank digits (24, 248) map to <em>axle dinosaur</em>.</p>
 			<div class='paper-code-example'>
-				<code>&#92; Nepal 45 judge task tsunami . angle axle dinosaur /</code>
+				<code>&#92;&nbsp;Nepal 45 judge task tsunami . angle axle dinosaur&nbsp;/</code>
 			</div>
 		</section>
 
