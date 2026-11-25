@@ -44,9 +44,8 @@
 		<section>
 			<h2 class='paper-sec-heading'><span class='paper-sec-num'>II.</span><span>Theory</span></h2>
 			<p>
-				Let there be a square grid <span class='math-var'>G</span> of <span class='math-var'>N</span> units.
+				Let <var>G</var> be a square grid with <var>N</var> addressable points on each axis, where <var>L</var> is the number of bits per axis index.
 			</p>
-			<p>where,</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
 					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>L</mi></msup></mrow><annotation encoding="application/x-tex">N = 2^{L}</annotation></semantics></math>
@@ -54,9 +53,8 @@
 				<div class='eq-num' id='eq-1'>(1)</div>
 			</div>
 			<p>
-				and, <span class='math-var'>L</span> is Length in bits available for addressing one axis index of the two axes with any 3 of the 1024 words.
+				Each of the three words stores a 10-bit dictionary index. The resulting 30 bits are split evenly between the two axes.
 			</p>
-			<p>Since,</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
 					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>10</mn></msup><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">2^{10} = 1024</annotation></semantics></math>
@@ -109,7 +107,7 @@
 				Let <span class='math-var math-var-upright'>&Delta;</span> be the minimum distance in meters we want to resolve.<br>
 				<span class='math-var math-var-upright'>&Delta;</span> is thus the distance between two consecutive integral points of the grid on any given axis.
 			</p>
-			<p>Then the total distance spanned by each side of the grid is:</p>
+			<p>The nominal grid width is given by (5). The first and last indexed points on each axis are <var>N</var> &minus; 1 steps apart.</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
 					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>N</mi><mo>×</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">D = N \times \Delta</annotation></semantics></math>
@@ -120,12 +118,12 @@
 				Let <span class='math-var math-var-upright'>&Theta;</span> (capital theta) be the angle that spans the total distance <span class='math-var'>D</span>.
 			</p>
 			<p>
-				Similarly, <span class='math-var'>&theta;</span> (lowercase theta) spans the distance <span class='math-var math-var-upright'>&Delta;</span>.
+				Similarly, <span class='math-var'>&theta;</span> (lowercase theta) spans one grid step <span class='math-var math-var-upright'>&Delta;</span>. Both angles have separate latitude and longitude values, calculated in the Latitude adjustment and Longitude adjustment subsections.
 			</p>
 			<p>The grid <span class='math-var'>G</span>'s origin <span class='math-var'>C'</span> has global co-ordinates:</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><mfrac><mi mathvariant="normal">Θ</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>C</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><mfrac><mi mathvariant="normal">Θ</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C&#39;_{(\mathrm{lat},\mathrm{lng})} = \left(C_{\mathrm{lat}} - \frac{\Theta}{2},\ C_{\mathrm{lng}} - \frac{\Theta}{2}\right)</annotation></semantics></math>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><mfrac><msub><mi mathvariant="normal">Θ</mi><mtext>lat</mtext></msub><mn>2</mn></mfrac><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>C</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><mfrac><msub><mi mathvariant="normal">Θ</mi><mtext>lng</mtext></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C&#39;_{(\mathrm{lat},\mathrm{lng})} = \left(C_{\mathrm{lat}} - \frac{\Theta_{\mathrm{lat}}}{2},\ C_{\mathrm{lng}} - \frac{\Theta_{\mathrm{lng}}}{2}\right)</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(6)</div>
 			</div>
@@ -137,14 +135,14 @@
 			<p>Thus,</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mi>x</mi></msub><mo>=</mo><mi>round</mi><mo>&#8289;</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><mi>θ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P&#39;_x = \operatorname{round}\left(\frac{P_{\mathrm{lat}} - C&#39;_{\mathrm{lat}}}{\theta}\right)</annotation></semantics></math>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mi>x</mi></msub><mo>=</mo><mi>round</mi><mo>&#8289;</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><msub><mi>θ</mi><mtext>lat</mtext></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P&#39;_x = \operatorname{round}\left(\frac{P_{\mathrm{lat}} - C&#39;_{\mathrm{lat}}}{\theta_{\mathrm{lat}}}\right)</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(7)</div>
 			</div>
 			<p>and</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mi>y</mi></msub><mo>=</mo><mi>round</mi><mo>&#8289;</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub></mrow><mi>θ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P&#39;_y = \operatorname{round}\left(\frac{P_{\mathrm{lng}} - C&#39;_{\mathrm{lng}}}{\theta}\right)</annotation></semantics></math>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mi>y</mi></msub><mo>=</mo><mi>round</mi><mo>&#8289;</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub></mrow><msub><mi>θ</mi><mtext>lng</mtext></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P&#39;_y = \operatorname{round}\left(\frac{P_{\mathrm{lng}} - C&#39;_{\mathrm{lng}}}{\theta_{\mathrm{lng}}}\right)</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(8)</div>
 			</div>
@@ -153,8 +151,7 @@
 			<!-- Subsection C: Packing -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>C.</span><span>Packing</span></h3>
 			<p>
-				<span class='math-var'>P'<sub>x</sub></span> and <span class='math-var'>P'<sub>y</sub></span> are 15 bit numbers.<br>
-				Thus totally they require 30 bits; and therefor: 3 &ndash; base-1024 numbers, to be packed into.<br>
+				<span class='math-var'>P'<sub>x</sub></span> and <span class='math-var'>P'<sub>y</sub></span> are 15-bit indices. Pack them into three 10-bit dictionary indices.<br>
 				The relative latitude's (<span class='math-var'>P'<sub>x</sub></span>) first 10 bits go into the first number of the output code <span class='math-var'>W</span> as <span class='math-var'>W<sub>1</sub></span>. The relative longitude's (<span class='math-var'>P'<sub>y</sub></span>) first 10 bits go into the second number <span class='math-var'>W<sub>2</sub></span>. The remaining 5 bits of the relative latitude go into the first 5 bits of the third number <span class='math-var'>W<sub>3</sub></span> and finally the longitude's last 5 bits go into its last 5 bits.
 			</p>
 
@@ -220,7 +217,7 @@
 			</div>
 
 			<p>
-				Only the simplest words that have easy pronunciation and spellings, and are distinct are used.
+				The dictionary order determines the word associated with each index.
 			</p>
 			<p>
 				The three numbers of output code <span class='math-var'>W</span> are mapped to the corresponding words from this table as <span class='math-var'>W<sub>1</sub></span> to <span class='math-var'>W'<sub>1</sub></span> and so on as <span class='math-var'>W'</span>.
@@ -267,18 +264,18 @@
 			<!-- Subsection F: Reversal -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>F.</span><span>Reversal</span></h3>
 			<p>
-				The above process is reversed to obtain the coordinates of the point <span class='math-var'>P'</span> from the output code <span class='math-var'>W</span> by:
+				Look up the three words in the dictionary and reverse the bit packing to recover the grid indices. Equations (9) and (10) then give the coordinates of the rounded grid point <var>P'</var>.
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><msub><msup><mi>P</mi><mo>′</mo></msup><mi>x</mi></msub><mo>×</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">P&#39;_{\mathrm{lat}} = C&#39;_{\mathrm{lat}} + P&#39;_x \times \theta</annotation></semantics></math>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><msub><msup><mi>P</mi><mo>′</mo></msup><mi>x</mi></msub><mo>×</mo><msub><mi>θ</mi><mtext>lat</mtext></msub></mrow><annotation encoding="application/x-tex">P&#39;_{\mathrm{lat}} = C&#39;_{\mathrm{lat}} + P&#39;_x \times \theta_{\mathrm{lat}}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(9)</div>
 			</div>
 			<p>and</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>+</mo><msub><msup><mi>P</mi><mo>′</mo></msup><mi>y</mi></msub><mo>×</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">P&#39;_{\mathrm{lng}} = C&#39;_{\mathrm{lng}} + P&#39;_y \times \theta</annotation></semantics></math>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>P</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><msub><msup><mi>C</mi><mo>′</mo></msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>+</mo><msub><msup><mi>P</mi><mo>′</mo></msup><mi>y</mi></msub><mo>×</mo><msub><mi>θ</mi><mtext>lng</mtext></msub></mrow><annotation encoding="application/x-tex">P&#39;_{\mathrm{lng}} = C&#39;_{\mathrm{lng}} + P&#39;_y \times \theta_{\mathrm{lng}}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(10)</div>
 			</div>
@@ -345,8 +342,8 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td style='text-align: center;'>6 378 137 . 0 m</td>
-							<td style='text-align: center;'>6 356 752 . 314 140 m</td>
+							<td style='text-align: center;'>6,378,137.0&nbsp;m</td>
+							<td style='text-align: center;'>6,356,752.314140&nbsp;m</td>
 						</tr>
 					</tbody>
 				</table>
@@ -365,12 +362,11 @@
 			<!-- Subsection J: Latitude adjustment -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>J.</span><span>Latitude adjustment</span></h3>
 			<p>
-				The span angle <span class='math-var math-var-upright'>&Theta;</span> for latitude is independent of longitude but has to be adjusted based on latitude.<br>
-				Since, the length of a degree of latitude is given by the following equation <a class='paper-citation' href='#ref-3'>[3]</a>:
+				The length of one degree of latitude varies with latitude. Equation (15) gives the local length on the WGS84 ellipsoid <a class='paper-citation' href='#ref-3'>[3]</a>:
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mn>1</mn></msubsup><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width="0.167em"></mspace><mi>a</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msup><mn>180</mn><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><msup><mi>sin</mi><mo>&#8289;</mo><mn>2</mn></msup><mi>ϕ</mi><msup><mo stretchy="false" form="postfix">)</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{lat}}^1 = \frac{\pi\,a\,(1-e^2)}{180^\circ (1-e^2 \sin^2\phi)^{\frac{3}{2}}}</annotation></semantics></math>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mn>1</mn></msubsup><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width="0.167em"></mspace><mi>a</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msup><mn>180</mn><mo>∘</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><msup><mi mathvariant="normal">sin</mi><mn>2</mn></msup><mo>&#8289;</mo><mi>ϕ</mi><msup><mo stretchy="false" form="postfix">)</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{lat}}^1 = \frac{\pi\,a\,(1-e^2)}{180^\circ (1-e^2 \sin^2\phi)^{\frac{3}{2}}}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(15)</div>
 			</div>
@@ -400,7 +396,7 @@
 			</p>
 			<div class='paper-equation'>
 				<div class='eq-math'>
-					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mn>1</mn></msubsup><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width="0.167em"></mspace><mi>a</mi><mspace width="0.167em"></mspace><mi>cos</mi><mo>&#8289;</mo><mi>ϕ</mi></mrow><mrow><msup><mn>180</mn><mo>∘</mo></msup><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><msup><mi>sin</mi><mo>&#8289;</mo><mn>2</mn></msup><mi>ϕ</mi></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{lng}}^1 = \frac{\pi\,a\,\cos\phi}{180^\circ \sqrt{1-e^2 \sin^2\phi}}</annotation></semantics></math>
+					<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mn>1</mn></msubsup><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width="0.167em"></mspace><mi>a</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">cos</mi><mo>&#8289;</mo><mi>ϕ</mi></mrow><mrow><msup><mn>180</mn><mo>∘</mo></msup><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><msup><mi mathvariant="normal">sin</mi><mn>2</mn></msup><mo>&#8289;</mo><mi>ϕ</mi></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{lng}}^1 = \frac{\pi\,a\,\cos\phi}{180^\circ \sqrt{1-e^2 \sin^2\phi}}</annotation></semantics></math>
 				</div>
 				<div class='eq-num'>(18)</div>
 			</div>
@@ -426,11 +422,11 @@
 
 		<section>
 			<h2 class='paper-sec-heading'><span class='paper-sec-num'>III.</span><span>Precision Wolo Code</span></h2>
-			<p>A Precision Wolo Code appends a space-separated dot and suffix to the three words of a short Wolo Code. The suffix carries the decimal precision and the rank of the input pair within that grid cell. Removing the suffix recovers the short code.</p>
-			<p>Let <var>p</var> be the greater of the two supplied decimal-place counts, including trailing zeros, and let <var>S</var> = 10<sup><var>p</var></sup>. The decoder returns both axes to <var>p</var> places. The format uses the same ordered dictionary and writes the most significant digit first.</p>
+			<p>A Precision Wolo Code appends a space-separated dot and suffix to the three words of a short Wolo Code. The suffix carries the decimal precision and the rank of the input pair within that grid cell. Removing the dot and suffix recovers the short code.</p>
+			<p>Let <var>p</var> be the greater of the two supplied decimal-place counts, including trailing zeros, and let <var>S</var> = 10<sup><var>p</var></sup>. The decoder returns both axes to <var>p</var> places. Use exact decimal or integer arithmetic on the supplied digits. The format uses the same ordered dictionary and writes the most significant digit first.</p>
 
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>A.</span><span>Ranking positions within a cell</span></h3>
-			<p>The web precision profile rounds the grid origin to 12 decimal places and the angular steps to 15, then uses those values as exact decimals. The grid parameters must stay stable for previously issued codes. A reversible transformation, such as reflection or translation by whole degrees, places the input on the grid's decimal lattice.</p>
+			<p>The web precision profile rounds the grid origin to 12 decimal places and the angular steps to 15, then uses those values as exact decimals. The reference and grid parameters must stay stable for previously issued codes. Any transformation into the grid frame must be reversible and preserve the decimal lattice, as reflection and translation by whole degrees do.</p>
 			<p>For axis <var>j</var>, let <var>o</var><sub>j</sub> be its origin, <var>d</var><sub>j</sub> its angular step, and <var>i</var><sub>j</sub> its short-code index. Halfway ties round toward the larger index. The first eligible scaled integer and the number of eligible integers are</p>
 			<div class='paper-equation' id='eq-21'>
 				<div class='eq-math'>L<sub>j</sub> = ⌈S(o<sub>j</sub> + (i<sub>j</sub> − ½)d<sub>j</sub>)⌉</div>
@@ -450,10 +446,11 @@
 			<p>Each offset must lie in [0, <var>n</var><sub>j</sub>). Encode the precision in base 512, adding 512 to each digit except the last. Use a leading zero digit only for zero itself. Encode the rank in exactly <var>k</var> base-1024 words, padding with zero digits on the left. Use the least nonnegative <var>k</var> for which 1024<sup><var>k</var></sup> ≥ <var>n</var><sub>1</sub><var>n</var><sub>2</sub>. A cell with one eligible pair needs only the precision field.</p>
 
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>C.</span><span>Decoding and validation</span></h3>
-			<p>Read the precision through the first dictionary index below 512. Compute the cell bounds and divide the rank by <var>n</var><sub>2</sub>. The quotient and remainder give the two offsets. Reject malformed fields, empty cells, and incorrect rank lengths or values. The decoded pair must invert to valid geographic coordinates and reproduce the short prefix. Use latitude and longitude directly when the grid cannot preserve the pair.</p>
+			<p>Read precision digits until the first dictionary index below 512. Subtract 512 from each preceding index to recover its base-512 digit. Compute the cell bounds and divide the rank by <var>n</var><sub>2</sub>. The quotient and remainder give the two offsets. Reject malformed fields, empty cells, and incorrect rank lengths or values. The decoded pair must invert to valid geographic coordinates and reproduce the short prefix under the same locality reference. Use latitude and longitude directly when a stable, reversible grid profile is unavailable or normalization would lose an input value, as can happen at the poles or antimeridian.</p>
 
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>D.</span><span>Worked example</span></h3>
-			<p>For (28.2101130, 83.9901909) in decimal degrees, Nepal 45 has grid indices (14173, 28202). At seven decimal places, the cell has scaled minima (282101008, 839901851) and axis counts (180, 203). The rank 24824 takes two words after the precision word.</p>
+			<p>For (28.2101130, 83.9901909) in decimal degrees, the Nepal 45 grid gives indices (14173, 28202). Packing these indices gives dictionary indices (442, 881, 938), which map to <em>judge task tsunami</em>.</p>
+			<p>At seven decimal places, the cell has scaled minima (282101008, 839901851) and axis counts (180, 203). The scaled input (282101130, 839901909) gives offsets (122, 58), so the rank is 122 &times; 203 + 58 = 24824. The precision index 7 maps to <em>angle</em>. The two base-1024 rank digits (24, 248) map to <em>axle dinosaur</em>.</p>
 			<div class='paper-code-example'>
 				<code>&#92; Nepal 45 judge task tsunami . angle axle dinosaur /</code>
 			</div>
@@ -476,7 +473,7 @@
 				</li>
 				<li id='ref-3'>
 					<span class='paper-ref-num'>[3]</span>
-					Osborne, Peter (2013). &ldquo;Chapters 5, 6&rdquo;. <em>The Mercator Projections</em>. doi:10.5281/zenodo.35392. for LaTeX code and figures.<br>
+					Osborne, Peter (2013). &ldquo;Chapters 5, 6&rdquo;. <em>The Mercator Projections</em>.<br>
 					<a class='content-link paper-ref-link' href='https://doi.org/10.5281/zenodo.35392' target='_blank' rel='noopener'>https://doi.org/10.5281/zenodo.35392</a>
 				</li>
 				<li id='ref-4'>
