@@ -15,7 +15,7 @@
 			<div class='paper-actions'>
 				<strong class='paper-meta-badge'>IEEE Conference Paper Format</strong>
 				<span class='paper-version-group'><span aria-hidden='true'>|</span> <span class='paper-version-tag'>doc v1.3.0</span> <span aria-hidden='true'>|</span></span>
-				<a class='paper-btn paper-btn-primary' href='/paper/wolo-technical-paper.pdf' target='_blank' rel='noopener' title='Download complete paper in original IEEE PDF format'>
+				<a class='paper-btn paper-btn-primary' href='/paper/wolo-technical-paper.pdf?v=fig1-label' target='_blank' rel='noopener' title='Download complete paper in original IEEE PDF format'>
 					<span>Download PDF</span>
 					<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z'/></svg>
 				</a>
