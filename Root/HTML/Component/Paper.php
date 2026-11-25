@@ -169,7 +169,7 @@
 			<!-- Subsection D: Mapping -->
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>D.</span><span>Mapping</span></h3>
 			<p>
-				Wolo maps each 10-bit value to the word at the corresponding zero-based index in the ordered 1,024-word WCode dictionary <a class='paper-citation' href='#ref-1'>[1]</a>. The examples use wordlist version 7.
+				Wolo maps each 10-bit value to the word at the corresponding zero-based index in the ordered 1,024-word WCode dictionary <a class='paper-citation' href='#ref-1'>[1]</a>.
 			</p>
 
 			<!-- Table 1 -->
@@ -426,7 +426,7 @@
 
 		<section>
 			<h2 class='paper-sec-heading'><span class='paper-sec-num'>III.</span><span>Precision Wolo Code</span></h2>
-			<p>A Precision Wolo Code appends a dot and a space-separated suffix to the three words of a short Wolo Code. The suffix carries the decimal precision and the rank of the input pair within that grid cell. Removing the suffix recovers the short code.</p>
+			<p>A Precision Wolo Code appends a space-separated dot and suffix to the three words of a short Wolo Code. The suffix carries the decimal precision and the rank of the input pair within that grid cell. Removing the suffix recovers the short code.</p>
 			<p>Let <var>p</var> be the greater of the two supplied decimal-place counts, including trailing zeros, and let <var>S</var> = 10<sup><var>p</var></sup>. The decoder returns both axes to <var>p</var> places. The format uses the same ordered dictionary and writes the most significant digit first.</p>
 
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>A.</span><span>Ranking positions within a cell</span></h3>
@@ -455,7 +455,7 @@
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>D.</span><span>Worked example</span></h3>
 			<p>For (28.2101130, 83.9901909) in decimal degrees, Nepal 45 has grid indices (14173, 28202). At seven decimal places, the cell has scaled minima (282101008, 839901851) and axis counts (180, 203). The rank 24824 takes two words after the precision word.</p>
 			<div class='paper-code-example'>
-				<code>Nepal 45 judge task tsunami.angle axle dinosaur</code>
+				<code>Nepal 45 judge task tsunami . angle axle dinosaur</code>
 			</div>
 		</section>
 
@@ -465,9 +465,9 @@
 			<ol class='paper-ref-list'>
 				<li id='ref-1'>
 					<span class='paper-ref-num'>[1]</span>
-					WCode, <em>WordList</em>, version 7.<br>
+					<a class='content-link paper-ref-link' href='https://wcodes.org/about'>WCode</a>, <em>WordList</em>.<br>
 					<a class='content-link paper-ref-link' href='https://wcodes.org/wordlist'>Public wordlist</a> and
-					<a class='content-link paper-ref-link' href='https://github.com/wcodes-org/wordlist/blob/5e5cf4f86f3ad8cd2e95aa1f38f3b22e213d4148/wordlist.json'>versioned JSON snapshot</a>.
+					<a class='content-link paper-ref-link' href='https://github.com/wcodes-org/wordlist/blob/5e5cf4f86f3ad8cd2e95aa1f38f3b22e213d4148/wordlist.json'>JSON snapshot</a>.
 				</li>
 				<li id='ref-2'>
 					<span class='paper-ref-num'>[2]</span>
