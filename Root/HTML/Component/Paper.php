@@ -238,10 +238,10 @@
 					For locations within a registered city boundary, the name of the city precedes the three words of output code <span class='math-var'>W'</span>:
 				</p>
 				<div class='paper-code-example'>
-					<code>&lt;city&gt; &lt;word<sub>1</sub>&gt; &lt;word<sub>2</sub>&gt; &lt;word<sub>3</sub>&gt;</code>
+					<code>&#92;&lt;city&gt; &lt;word<sub>1</sub>&gt; &lt;word<sub>2</sub>&gt; &lt;word<sub>3</sub>&gt;/</code>
 				</div>
 				<p class='paper-example-caption'>
-					<strong>E.g.</strong> <code>Bangalore cat apple tomato</code>
+					<strong>E.g.</strong> <code>&#92;Bangalore cat apple tomato/</code>
 				</p>
 			</div>
 
@@ -254,10 +254,10 @@
 					The globe is partitioned into a fixed grid of half-degree anchor tiles (360 rows &times; 720 columns, each tile spanning 0.5&deg; &times; 0.5&deg;). Each named geographic region or administrative territory (countries, states, physical features) maintains a deterministic, frozen index of its intersecting global anchor tiles.
 				</p>
 				<div class='paper-code-example'>
-					<code>&lt;region&gt; &lt;index&gt; &lt;word<sub>1</sub>&gt; &lt;word<sub>2</sub>&gt; &lt;word<sub>3</sub>&gt;</code>
+					<code>&#92;&lt;region&gt; &lt;index&gt; &lt;word<sub>1</sub>&gt; &lt;word<sub>2</sub>&gt; &lt;word<sub>3</sub>&gt;/</code>
 				</div>
 				<p class='paper-example-caption'>
-					<strong>E.g.</strong> <code>Nepal 1112 candle kiwi mango</code> &ensp;<em>(or <code>India 1112 candle kiwi mango</code>)</em>
+					<strong>E.g.</strong> <code>&#92;Nepal 1112 candle kiwi mango/</code> &ensp;<em>(or <code>&#92;India 1112 candle kiwi mango/</code>)</em>
 				</p>
 				<p>
 					Here, the numeric <code>&lt;index&gt;</code> identifies the 1-based local anchor tile within that region's namespace, establishing the local grid origin <span class='math-var'>C'</span>. The subsequent three words identify the rounded point on the nominal 2&nbsp;m grid using the same 30-bit packing and dictionary.
@@ -455,7 +455,7 @@
 			<h3 class='paper-subsec-heading'><span class='paper-subsec-num'>D.</span><span>Worked example</span></h3>
 			<p>For (28.2101130, 83.9901909) in decimal degrees, Nepal 45 has grid indices (14173, 28202). At seven decimal places, the cell has scaled minima (282101008, 839901851) and axis counts (180, 203). The rank 24824 takes two words after the precision word.</p>
 			<div class='paper-code-example'>
-				<code>Nepal 45 judge task tsunami . angle axle dinosaur</code>
+				<code>&#92;Nepal 45 judge task tsunami . angle axle dinosaur/</code>
 			</div>
 		</section>
 
