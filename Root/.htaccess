@@ -55,11 +55,11 @@ RewriteRule ^(.+)\.pdf$ Resource/$1.pdf [END]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/File%{REQUEST_URI} -f
-RewriteRule ^(.+)$ file/$1 [L]
+RewriteRule ^(.+)$ File/$1 [L]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/Site%{REQUEST_URI} -f
-RewriteRule ^(.+)$ site/$1 [L]
+RewriteRule ^(.+)$ Site/$1 [L]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(.*?)\.json$ Framework/HTML/Component.php [L]
