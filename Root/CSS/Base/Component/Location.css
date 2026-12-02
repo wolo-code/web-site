@@ -1,9 +1,39 @@
+.about-demo {
+	position: relative;
+	max-width: 320px;
+	margin: 18px auto 24px;
+}
+
 .about-demo-video {
 	display: block;
 	width: 100%;
-	max-width: 320px;
 	height: auto;
-	margin: 18px auto 24px;
+}
+
+.about-demo-sound:not([hidden]) {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	cursor: pointer;
+}
+
+.about-demo-sound:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.about-demo-sound[data-muted='true'] .about-demo-sound-waves,
+.about-demo-sound[data-muted='false'] .about-demo-muted-mark {
+	display: none;
 }
 
 #locaiton_appendix_list > li > span {
