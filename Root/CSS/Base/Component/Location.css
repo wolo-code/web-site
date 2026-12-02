@@ -21,7 +21,7 @@
 	padding: 0;
 	border: 1px solid rgba(255, 255, 255, 0.6);
 	border-radius: 50%;
-	background: rgba(0, 0, 0, 0.75);
+	background: #666;
 	color: #fff;
 	cursor: pointer;
 }
@@ -40,7 +40,7 @@
 	.about-demo-sound:not([hidden]) {
 		top: auto;
 		right: auto;
-		bottom: 0;
+		bottom: 14px;
 		left: calc(100% + 12px);
 	}
 
