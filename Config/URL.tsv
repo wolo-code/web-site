@@ -40,6 +40,7 @@ paper/	wolo-technical-paper	pdf
 	credits	svg
 	press_release	svg
 press_release/	launch	svg
+press_release/	launch	json
 	menu
 resource/	placeholder	svg
 resource/	logo_w	png
@@ -48,6 +49,7 @@ resource/	logo_backslash	png
 resource/	logo_fwdslash	png
 about/	index	jpg
 	about	jpg
+	about	json
 about/	location_title	svg
 about/	location_demo_map	svg
 about/	location_solution_statement	svg
