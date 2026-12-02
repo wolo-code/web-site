@@ -36,6 +36,19 @@
 	display: none;
 }
 
+@media (min-width: 641px) {
+	.about-demo-sound:not([hidden]) {
+		top: auto;
+		right: auto;
+		bottom: 0;
+		left: calc(100% + 12px);
+	}
+
+	.about-demo-sound:focus-visible {
+		outline-color: #767676;
+	}
+}
+
 #locaiton_appendix_list > li > span {
 	display: inline-block
 }
