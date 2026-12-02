@@ -11,9 +11,10 @@
 				<strong>Wolo Code</strong> is a location app by <em>Wolo</em> that converts map locations into short, word-based address codes and converts those codes back into map locations.<br>
 				The app helps users search for a place, select a point on a map, generate a <em>Wolo Code</em> for that point, decode an existing <em>Wolo Code</em>, and share or save useful addresses
 			</p>
+			<?php $demoVideoUrl = ($_GET['mode'] ?? '') === 'prod' ? 'https://wolo-codes.web.app/about/wolo-core.mp4' : '/about/wolo-core.mp4'; ?>
 			<div class='about-demo'>
 				<video class='about-demo-video' aria-label='Wolo Code demo' width='1080' height='1920' controls playsinline muted preload='none' poster='/about/wolo-core-poster.png'>
-					<source src='/about/wolo-core.mp4' type='video/mp4'>
+					<source src='<?= $demoVideoUrl ?>' type='video/mp4'>
 					<track kind='captions' src='/about/wolo-core.vtt' srclang='en' label='English'>
 				</video>
 				<button class='about-demo-sound' type='button' aria-label='Unmute' title='Unmute' data-muted='true' hidden>
