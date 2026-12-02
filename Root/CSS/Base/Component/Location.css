@@ -1,3 +1,11 @@
+.about-demo-video {
+	display: block;
+	width: 100%;
+	max-width: 320px;
+	height: auto;
+	margin: 18px auto 24px;
+}
+
 #locaiton_appendix_list > li > span {
 	display: inline-block
 }
