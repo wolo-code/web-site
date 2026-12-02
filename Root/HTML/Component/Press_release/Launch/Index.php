@@ -6,7 +6,7 @@
 		<header class='launch-hero'>
 			<img class='launch-art' src='/press_release/launch.svg' width='1600' height='900' alt='Rocket lifting off beside a phone displaying a map pin'>
 			<div class='launch-intro'>
-				<h2>Simplest precise addresses</h2>
+				<h2><?= htmlspecialchars($config['project_description'], ENT_QUOTES, 'UTF-8') ?></h2>
 				<p>Navigate to a precise GPS location using three simple words. Available on Google Play and the web.</p>
 				<?= $launchExample ?>
 				<a class='content-link launch-app-link' href='/get'>Get the app <span aria-hidden='true'>→</span></a>

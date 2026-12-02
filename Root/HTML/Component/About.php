@@ -8,7 +8,7 @@
 		<div id='location_solution_description' class='pagebreak'>
 			<h2><span class='bullet'>•</span><span>Intro</span></h2>
 			<p class='indent-b'>
-				<strong>Wolo Code</strong> is a location app by <em>Wolo</em> that converts map locations into short, word based address codes and converts those codes back into map locations.<br>
+				<strong>Wolo Code</strong> is a location app by <em>Wolo</em> that converts map locations into short, word-based address codes and converts those codes back into map locations.<br>
 				The app helps users search for a place, select a point on a map, generate a <em>Wolo Code</em> for that point, decode an existing <em>Wolo Code</em>, and share or save useful addresses
 			</p>
 			<div class='about-demo'>

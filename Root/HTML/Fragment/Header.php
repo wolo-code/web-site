@@ -2,7 +2,7 @@
 	<div id='header-title'>
 	<div id='header-slogan'>
 		<a id='header-slogan-href' class='content-link' href='/'>
-			<span id='header-slogan-text'>simplest precise address</span>
+			<span id='header-slogan-text'><?= htmlspecialchars($config['project_description'], ENT_QUOTES, 'UTF-8') ?></span>
 		</a>
 	</div>
 	<div id='header-logo'>
