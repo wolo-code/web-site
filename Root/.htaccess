@@ -1,5 +1,10 @@
 DirectoryIndex Framework/HTML/Page.php
 AddType text/vtt .vtt
+<IfModule mod_headers.c>
+	<FilesMatch "\.(js|css)$">
+		Header set Cache-Control "no-cache"
+	</FilesMatch>
+</IfModule>
 
 RewriteRule ^404$ /Framework/HTML/404.php [L]
 
