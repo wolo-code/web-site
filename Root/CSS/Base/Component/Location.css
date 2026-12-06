@@ -6,17 +6,23 @@
 	gap: 16px;
 	max-width: 36rem;
 	margin: 20px auto;
+	color: #535c66;
+	text-align: center;
 }
 
-.about-app-links > * {
+.about-app-option {
+	display: grid;
+	gap: 4px;
+}
+
+.about-app-badge,
+.about-app-web {
 	display: flex;
-	flex-direction: column;
 	align-items: center;
 	justify-content: center;
 	box-sizing: border-box;
 	min-height: 56px;
 	border-radius: 9px;
-	text-align: center;
 }
 
 .about-app-links a {
@@ -34,9 +40,8 @@
 }
 
 a.about-app-web {
-	flex-direction: row;
 	gap: 8px;
-	padding: 6px 8px;
+	padding: 5px 6px;
 	border: 1px solid #79afc5;
 	background: #b9e5f5;
 	color: #153c55;
@@ -53,21 +58,8 @@ a.about-app-web:hover {
 	flex: none;
 }
 
-.about-app-web-label {
-	display: grid;
-	gap: 2px;
-}
-
-.about-app-ios {
-	justify-content: flex-start;
-	gap: 4px;
-	padding-top: 4px;
-	color: #535c66;
-}
-
 .about-app-links small {
 	font-size: .8rem;
-	font-weight: 400;
 }
 
 .about-downloads {
@@ -80,6 +72,7 @@ a.about-app-web:hover {
 
 html.dark-mode .about-app-links {
 	--about-app-focus: #92d8e8;
+	color: #bfc6d0;
 }
 
 html.dark-mode a.about-app-web {
@@ -90,10 +83,6 @@ html.dark-mode a.about-app-web {
 
 html.dark-mode a.about-app-web:hover {
 	background: #2a5f7b;
-}
-
-html.dark-mode .about-app-ios {
-	color: #bfc6d0;
 }
 
 html.dark-mode .about-downloads > h2 {
