@@ -2,6 +2,7 @@
 	--about-app-focus: #175b6d;
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: start;
 	gap: 16px;
 	max-width: 36rem;
 	margin: 20px auto;
@@ -27,34 +28,41 @@
 	outline-offset: 3px;
 }
 
-.about-app-play img {
+.about-app-links img {
 	display: block;
 	height: auto;
 }
 
-a.about-app-web,
-.about-app-ios {
-	gap: 2px;
-	padding: 6px 12px;
-	border: 1px solid;
+a.about-app-web {
+	flex-direction: row;
+	gap: 8px;
+	padding: 6px 8px;
+	border: 1px solid #79afc5;
+	background: #b9e5f5;
+	color: #153c55;
 	font-weight: 700;
 	line-height: 1.2;
-}
-
-a.about-app-web {
-	border-color: transparent;
-	background: #175b6d;
-	color: #fff;
+	text-align: left;
 }
 
 a.about-app-web:hover {
-	background: #104657;
+	background: #a4daee;
+}
+
+.about-app-web svg {
+	flex: none;
+}
+
+.about-app-web-label {
+	display: grid;
+	gap: 2px;
 }
 
 .about-app-ios {
-	border-color: #d3e0e4;
-	background: #f4f7f8;
-	color: #445e67;
+	justify-content: flex-start;
+	gap: 4px;
+	padding-top: 4px;
+	color: #535c66;
 }
 
 .about-app-links small {
@@ -75,18 +83,17 @@ html.dark-mode .about-app-links {
 }
 
 html.dark-mode a.about-app-web {
-	background: #92d8e8;
-	color: #142e38;
+	border-color: #5b9bb5;
+	background: #204d66;
+	color: #e6f7ff;
 }
 
 html.dark-mode a.about-app-web:hover {
-	background: #b6e7f0;
+	background: #2a5f7b;
 }
 
 html.dark-mode .about-app-ios {
-	border-color: #496370;
-	background: #233943;
-	color: #c5d7de;
+	color: #bfc6d0;
 }
 
 html.dark-mode .about-downloads > h2 {
