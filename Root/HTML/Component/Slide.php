@@ -24,7 +24,6 @@ $renderSlideImage = static function ($img_title, $external = true) {
 				The app helps users search for a place, select a point on a map, generate a <em>Wolo Code</em> for that point, decode an existing <em>Wolo Code</em>, and share or save useful addresses
 			</p>
 			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
-			<?php require __DIR__ . '/../Fragment/About_demo.php'; ?>
 			<?php $renderSlideImage('location_solution_description'); ?>
 		</div>
 

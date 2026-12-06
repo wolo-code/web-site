@@ -38,19 +38,20 @@ html.dark-mode #message > .about-page {
 
 .about-intro {
 	display: grid;
-	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
 	align-items: center;
-	gap: clamp(24px, 6vw, 72px);
+	gap: clamp(24px, 4vw, 48px);
 	padding-block: 1rem 2rem;
 }
 
 .about-intro-copy {
-	max-width: 28rem;
+	max-width: 36rem;
 }
 
 #message .about-page .about-lede {
 	font-size: clamp(2rem, 4vw, 3.25rem);
 	line-height: 1.08;
+	text-wrap: balance;
 }
 
 .about-example {
@@ -61,6 +62,7 @@ html.dark-mode #message > .about-page {
 }
 
 .about-example code {
+	display: grid;
 	width: fit-content;
 	max-width: 100%;
 	box-sizing: border-box;
@@ -70,6 +72,10 @@ html.dark-mode #message > .about-page {
 	background: var(--about-panel);
 	color: var(--about-heading);
 	font-size: .95rem;
+}
+
+.about-sample-words {
+	padding-inline-start: 2ch;
 }
 
 #message .about-example a,
@@ -244,6 +250,10 @@ html.dark-mode #message a.about-app-web:hover {
 }
 
 @media (max-width: 640px) {
+	#message .about-page .about-lede {
+		font-size: clamp(1.625rem, 8vw, 2rem);
+	}
+
 	#main-wrapper:has(.about-page) {
 		box-sizing: border-box;
 		width: 100%;
@@ -286,15 +296,6 @@ html.dark-mode .about-slide .about-app-links {
 
 html.dark-mode .about-slide .about-downloads > h2 {
 	color: #d7e8ed !important;
-}
-
-.about-slide .about-demo {
-	width: min(100%, 320px);
-	margin: 18px auto 24px;
-}
-
-.about-slide .about-demo-video {
-	border-radius: 0;
 }
 
 .about-slide #locaiton_appendix_list {

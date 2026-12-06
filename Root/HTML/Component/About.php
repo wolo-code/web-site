@@ -2,11 +2,11 @@
 	<div class='about-page'>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
 			<div class='about-intro-copy'>
-				<h2 id='about-intro-heading' class='about-lede'>Share a precise spot with a few words.</h2>
-				<p>A Wolo Code uses a city or region reference and three words to identify a point on the map. Share it to help someone find a gate, an entrance, or a meeting spot.</p>
+				<h2 id='about-intro-heading' class='about-lede'>Share a precise spot with a few everyday words</h2>
+				<p>Three everyday words and a city or region reference make up a Wolo Code. Share one to help someone find a gate, entrance, or meeting spot. Open a code someone sends you to see the spot on the map.</p>
 				<div class='about-example'>
-					<code id='about-sample-code'>\ Bengaluru leopard lotus guitar /</code>
-					<a href='/bengaluru.leopard.lotus.guitar' aria-describedby='about-sample-code'>Try Lalbagh Glass House</a>
+					<code id='about-sample-code'><span>\ Bengaluru</span><span class='about-sample-words'>leopard lotus guitar /</span></code>
+					<a href='/bengaluru.leopard.lotus.guitar.' aria-describedby='about-sample-code'>Try Lalbagh Glass House</a>
 				</div>
 				<p>You can create and open codes without signing in</p>
 				<?php
@@ -52,7 +52,7 @@
 
 		<section class='about-section about-downloads'>
 			<h2>Get Wolo Code</h2>
-			<div id='location_title' class='about-title-illustration' role='img' aria-label='Wolo Code: Word-Based Address'>
+			<div id='location_title' class='about-title-illustration' role='img' aria-label='Wolo Code, digital words address'>
 				<?php includeSVG($id, 'location_title'); ?>
 			</div>
 			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
