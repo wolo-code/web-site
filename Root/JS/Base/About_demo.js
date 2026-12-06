@@ -1,21 +1,185 @@
 (function() {
+	if (window.__woloAboutDemoVersion === 2)
+		return;
+	window.__woloAboutDemoVersion = 2;
+
 	var currentDemo;
 	var viewportObserver;
+	var copyBound = false;
+
+	function formatTime(seconds) {
+		if (!isFinite(seconds) || seconds < 0)
+			return '0:00';
+		var whole = Math.floor(seconds);
+		var mins = Math.floor(whole / 60);
+		var secs = whole % 60;
+		return mins + ':' + (secs < 10 ? '0' : '') + secs;
+	}
+
+	function copyText(text) {
+		if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function')
+			return navigator.clipboard.writeText(text);
+		return new Promise(function(resolve, reject) {
+			try {
+				var area = document.createElement('textarea');
+				area.value = text;
+				area.setAttribute('readonly', '');
+				area.style.position = 'fixed';
+				area.style.opacity = '0';
+				document.body.appendChild(area);
+				area.select();
+				var ok = document.execCommand('copy');
+				document.body.removeChild(area);
+				if (ok) resolve(); else reject();
+			} catch (err) {
+				reject(err);
+			}
+		});
+	}
+
+	function bindCopyButtons(content) {
+		if (copyBound || content.dataset.aboutCopyV2 === '1')
+			return;
+		copyBound = true;
+		content.dataset.aboutCopyV2 = '1';
+		content.addEventListener('click', function(event) {
+			var button = event.target.closest('.about-copy-btn');
+			if (!button)
+				return;
+			var value = button.getAttribute('data-copy');
+			if (!value)
+				return;
+			var label = button.querySelector('span');
+			copyText(value).then(function() {
+				if (button._copyTimer)
+					clearTimeout(button._copyTimer);
+				button.dataset.copied = 'true';
+				if (label)
+					label.textContent = 'Copied';
+				button._copyTimer = setTimeout(function() {
+					button.dataset.copied = 'false';
+					if (label)
+						label.textContent = 'Copy';
+				}, 1800);
+			}).catch(function() {});
+		});
+	}
 
 	function bindDemo(content) {
 		var demo = content.querySelector('.about-demo');
-		if(demo === currentDemo)
+		if (!demo) {
+			if (viewportObserver) {
+				viewportObserver.disconnect();
+				viewportObserver = null;
+			}
+			currentDemo = null;
 			return;
-		if(viewportObserver) {
+		}
+		if (demo === currentDemo && demo.dataset.aboutDemoV2 === '1')
+			return;
+		if (viewportObserver) {
 			viewportObserver.disconnect();
 			viewportObserver = null;
 		}
 		currentDemo = demo;
-		if(!demo)
-			return;
+		demo.dataset.aboutDemoV2 = '1';
 
 		var video = demo.querySelector('.about-demo-video');
+		var controls = demo.querySelector('.about-demo-controls');
+		var playBtn = demo.querySelector('.about-demo-play');
+		var overlayPlay = demo.querySelector('.about-demo-play-overlay');
+		var seek = demo.querySelector('.about-demo-seek');
+		var timeEl = demo.querySelector('.about-demo-time');
+		var ccBtn = demo.querySelector('.about-demo-cc');
+		var captionsBox = demo.querySelector('.about-demo-captions');
 		var sound = demo.querySelector('.about-demo-sound');
+		if (!video || !controls || !playBtn || !seek || !sound)
+			return;
+
+		function bindSoundButton() {
+			if (!demo.isConnected || demo !== currentDemo)
+				return;
+			var currentBtn = demo.querySelector('.about-demo-sound');
+			if (!currentBtn)
+				return;
+			var hadFocus = document.activeElement === currentBtn;
+			var freshSound = currentBtn.cloneNode(true);
+			if (currentBtn.parentNode)
+				currentBtn.parentNode.replaceChild(freshSound, currentBtn);
+			sound = freshSound;
+			sound.addEventListener('click', function(event) {
+				event.stopImmediatePropagation();
+				var enableSound = video.muted || video.volume === 0;
+				if (enableSound && video.volume === 0)
+					video.volume = 1;
+				video.muted = !enableSound;
+				updateSound();
+			});
+			updateSound();
+			if (hadFocus)
+				sound.focus({ preventScroll: true });
+		}
+
+		bindSoundButton();
+		if (document.readyState === 'interactive')
+			document.addEventListener('DOMContentLoaded', bindSoundButton, { once: true });
+		setTimeout(bindSoundButton, 0);
+
+		var captionsEnabled = true;
+		var isScrubbing = false;
+
+		video.removeAttribute('controls');
+		controls.hidden = false;
+		if (captionsBox)
+			captionsBox.hidden = false;
+
+		function getTrack() {
+			return video.textTracks && video.textTracks.length ? video.textTracks[0] : null;
+		}
+
+		function syncTrackMode() {
+			var track = getTrack();
+			if (track)
+				track.mode = 'hidden';
+		}
+
+		function updateCaptions() {
+			if (!captionsBox)
+				return;
+			captionsBox.hidden = !captionsEnabled;
+			if (ccBtn) {
+				ccBtn.setAttribute('aria-pressed', String(captionsEnabled));
+				ccBtn.setAttribute('aria-label', captionsEnabled ? 'Hide captions' : 'Show captions');
+			}
+			if (!captionsEnabled)
+				return;
+			var track = getTrack();
+			var text = '';
+			if (track && track.activeCues && track.activeCues.length) {
+				var parts = [];
+				for (var i = 0; i < track.activeCues.length; i++)
+					parts.push(track.activeCues[i].text);
+				text = parts.join(' ').trim();
+			}
+			if (text) {
+				captionsBox.textContent = text;
+				captionsBox.dataset.empty = 'false';
+			} else {
+				captionsBox.textContent = video.paused ? 'Tap Play for the 25-second walkthrough' : 'Captions will appear here';
+				captionsBox.dataset.empty = 'true';
+			}
+		}
+
+		function updatePlayState() {
+			var playing = !video.paused && !video.ended;
+			playBtn.dataset.playing = String(playing);
+			playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+			playBtn.title = playing ? 'Pause' : 'Play';
+			if (overlayPlay)
+				overlayPlay.hidden = playing;
+			updateCaptions();
+		}
+
 		function updateSound() {
 			var muted = video.muted || video.volume === 0;
 			var label = muted ? 'Unmute' : 'Mute';
@@ -24,27 +188,89 @@
 			sound.title = label;
 		}
 
-		sound.addEventListener('click', function() {
-			var enableSound = video.muted || video.volume === 0;
-			if(enableSound && video.volume === 0)
-				video.volume = 1;
-			video.muted = !enableSound;
-			updateSound();
-		});
-		video.addEventListener('volumechange', updateSound);
-		updateSound();
-		sound.hidden = false;
+		function updateTime() {
+			var duration = isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+			if (duration > 0) {
+				seek.max = String(duration);
+				if (!isScrubbing)
+					seek.value = String(video.currentTime || 0);
+			}
+			if (timeEl)
+				timeEl.textContent = formatTime(video.currentTime) + (duration ? ' / ' + formatTime(duration) : '');
+		}
 
-		if(typeof IntersectionObserver !== 'function')
+		function togglePlay() {
+			if (video.paused || video.ended)
+				video.play().catch(function() {});
+			else
+				video.pause();
+		}
+
+		playBtn.addEventListener('click', togglePlay);
+		video.addEventListener('click', togglePlay);
+		if (overlayPlay)
+			overlayPlay.addEventListener('click', togglePlay);
+
+		seek.addEventListener('pointerdown', function() { isScrubbing = true; });
+		seek.addEventListener('pointerup', function() { isScrubbing = false; });
+		seek.addEventListener('input', function() {
+			var targetTime = parseFloat(seek.value);
+			if (isFinite(targetTime))
+				video.currentTime = targetTime;
+			updateTime();
+		});
+		seek.addEventListener('change', function() {
+			isScrubbing = false;
+		});
+
+		if (ccBtn) {
+			ccBtn.addEventListener('click', function() {
+				captionsEnabled = !captionsEnabled;
+				updateCaptions();
+			});
+		}
+
+		video.addEventListener('play', updatePlayState);
+		video.addEventListener('pause', updatePlayState);
+		video.addEventListener('ended', updatePlayState);
+		video.addEventListener('volumechange', updateSound);
+		video.addEventListener('loadedmetadata', function() {
+			syncTrackMode();
+			updateTime();
+			updateCaptions();
+		});
+		video.addEventListener('timeupdate', function() {
+			updateTime();
+			updateCaptions();
+		});
+
+		syncTrackMode();
+		if (video.textTracks && typeof video.textTracks.addEventListener === 'function') {
+			video.textTracks.addEventListener('addtrack', function(e) {
+				syncTrackMode();
+				if (e.track)
+					e.track.addEventListener('cuechange', updateCaptions);
+			});
+		}
+		var initialTrack = getTrack();
+		if (initialTrack)
+			initialTrack.addEventListener('cuechange', updateCaptions);
+
+		updatePlayState();
+		updateSound();
+		updateTime();
+		updateCaptions();
+
+		if (typeof IntersectionObserver !== 'function')
 			return;
 		var observer = new IntersectionObserver(function(entries) {
 			var entry = entries[entries.length - 1];
-			if(entry.intersectionRatio < 0.5 || !demo.isConnected)
+			if (entry.intersectionRatio < 0.5 || !demo.isConnected)
 				return;
 			observer.disconnect();
 			var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			if(!reduceMotion && video.muted && video.paused && !video.ended)
-				video.play().catch(function() { /* Native Play remains available. */ });
+			if (!reduceMotion && video.muted && video.paused && !video.ended)
+				video.play().catch(function() {});
 		}, { threshold: 0.5 });
 		video.addEventListener('play', function() {
 			observer.disconnect();
@@ -55,17 +281,18 @@
 
 	function init() {
 		var content = document.getElementById('content');
-		if(!content)
+		if (!content)
 			return;
+		bindCopyButtons(content);
 		bindDemo(content);
-		if(typeof MutationObserver === 'function') {
+		if (typeof MutationObserver === 'function') {
 			new MutationObserver(function() {
 				bindDemo(content);
 			}).observe(content, { childList: true });
 		}
 	}
 
-	if(document.readyState === 'loading')
+	if (document.readyState === 'loading')
 		document.addEventListener('DOMContentLoaded', init);
 	else
 		init();
