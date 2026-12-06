@@ -1,3 +1,106 @@
+.about-app-links {
+	--about-app-focus: #175b6d;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	max-width: 36rem;
+	margin: 20px auto;
+}
+
+.about-app-links > * {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 56px;
+	border-radius: 9px;
+	text-align: center;
+}
+
+.about-app-links a {
+	text-decoration: none;
+}
+
+.about-app-links a:focus-visible {
+	outline: 2px solid var(--about-app-focus);
+	outline-offset: 3px;
+}
+
+.about-app-play img {
+	display: block;
+	height: auto;
+}
+
+a.about-app-web,
+.about-app-ios {
+	gap: 2px;
+	padding: 6px 12px;
+	border: 1px solid;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+a.about-app-web {
+	border-color: transparent;
+	background: #175b6d;
+	color: #fff;
+}
+
+a.about-app-web:hover {
+	background: #104657;
+}
+
+.about-app-ios {
+	border-color: #d3e0e4;
+	background: #f4f7f8;
+	color: #445e67;
+}
+
+.about-app-links small {
+	font-size: .8rem;
+	font-weight: 400;
+}
+
+.about-downloads {
+	margin: 32px 0;
+}
+
+.about-downloads > h2 {
+	color: #36535e !important;
+}
+
+html.dark-mode .about-app-links {
+	--about-app-focus: #92d8e8;
+}
+
+html.dark-mode a.about-app-web {
+	background: #92d8e8;
+	color: #142e38;
+}
+
+html.dark-mode a.about-app-web:hover {
+	background: #b6e7f0;
+}
+
+html.dark-mode .about-app-ios {
+	border-color: #496370;
+	background: #233943;
+	color: #c5d7de;
+}
+
+html.dark-mode .about-downloads > h2 {
+	color: #d7e8ed !important;
+}
+
+@media (max-width: 700px) {
+	.about-app-links {
+		grid-template-columns: 1fr;
+		gap: 10px;
+		max-width: 17rem;
+	}
+}
+
 .about-demo {
 	position: relative;
 	max-width: 320px;

@@ -11,6 +11,7 @@
 				<strong>Wolo Code</strong> is a location app by <em>Wolo</em> that converts map locations into short, word-based address codes and converts those codes back into map locations.<br>
 				The app helps users search for a place, select a point on a map, generate a <em>Wolo Code</em> for that point, decode an existing <em>Wolo Code</em>, and share or save useful addresses
 			</p>
+			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
 			<?php $demoVideoUrl = ($_GET['mode'] ?? '') === 'prod' ? 'https://wolo-codes.web.app/about/wolo-core.mp4' : '/about/wolo-core.mp4'; ?>
 			<div class='about-demo'>
 				<video class='about-demo-video' aria-label='Wolo Code demo' width='1080' height='1920' controls playsinline muted preload='none' poster='/about/wolo-core-poster.png'>
@@ -97,6 +98,11 @@
 				<li>Read the full mathematical derivation and algorithm in the <a class='content-link XURL' href='/paper' data-target='paper' data-title='Paper'>Technical Paper</a></li>
 			</ol>
 		</div>
+
+		<section class='about-downloads'>
+			<h2>Get Wolo Code</h2>
+			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
+		</section>
 		
 	</div>
 </div>
