@@ -52,6 +52,7 @@ resource/	logo_fwdslash	png
 about/	index	jpg
 	about	jpg
 	about	json
+	slide	svg
 about/	location_title	svg
 about/	location_demo_map	svg
 about/	location_solution_statement	svg

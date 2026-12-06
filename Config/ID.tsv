@@ -1,6 +1,7 @@
 Status	Id	Label	Title	JS	Description	Flags
 published	root	Wolo	Wolo: word based location codes	0	Word based location codes	EXTERNAL
 published	about	About	About Wolo	0	Word based location codes	HIDE_TITLE
+published	slide	Slide	Wolo: Illustrated overview	0	The original illustrated overview of Wolo Code	HIDE_TITLE
 published	faq	FAQ	Wolo: Frequently asked questions	0	Frequently asked questions about Wolo Code
 published	features	Features	Wolo: Features	0	Features of the Wolo app	
 published	gis_integration	GIS integration guide	GIS integration guide	0	How GIS teams can evaluate Wolo Codes: a city or region name plus three words, computed by formula at about two-metre spacing, with no per-point address database.

@@ -1,5 +1,6 @@
 slug	role	tile_fit	tile_position
 about	none		
+slide	none	contain
 paper	none		
 faq	hero	cover	
 features	hero	cover

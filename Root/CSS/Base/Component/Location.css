@@ -48,47 +48,36 @@ html.dark-mode #message > .about-page {
 	max-width: 28rem;
 }
 
-#message .about-intro h2 {
-	color: var(--about-link) !important;
-	font-size: 1rem;
-}
-
-.about-lede {
-	color: var(--about-heading);
+#message .about-page .about-lede {
 	font-size: clamp(2rem, 4vw, 3.25rem);
-	font-weight: 700;
 	line-height: 1.08;
 }
 
-#message a.about-example {
+.about-example {
 	display: grid;
-	gap: .15rem;
+	justify-items: start;
+	gap: .35rem;
+	margin: .9rem 0;
+}
+
+.about-example code {
 	width: fit-content;
 	max-width: 100%;
 	box-sizing: border-box;
-	margin: 1rem 0;
 	padding: .65rem .85rem;
 	border: 1px solid var(--about-border);
 	border-radius: 9px;
 	background: var(--about-panel);
-	color: var(--about-link);
-	text-decoration: none;
-}
-
-.about-example span {
-	text-decoration: underline;
-	text-underline-offset: .15em;
-}
-
-.about-example code {
 	color: var(--about-heading);
 	font-size: .95rem;
 }
 
-.about-intro .about-web-option {
-	width: fit-content;
-	min-width: 10.5rem;
-	margin-top: 1rem;
+#message .about-example a,
+#message .about-slide-link a,
+#message .about-data-use a {
+	color: var(--about-link);
+	text-decoration: underline;
+	text-underline-offset: .15em;
 }
 
 .about-grid {
@@ -104,6 +93,19 @@ html.dark-mode #message > .about-page {
 
 .about-page > .about-section {
 	margin-top: 1.75rem;
+}
+
+#message .about-page .about-slide-link {
+	margin-top: 1rem;
+}
+
+.about-data-use {
+	font: .875rem/1.6 system-ui, sans-serif;
+}
+
+#message .about-page .about-data-use h2 {
+	font-family: inherit;
+	font-size: 1rem;
 }
 
 .about-grid .content-image-container {
@@ -146,6 +148,13 @@ html.dark-mode #message > .about-page {
 	margin: 20px auto;
 }
 
+.about-intro .about-app-links {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	max-width: none;
+	margin: .8rem 0 0;
+}
+
 .about-app-option {
 	display: grid;
 	gap: 4px;
@@ -166,7 +175,8 @@ html.dark-mode #message > .about-page {
 	text-decoration: none;
 }
 
-.about-page a:focus-visible {
+.about-page a:focus-visible,
+.about-slide .about-app-links a:focus-visible {
 	outline: 2px solid var(--about-app-focus);
 	outline-offset: 3px;
 }
@@ -200,7 +210,13 @@ html.dark-mode #message > .about-page {
 }
 
 #message .about-intro a.about-app-web {
-	padding-inline: .8rem;
+	gap: 4px;
+	font-size: .95rem;
+}
+
+.about-intro .about-app-web svg {
+	width: clamp(24px, 3.2vw, 38px);
+	height: auto;
 }
 
 html.dark-mode #message a.about-app-web {
@@ -221,6 +237,12 @@ html.dark-mode #message a.about-app-web:hover {
 	}
 }
 
+@media (max-width: 760px) {
+	.about-intro {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 @media (max-width: 640px) {
 	#main-wrapper:has(.about-page) {
 		box-sizing: border-box;
@@ -232,10 +254,81 @@ html.dark-mode #message a.about-app-web:hover {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.about-intro,
 	.about-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+.about-slide {
+	--about-app-focus: #175b6d;
+}
+
+html.dark-mode .about-slide {
+	--about-app-focus: #92d8e8;
+}
+
+.about-slide .about-app-links {
+	color: #535c66;
+}
+
+html.dark-mode .about-slide .about-app-links {
+	color: #bfc6d0;
+}
+
+.about-slide .about-downloads {
+	margin: 32px 0;
+	text-align: start;
+}
+
+.about-slide .about-downloads > h2 {
+	color: #36535e !important;
+}
+
+html.dark-mode .about-slide .about-downloads > h2 {
+	color: #d7e8ed !important;
+}
+
+.about-slide .about-demo {
+	width: min(100%, 320px);
+	margin: 18px auto 24px;
+}
+
+.about-slide .about-demo-video {
+	border-radius: 0;
+}
+
+.about-slide #locaiton_appendix_list {
+	list-style: none;
+}
+
+.about-slide #locaiton_appendix_list li {
+	position: relative;
+	margin: 0 0 .25em 35px;
+}
+
+.about-slide #locaiton_appendix_list li::before {
+	position: absolute;
+	left: -1em;
+}
+
+.about-slide #locaiton_appendix_list li:nth-child(1)::before {
+	content: '\2013';
+}
+
+.about-slide #locaiton_appendix_list li:nth-child(2)::before {
+	content: '*';
+}
+
+.about-slide #locaiton_appendix_list li:nth-child(3)::before {
+	content: '^';
+}
+
+.about-slide #locaiton_appendix_list li > span {
+	display: inline-block;
+}
+
+.about-slide #location_app_demo_map {
+	margin-top: 12px;
 }
 
 .about-demo {

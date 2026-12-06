@@ -2,30 +2,20 @@
 	<div class='about-page'>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
 			<div class='about-intro-copy'>
-				<h2 id='about-intro-heading'>Intro</h2>
-				<p class='about-lede'>Share a precise spot with a few words.</p>
+				<h2 id='about-intro-heading' class='about-lede'>Share a precise spot with a few words.</h2>
 				<p>A Wolo Code uses a city or region reference and three words to identify a point on the map. Share it to help someone find a gate, an entrance, or a meeting spot.</p>
-				<a class='about-example' href='/bengaluru.leopard.lotus.guitar'>
-					<span>Try Lalbagh Glass House</span>
-					<code>\ Bengaluru leopard lotus guitar /</code>
-				</a>
+				<div class='about-example'>
+					<code id='about-sample-code'>\ Bengaluru leopard lotus guitar /</code>
+					<a href='/bengaluru.leopard.lotus.guitar' aria-describedby='about-sample-code'>Try Lalbagh Glass House</a>
+				</div>
 				<p>You can create and open codes without signing in</p>
-				<?php require __DIR__ . '/../Fragment/About_web_app_link.php'; ?>
+				<?php
+				$appLinksLabel = 'Ways to use Wolo Code';
+				require __DIR__ . '/../Fragment/About_app_links.php';
+				unset($appLinksLabel);
+				?>
 			</div>
-			<?php $demoVideoUrl = ($_GET['mode'] ?? '') === 'prod' ? 'https://wolo-codes.web.app/about/wolo-core.mp4' : '/about/wolo-core.mp4'; ?>
-			<div class='about-demo'>
-				<video class='about-demo-video' aria-label='Wolo Code demo' width='1080' height='1920' controls playsinline muted preload='none' poster='/about/wolo-core-poster.png'>
-					<source src='<?= $demoVideoUrl ?>' type='video/mp4'>
-					<track kind='captions' src='/about/wolo-core.vtt' srclang='en' label='English'>
-				</video>
-				<button class='about-demo-sound' type='button' aria-label='Unmute' title='Unmute' data-muted='true' hidden>
-					<svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
-						<path d='M11 5 6 9H3v6h3l5 4z'/>
-						<path class='about-demo-muted-mark' d='m16 9 6 6m0-6-6 6'/>
-						<path class='about-demo-sound-waves' d='M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12'/>
-					</svg>
-				</button>
-			</div>
+			<?php require __DIR__ . '/../Fragment/About_demo.php'; ?>
 		</section>
 
 		<div class='about-grid'>
@@ -48,27 +38,7 @@
 				<?php $img_title='location_demo_map'; $ext='svg'; $extern='true'; $alt='An example map showing a location and its Wolo Code'; $center='true'; require('Fragment/Component_image.php') ?>
 			</section>
 		</div>
-
-		<section id='app_homepage_summary' class='about-section pagebreak'>
-			<h2>Data use</h2>
-			<p>
-				You can use the public location tools without signing in.
-				Signing in with <em>Google</em> or <em>Facebook</em> is optional and is used only when you choose account features, such as viewing your account profile in the app or saving and opening your saved Wolo Code addresses.
-			</p>
-			<p>
-				When you sign in with Google or Facebook, Wolo Code requests basic profile information such as your name and email address so the app can identify your account, show your signed-in profile, and associate saved addresses with you.
-				Wolo Code does <strong>not</strong> request account access to read your <em>Gmail</em>, <em>contacts</em>, <em>calendar</em>, <em>Drive</em> files, Facebook posts, friends list, messages, or other unrelated Google or Facebook data.
-			</p>
-			<p>
-				For details on how user information is collected, used, and protected, read the
-				<a href='/policy' data-target='policy' class='content-link XURL'>Wolo Code Privacy Policy</a>.<br>
-				For details on the terms of use of the app, read the
-				<a href='/terms' data-target='terms' class='content-link XURL'>Wolo Code Terms of Use</a>.
-			</p>
-			<p>
-				<small>Google and Facebook are trademarks of their respective owners. Wolo Code is not affiliated with, endorsed by, or sponsored by Google or Facebook and their parent organizations: Alphabet and Meta</small>
-			</p>
-		</section>
+		<p class='about-slide-link'><a class='content-link XURL' href='/slide' data-target='slide' data-title='Slide'>View the illustrated version</a></p>
 
 		<section id='locaiton_appendix' class='about-section about-appendix pagebreak'>
 			<h2>Appendix</h2>
@@ -86,6 +56,11 @@
 				<?php includeSVG($id, 'location_title'); ?>
 			</div>
 			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
+		</section>
+
+		<section id='app_homepage_summary' class='about-section about-data-use pagebreak'>
+			<h2>Data use</h2>
+			<?php require __DIR__ . '/../Fragment/About_data_use.php'; ?>
 		</section>
 	</div>
 </div>
