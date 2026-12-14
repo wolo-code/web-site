@@ -66,9 +66,8 @@ html.dark-mode #message > .about-page {
 
 #message .about-page a:not(.about-app-web):not(.about-try-btn):not(.about-app-badge):not(.about-example-open) {
 	color: var(--about-link) !important;
-	text-decoration: underline;
-	text-underline-offset: .16em;
-	font-weight: 500;
+	text-decoration: none;
+	font-weight: 650;
 }
 
 #message .about-page a:not(.about-app-web):not(.about-try-btn):not(.about-app-badge):not(.about-example-open):hover {
@@ -91,15 +90,6 @@ html.dark-mode #message > .about-page {
 	padding: 1.2rem 0;
 }
 
-#message .about-page .about-eyebrow {
-	margin: 0 0 .75rem;
-	color: var(--about-link);
-	font-size: .76rem;
-	font-weight: 700;
-	letter-spacing: .12em;
-	text-transform: uppercase;
-}
-
 #message .about-page .about-lede,
 #message .about-how h2 {
 	font: 680 clamp(2.35rem, 4vw, 3.45rem)/1.05 system-ui, sans-serif;
@@ -111,9 +101,10 @@ html.dark-mode #message > .about-page {
 #message .about-page .about-lede em {
 	color: var(--about-cta-bg);
 	font: italic 1.1em/1 Georgia, serif;
+	white-space: nowrap;
 }
 
-#message .about-intro-copy p:not(.about-eyebrow) {
+#message .about-intro-copy p {
 	font-size: clamp(1rem, 1.35vw, 1.08rem);
 	line-height: 1.52;
 	margin: .75em 0 0;
@@ -147,10 +138,10 @@ html.dark-mode #message > .about-page {
 .about-post {
 	--ink: #123742;
 	position: absolute;
-	bottom: 8%;
-	left: 11%;
-	width: 20%;
-	height: 42%;
+	bottom: 15%;
+	left: 12.5%;
+	width: 17%;
+	height: 36%;
 	border: none;
 	padding: 0;
 	background: transparent;
@@ -159,67 +150,75 @@ html.dark-mode #message > .about-page {
 	touch-action: manipulation;
 }
 
-.about-post:nth-of-type(2) { left: 40%; }
-.about-post:nth-of-type(3) { left: 69%; }
+/* Keep the side pillars behind the centre, including when selected. */
+.about-post:nth-of-type(2) {
+	bottom: 8%;
+	left: 40%;
+	width: 20%;
+	height: 42%;
+}
+
+.about-post:nth-of-type(3) { left: 70.5%; }
 .about-post[aria-pressed='true'] { z-index: 1; }
+
+/* Cut the back arc out behind the translucent cylinder. */
+.about-post::before {
+	content: '';
+	position: absolute;
+	inset: auto 10% 12.5%;
+	height: 15%;
+	box-sizing: border-box;
+	border-radius: 50%;
+	border: max(1.5px, .35cqw) solid #f1ffff;
+	background: radial-gradient(ellipse, #085961bf, #15a7ae33 68%, #e4ffff99);
+	box-shadow: 0 0 0 .4cqw #15475c99;
+	clip-path: polygon(-15% -50%, 25% -50%, 25% 50%, 75% 50%, 75% -50%, 115% -50%, 115% 150%, -15% 150%);
+}
 
 .about-beam {
 	position: absolute;
-	bottom: 18%;
-	left: 32%;
-	width: 36%;
-	height: 64%;
+	inset: auto 30% 18%;
+	height: 65%;
 	box-sizing: border-box;
-	border: 2px solid white;
+	border: max(1.5px, .35cqw) solid #e3ffff;
 	border-radius: 50% / 7%;
-	background: linear-gradient(90deg, #0b3648e6, #377a84d9 26%, #154858e6 72%, #0d3944eb);
-	box-shadow: 0 5px 9px #49240561;
+	background:
+		linear-gradient(180deg, #c0fcff3d, transparent 32%, #082f4d52),
+		linear-gradient(90deg, #113850e6, #87d6e58f 20%, #e4ffff94 25%, #4c8ea359 40%, #15435cba 84%, #397b909c);
+	box-shadow: 0 .5cqw 1cqw #13354547;
 	transform-origin: bottom;
 	transition: transform .25s ease;
 }
 
-.about-beam::before, .about-beam::after {
+.about-beam::before {
 	content: '';
 	position: absolute;
-	border-radius: 50%;
-}
-
-.about-beam::before {
-	inset: -2px -2px auto;
+	inset: -.35cqw -.35cqw auto;
 	height: 12%;
-	background: #9ecbd1;
-	border: 2px solid white;
-}
-
-.about-beam::after {
-	inset: auto -62% -11%;
-	height: 17%;
-	border: 2px solid white;
-	box-shadow: 0 0 0 3px #12455966;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #e3ffffe6, #5ba8bcba);
+	border: max(1.5px, .35cqw) solid white;
 }
 
 .about-post[aria-pressed='true'] .about-beam {
-	background: linear-gradient(90deg, #026f82, #3fe8d9 30%, #00a9ac 65%, #007782);
-	transform: scale(1.15);
-	box-shadow: 0 0 0 3px #075464, 0 0 20px #81ffec;
+	background:
+		linear-gradient(180deg, #caffff44, transparent 25%, #00b6c069),
+		linear-gradient(90deg, #006076ec, #12c9cdbd 14%, #caffffc2 24%, #00e6df73 39%, #007d95cc 84%, #09b8bead);
+	transform: scaleY(1.08);
+	box-shadow: 0 0 0 .4cqw #006075, 0 0 2cqw #7fffe9;
 }
 
 .about-post[aria-pressed='true'] .about-beam::before {
-	background: #adfff6;
+	background: linear-gradient(135deg, #f1ffffed, #4ce7dfd9);
 }
 
-.about-post[aria-pressed='true'] .about-beam::after {
-	box-shadow: 0 0 0 3px #075464, 0 0 0 8px #00cabc6b;
-	animation: about-ripple 1.2s ease-out 2;
+.about-post[aria-pressed='true']::before {
+	background: radial-gradient(ellipse, #08768bd9, #02c6ce66 65%, #ccffffba);
+	box-shadow: 0 0 0 .5cqw #006075, 0 0 0 1.25cqw #00b8bc66;
 }
 
-@keyframes about-ripple {
-	from { transform: scale(.7); }
-	to { transform: scale(1.25); }
-}
-
-.about-post:not([aria-pressed='true']):is(:hover, :focus-visible) .about-beam {
-	transform: translateY(-5%);
+.about-post[aria-pressed='false']:is(:hover, :focus-visible) .about-beam {
+	transform: scaleY(1.06);
 }
 
 .about-post:focus-visible {
@@ -246,8 +245,9 @@ html.dark-mode #message > .about-page {
 	pointer-events: none;
 }
 
-.about-plaque span {
+.about-post-number {
 	font-size: .83em;
+	font-variant-numeric: tabular-nums;
 	font-weight: 500;
 	letter-spacing: .04em;
 	color: #98f2e9;
@@ -270,8 +270,7 @@ html.dark-mode #message > .about-page {
 .about-post:last-of-type .about-plaque::after { left: 61%; }
 
 @media (prefers-reduced-motion: reduce) {
-	.about-post .about-beam, .about-post[aria-pressed='true'] .about-beam::after {
-		animation: none;
+	.about-post .about-beam {
 		transition: none;
 	}
 }
@@ -295,7 +294,8 @@ html.dark-mode #message > .about-page {
 	gap: 1cqw;
 	align-items: center;
 	font: 650 max(11px, 2.6cqw)/1.1 system-ui, sans-serif;
-	color: #123742;
+	color: #8d3019;
+	text-shadow: 0 1px 2px #fff2ce;
 	pointer-events: none;
 }
 
@@ -649,10 +649,10 @@ html.dark-mode #message > .about-page {
 	white-space: nowrap;
 }
 
-/* Pillars strip */
+/* Key highlights */
 .about-pillars {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
 	margin: 2rem 0 0;
 }
@@ -758,32 +758,73 @@ html.dark-mode #message > .about-page {
 	font-size: .97rem;
 }
 
-/* 2-col grids & cards */
-.about-grid {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 16px 20px;
+/* Real Wolo Code examples */
+.about-examples-grid {
+	border-block: 1px solid var(--about-border);
 }
 
-.about-grid > .about-section {
-	margin-top: 0;
+.about-example-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(15rem, .95fr) auto;
+	gap: 12px 24px;
+	align-items: center;
+	padding: 18px 0;
+}
+
+.about-example-card + .about-example-card {
+	border-top: 1px solid var(--about-border);
+}
+
+#message .about-page .about-example-place h3 {
+	margin-bottom: 3px;
+}
+
+.about-example-place span {
+	color: var(--about-muted);
+	font-size: .88rem;
+}
+
+#message .about-page .about-wcode-lockup-compact {
+	font-size: .95rem;
+}
+
+.about-example-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+}
+
+#message .about-example-open {
+	color: var(--about-link) !important;
+	font-size: .9rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+
+#message .about-example-open:hover {
+	color: var(--about-heading) !important;
+}
+
+/* Paired illustrations */
+.about-showcase-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
 }
 
 .about-card {
 	display: flex;
 	flex-direction: column;
-	padding: 18px;
-	border: 1px solid var(--about-border);
-	border-radius: 14px;
-	background: var(--about-surface);
-}
-
-.about-card > p:last-child {
-	margin-bottom: 0;
+	padding: clamp(14px, 2vw, 24px);
+	border: 0;
+	border-radius: 16px;
+	background: var(--about-panel);
 }
 
 .about-media-frame {
-	margin: .85rem 0;
+	margin: .5rem 0;
 	padding: 10px;
 	border: 1px solid var(--about-border);
 	border-radius: 10px;
@@ -794,81 +835,18 @@ html.dark-mode #message > .about-page {
 	margin: 0;
 }
 
+.about-media-frame img {
+	display: block;
+	width: 100%;
+}
+
 .about-card-links {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px 18px;
 	margin-top: auto;
-	padding-top: 4px;
+	padding-top: 8px;
 	font-size: .93rem;
-}
-
-/* Real-world examples */
-.about-examples-grid {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 14px;
-}
-
-.about-example-card {
-	display: grid;
-	align-content: start;
-	gap: 6px;
-	padding: 16px;
-	border: 1px solid var(--about-border);
-	border-radius: 12px;
-	background: var(--about-surface);
-}
-
-.about-example-meta {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
-}
-
-.about-example-tag {
-	padding: 2px 8px;
-	border-radius: 999px;
-	background: var(--about-accent-soft);
-	color: var(--about-link);
-	font-size: .75rem;
-	font-weight: 700;
-}
-
-.about-example-card h3 {
-	margin-bottom: 0 !important;
-}
-
-#message .about-page .about-example-place {
-	margin: 0;
-	color: var(--about-muted);
-	font-size: .86rem;
-}
-
-.about-wcode-lockup-compact {
-	margin: 4px 0;
-	padding: 8px 12px !important;
-	border: 1px solid var(--about-border);
-	border-radius: 8px;
-	background: var(--about-panel) !important;
-	font-size: .95rem !important;
-}
-
-#message .about-page .about-example-note {
-	margin: 0;
-	color: var(--about-muted);
-	font-size: .88rem;
-}
-
-#message .about-example-open {
-	justify-self: start;
-	margin-top: 4px;
-	color: var(--about-link) !important;
-	font-size: .9rem;
-	font-weight: 700;
-	text-decoration: underline;
-	text-underline-offset: .16em;
 }
 
 /* Slide callout */
@@ -955,8 +933,15 @@ html.dark-mode #message > .about-page {
 	border: 1px solid var(--about-border);
 	border-radius: 14px;
 	background: var(--about-panel);
-	font-size: .875rem;
+	color: var(--about-muted);
+	font-size: .84rem;
+	font-weight: 350;
 	line-height: 1.6;
+}
+
+#message .about-page .about-data-use :is(h2, strong) {
+	color: inherit !important;
+	font-weight: 550;
 }
 
 #message .about-page .about-data-use h2 {
@@ -968,10 +953,6 @@ html.dark-mode #message > .about-page {
 @media (max-width: 860px) {
 	.about-intro {
 		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.about-pillars {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.about-explorer, .about-how .about-demo {
@@ -998,9 +979,29 @@ html.dark-mode #message > .about-page {
 	}
 }
 
+@media (max-width: 800px) {
+	.about-example-card {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.about-example-actions {
+		grid-column: 2;
+		grid-row: 1 / 3;
+	}
+}
+
+@media (max-width: 580px) {
+	.about-example-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.about-example-actions {
+		grid-area: auto;
+	}
+}
+
 @media (max-width: 680px) {
-	.about-grid,
-	.about-examples-grid,
+	.about-showcase-grid,
 	.about-stats {
 		grid-template-columns: minmax(0, 1fr);
 	}

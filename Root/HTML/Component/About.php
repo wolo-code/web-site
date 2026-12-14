@@ -1,40 +1,32 @@
 <?php
 $woloExamples = [
 	[
-		'tag' => 'Park landmark',
 		'title' => 'Lalbagh Glass House',
 		'place' => 'Bengaluru, India',
 		'ref' => 'Bengaluru',
 		'words' => 'leopard lotus guitar',
 		'slug' => 'bengaluru.leopard.lotus.guitar',
-		'note' => 'Pinpoints the Glass House entrance inside the botanical garden.'
 	],
 	[
-		'tag' => 'Building door',
 		'title' => 'Giga Texas — Door',
 		'place' => 'Austin, USA',
 		'ref' => 'Austin',
 		'words' => 'jackal quick mask',
 		'slug' => 'austin.jackal.quick.mask',
-		'note' => 'Identifies one specific door on a large campus.'
 	],
 	[
-		'tag' => 'Specific corner',
 		'title' => 'Boudhanath Stupa — SE 2nd Level corner',
 		'place' => 'Kathmandu, Nepal',
 		'ref' => 'Kathmandu',
 		'words' => 'mask net soil',
 		'slug' => 'kathmandu.mask.net.soil',
-		'note' => 'Marks an exact meeting spot on a multi-level landmark.'
 	],
 	[
-		'tag' => 'Region code (no street)',
 		'title' => 'Everest Base Camp',
 		'place' => 'Khumjung, Nepal',
 		'ref' => 'Nepal 35',
 		'words' => 'turnip pocket earth',
 		'slug' => 'nepal-35.turnip.pocket.earth',
-		'note' => 'Uses a named regional anchor where no city or street address exists.'
 	]
 ];
 ?>
@@ -42,10 +34,10 @@ $woloExamples = [
 	<div class='about-page'>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
 			<div class='about-intro-copy'>
-				<p class='about-eyebrow'>How Wolo Code works</p>
-				<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>eleven.</em>&rdquo;</h2>
-				<p>You hear <em>eleven</em>. You look for <strong>11</strong>.</p>
-				<p>Now imagine invisible pillars all over Bengaluru, about two metres apart. Each marks a spot and has its own long number. <strong>Wolo lets you say it in three words.</strong></p>
+				<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11.</em>&rdquo;</h2>
+				<p>Even in a crowded station, you know where to wait.</p>
+				<p>How would you say 11 over the phone? You could say &ldquo;one-one&rdquo;, but <strong>&ldquo;eleven&rdquo;</strong> comes naturally.</p>
+				<p>Now imagine invisible pillars about two metres apart all over Bengaluru. Each has its own long number. <strong>Wolo turns that number into three words.</strong></p>
 			</div>
 
 			<figure class='about-explorer'>
@@ -61,8 +53,8 @@ $woloExamples = [
 						aria-label='Pillar <?= $number ?>, leopard lotus <?= $word ?>' data-word='<?= $word ?>' disabled>
 						<span class='about-beam' aria-hidden='true'></span>
 						<span class='about-plaque' aria-hidden='true' translate='no'>
-							<span><?= $number ?></span>
-							leopard lotus <?= $word ?>
+							<span class='about-post-number'><?= $number ?></span>
+							<span class='about-post-words'>leopard lotus <?= $word ?></span>
 						</span>
 					</button>
 					<?php endforeach; ?>
@@ -101,8 +93,7 @@ $woloExamples = [
 
 		<section id='how_wolo_works' class='about-section about-how' aria-labelledby='about-how-heading'>
 			<div class='about-section-head'>
-				<p class='about-eyebrow'>From words to a meeting place</p>
-				<h2 id='about-how-heading'>One garden. Which entrance?</h2>
+				<h2 id='about-how-heading'>Where should we meet?</h2>
 				<p>&ldquo;I&rsquo;m at Lalbagh&rdquo; could leave your friend at the park gate while you wait by the Glass House. Here&rsquo;s how to meet at the same spot.</p>
 			</div>
 			<?php require __DIR__ . '/../Fragment/About_demo.php'; ?>
@@ -142,22 +133,30 @@ $woloExamples = [
 				<span>Look up and share a spot for free without creating an account.</span>
 			</div>
 			<div class='about-pillar'>
-				<strong>Beyond city limits</strong>
-				<span>Even a trailhead with no street address has a code.</span>
+				<strong>No street address needed</strong>
+				<span>Use a regional code to share a lakeside picnic spot or the start of a hiking trail.</span>
 			</div>
 		</section>
 
 		<section id='real_world_examples' class='about-section about-examples' aria-labelledby='about-examples-heading'>
 			<div class='about-section-head'>
 				<h2 id='about-examples-heading'>Real Wolo Code examples</h2>
-				<p>Try a doorway in Austin or a mountain camp in Nepal. Look for <code>Nepal 35</code> where you&rsquo;d usually see a city.</p>
+				<p>Open a spot on the map or copy its code. For Everest Base Camp, <code>Nepal 35</code> takes the place of a city name.</p>
 			</div>
 			<div class='about-examples-grid'>
 				<?php foreach ($woloExamples as $example): ?>
 				<?php $copyValue = '\\ ' . $example['ref'] . ' ' . $example['words'] . ' /'; ?>
 				<article class='about-example-card'>
-					<div class='about-example-meta'>
-						<span class='about-example-tag'><?= $example['tag'] ?></span>
+					<div class='about-example-place'>
+						<h3><?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+						<span><?= htmlspecialchars($example['place'], ENT_QUOTES, 'UTF-8') ?></span>
+					</div>
+					<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
+						<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
+						<span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
+						<span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
+					</code>
+					<div class='about-example-actions'>
 						<button type='button' class='about-copy-btn' data-copy='<?= htmlspecialchars($copyValue, ENT_QUOTES, 'UTF-8') ?>' aria-label='Copy Wolo Code for <?= htmlspecialchars(strip_tags($example['title']), ENT_QUOTES, 'UTF-8') ?>'>
 							<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
 								<rect x='9' y='9' width='13' height='13' rx='2'/>
@@ -165,16 +164,8 @@ $woloExamples = [
 							</svg>
 							<span>Copy</span>
 						</button>
+						<a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.'>Open on map <span aria-hidden='true'>&rarr;</span></a>
 					</div>
-					<h3><?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?></h3>
-					<p class='about-example-place'><?= htmlspecialchars($example['place'], ENT_QUOTES, 'UTF-8') ?></p>
-					<code class='about-wcode-lockup about-wcode-lockup-compact'>
-						<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
-						<span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
-						<span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
-					</code>
-					<p class='about-example-note'><?= htmlspecialchars($example['note'], ENT_QUOTES, 'UTF-8') ?></p>
-					<a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.'>Open on map <span aria-hidden='true'>&rarr;</span></a>
 				</article>
 				<?php endforeach; ?>
 			</div>
@@ -183,10 +174,10 @@ $woloExamples = [
 		<div class='about-grid about-showcase-grid'>
 			<section id='location_qr' class='about-section about-card pagebreak'>
 				<h2>Wolo Code Labels</h2>
-				<p>Print a Wolo Code label for a gate, shop, or entrance. Visitors can read the code, scan the label in the app camera, or enter it at wolo.codes to find the exact door.</p>
 				<div class='about-media-frame'>
 					<?php $img_title='location_label'; $ext='svg'; $extern='true'; $alt='An example Wolo Code label next to the front door it identifies'; $center='true'; require('Fragment/Component_image.php') ?>
 				</div>
+				<p>Print a label for your door or gate. Visitors can scan it with the app or type the code at wolo.codes.</p>
 				<div class='about-card-links'>
 					<a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Browse sample labels &rarr;</a>
 					<a class='content-link' href='/label'>Create a label &rarr;</a>
@@ -194,10 +185,10 @@ $woloExamples = [
 			</section>
 			<section id='location_app_intro' class='about-section about-card pagebreak'>
 				<h2>App</h2>
-				<p>Search for a place, tap any point on the map, or paste a Wolo Code, DIGIPIN, or Plus Code. Switch map layers and open turn-by-turn directions in one tap.</p>
 				<div class='about-media-frame'>
 					<?php $img_title='location_demo_map'; $ext='svg'; $extern='true'; $alt='An example map showing a location and its Wolo Code'; $center='true'; require('Fragment/Component_image.php') ?>
 				</div>
+				<p>Tap the map or enter a Wolo Code, DIGIPIN or Plus Code to find a spot and get directions.</p>
 				<div class='about-card-links'>
 					<a class='content-link' href='/'>Open web app &rarr;</a>
 					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore all features &rarr;</a>
@@ -225,7 +216,7 @@ $woloExamples = [
 				</div>
 				<div class='about-stat'>
 					<strong>1,024</strong>
-					<span>everyday words in the <a class='link' href='https://wcodes.org/wordlist'>public wordlist</a></span>
+					<span>everyday words in the <a class='link' href='https://wcodes.org/wordlist'>public wordlist <span aria-hidden='true'>&#8599;</span></a></span>
 				</div>
 			</div>
 			<p class='about-appendix-links'>

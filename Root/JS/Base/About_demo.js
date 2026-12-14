@@ -1,7 +1,7 @@
 (function() {
-	if (window.__woloAboutDemoVersion === 3)
+	if (window.__woloAboutDemoVersion === 4)
 		return;
-	window.__woloAboutDemoVersion = 3;
+	window.__woloAboutDemoVersion = 4;
 
 	var currentDemo;
 	var viewportObserver;
@@ -71,10 +71,42 @@
 		var posts = intro.querySelectorAll('.about-post');
 		var copy = intro.querySelector('.about-copy-btn');
 		var map = intro.querySelector('.about-try-btn');
+		var reveal = [];
+
+		// Reserve the full plaque width while digits and then whole words appear.
+		function typePlaque(post) {
+			reveal.forEach(function(animation) { animation.cancel(); });
+			reveal = [];
+			if (!post.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+				return;
+			var delay = 0;
+			function typeLine(line, pattern, interval) {
+				if (!line.children.length) {
+					var tokens = line.textContent.match(pattern);
+					line.textContent = '';
+					tokens.forEach(function(token) {
+						var part = document.createElement('span');
+						part.textContent = token;
+						line.appendChild(part);
+					});
+				}
+				Array.from(line.children).forEach(function(part) {
+					reveal.push(part.animate([{opacity: 0}, {opacity: 1}], {
+						duration: 55, delay: delay, fill: 'backwards'
+					}));
+					delay += interval;
+				});
+			}
+			typeLine(post.querySelector('.about-post-number'), /,?\d/g, 85);
+			delay += 130;
+			typeLine(post.querySelector('.about-post-words'), / ?\S+/g, 260);
+		}
+
 		intro.querySelector('.about-prompt').hidden = false;
 		posts.forEach(function(post) {
 			post.disabled = false;
 			post.addEventListener('click', function() {
+				typePlaque(post);
 				if (post.getAttribute('aria-pressed') === 'true')
 					return;
 				posts.forEach(function(other) {
