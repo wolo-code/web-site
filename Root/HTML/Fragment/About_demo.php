@@ -2,8 +2,8 @@
 <div class='about-demo'>
 	<div class='about-demo-frame'>
 		<div class='about-demo-header'>
-			<span class='about-demo-badge'>25-sec demo</span>
-			<span class='about-demo-caption-title'>See how Wolo Code works</span>
+			<span class='about-demo-badge'>35-sec demo</span>
+			<span class='about-demo-caption-title'>Meet at the Glass House</span>
 		</div>
 		<div class='about-demo-stage'>
 			<video class='about-demo-video' aria-label='Wolo Code demo' width='1080' height='1920' controls playsinline muted preload='metadata' poster='/about/wolo-core-poster.png'>

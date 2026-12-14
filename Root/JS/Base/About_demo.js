@@ -1,7 +1,7 @@
 (function() {
-	if (window.__woloAboutDemoVersion === 2)
+	if (window.__woloAboutDemoVersion === 3)
 		return;
-	window.__woloAboutDemoVersion = 2;
+	window.__woloAboutDemoVersion = 3;
 
 	var currentDemo;
 	var viewportObserver;
@@ -51,6 +51,8 @@
 				return;
 			var label = button.querySelector('span');
 			copyText(value).then(function() {
+				if (button.getAttribute('data-copy') !== value)
+					return;
 				if (button._copyTimer)
 					clearTimeout(button._copyTimer);
 				button.dataset.copied = 'true';
@@ -62,6 +64,29 @@
 						label.textContent = 'Copy';
 				}, 1800);
 			}).catch(function() {});
+		});
+	}
+
+	function bindExplorer(intro) {
+		var posts = intro.querySelectorAll('.about-post');
+		var copy = intro.querySelector('.about-copy-btn');
+		var map = intro.querySelector('.about-try-btn');
+		intro.querySelector('.about-prompt').hidden = false;
+		posts.forEach(function(post) {
+			post.disabled = false;
+			post.addEventListener('click', function() {
+				if (post.getAttribute('aria-pressed') === 'true')
+					return;
+				posts.forEach(function(other) {
+					other.setAttribute('aria-pressed', String(other === post));
+				});
+				var word = post.getAttribute('data-word');
+				intro.querySelector('.about-wcode-words b').textContent = word;
+				map.href = '/bengaluru.leopard.lotus.' + word + '.';
+				copy.setAttribute('data-copy', '\\ Bengaluru leopard lotus ' + word + ' /');
+				copy.dataset.copied = 'false';
+				copy.querySelector('span').textContent = 'Copy';
+			});
 		});
 	}
 
@@ -81,6 +106,9 @@
 			viewportObserver.disconnect();
 			viewportObserver = null;
 		}
+		var intro = content.querySelector('.about-intro');
+		if (intro)
+			bindExplorer(intro);
 		currentDemo = demo;
 		demo.dataset.aboutDemoV2 = '1';
 
@@ -165,7 +193,7 @@
 				captionsBox.textContent = text;
 				captionsBox.dataset.empty = 'false';
 			} else {
-				captionsBox.textContent = video.paused ? 'Tap Play for the 25-second walkthrough' : 'Captions will appear here';
+				captionsBox.textContent = video.ended ? 'Play again' : (video.paused && !video.currentTime ? 'Play the walkthrough' : '');
 				captionsBox.dataset.empty = 'true';
 			}
 		}
@@ -195,8 +223,11 @@
 				if (!isScrubbing)
 					seek.value = String(video.currentTime || 0);
 			}
-			if (timeEl)
-				timeEl.textContent = formatTime(video.currentTime) + (duration ? ' / ' + formatTime(duration) : '');
+			if (timeEl) {
+				var total = Math.round(duration);
+				var elapsed = video.ended ? total : video.currentTime;
+				timeEl.textContent = formatTime(elapsed) + (duration ? ' / ' + formatTime(total) : '');
+			}
 		}
 
 		function togglePlay() {

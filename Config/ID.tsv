@@ -1,6 +1,6 @@
 Status	Id	Label	Title	JS	Description	Flags
 published	root	Wolo	Wolo: word based location codes	0	Word based location codes	EXTERNAL
-published	about	About	About Wolo	0	Word based location codes	HIDE_TITLE
+published	about	About	About Wolo	0	See how a city or region and three words identify a spot on the map. Try three neighbouring spots at Lalbagh Glass House in Bengaluru.	HIDE_TITLE
 published	slide	Slide	Wolo: Illustrated overview	0	The original illustrated overview of Wolo Code	HIDE_TITLE
 published	faq	FAQ	Wolo: Frequently asked questions	0	Frequently asked questions about Wolo Code
 published	features	Features	Wolo: Features	0	Features of the Wolo app	
