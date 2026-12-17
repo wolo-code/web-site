@@ -47,10 +47,7 @@ $woloExamples = [
 						aria-label='Pillar <?= $number ?>, leopard lotus <?= $word ?>' disabled>
 						<span class='about-coverage' aria-hidden='true'></span>
 						<span class='about-beam' aria-hidden='true'></span>
-						<svg class='about-post-number' viewBox='0 0 290 120' aria-hidden='true'>
-							<path id='serial-<?= $index ?>' d='M25 60 Q145 125 265 60'/>
-							<text dy="10"><textPath href='#serial-<?= $index ?>' startOffset='50%' text-anchor='middle'><tspan>474</tspan>,<tspan>499</tspan>,<tspan><?= $index ?></tspan></textPath></text>
-						</svg>
+						<span class='about-post-number' aria-hidden='true'><span>474</span>,<span>499</span>,<span><?= $index ?></span></span>
 						<span class='about-plaque' aria-hidden='true' translate='no'>\ <span>leopard</span> <span>lotus</span> <span><?= $word ?></span> <span>/</span></span>
 					</button>
 					<?php endforeach; ?>
@@ -108,7 +105,6 @@ $woloExamples = [
 		<section id='real_world_examples' class='about-section about-examples' aria-labelledby='about-examples-heading'>
 			<div class='about-section-head'>
 				<h2 id='about-examples-heading'>Real Wolo Code examples</h2>
-				<p>Open a spot on the map or copy its code. For Everest Base Camp, <code>Nepal 35</code> takes the place of a city name.</p>
 			</div>
 			<div class='about-examples-grid'>
 				<?php foreach ($woloExamples as $example): ?>
@@ -118,11 +114,6 @@ $woloExamples = [
 						<h3><?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?></h3>
 						<span><?= htmlspecialchars($example['place'], ENT_QUOTES, 'UTF-8') ?></span>
 					</div>
-					<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
-						<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
-						<span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
-						<span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
-					</code>
 					<div class='about-example-actions'>
 						<button type='button' class='about-copy-btn' data-copy='<?= htmlspecialchars($copyValue, ENT_QUOTES, 'UTF-8') ?>' aria-label='Copy Wolo Code for <?= htmlspecialchars(strip_tags($example['title']), ENT_QUOTES, 'UTF-8') ?>'>
 							<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
@@ -137,6 +128,11 @@ $woloExamples = [
 							</svg>
 						</a>
 					</div>
+					<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
+						<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
+						<span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
+						<span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
+					</code>
 				</article>
 				<?php endforeach; ?>
 			</div>
@@ -167,36 +163,12 @@ $woloExamples = [
 			</section>
 		</div>
 
-		<div class='about-slide-callout'>
-			<span>Prefer the classic slide-by-slide visual walkthrough?</span>
-			<a class='content-link XURL' href='/slide' data-target='slide' data-title='Slide'>View the illustrated version &rarr;</a>
-		</div>
-
-		<section id='locaiton_appendix' class='about-section about-appendix pagebreak'>
-			<h2>How the grid adds up</h2>
-			<p>Those imaginary pillars form a grid. Each word stands for a number from 0 to 1,023. Put the three numbers together and you can identify over a billion points around one city or regional reference.</p>
-			<p>For the middle pillar, <strong>leopard</strong> is 474, <strong>lotus</strong> is 499 and <strong>guitar</strong> is 387. Counting in groups of 1,024 gives (474 &times; 1,024 + 499) &times; 1,024 + 387 = 497,536,387. You only need to remember the city and the words.</p>
-			<div id='locaiton_appendix_list' class='about-stats'>
-				<div class='about-stat'>
-					<strong>1,073,741,824</strong>
-					<span>possible three-word spots per city or region reference</span>
-				</div>
-				<div class='about-stat'>
-					<strong>~2 m</strong>
-					<span>between neighboring points on the address grid</span>
-				</div>
-				<div class='about-stat'>
-					<strong>1,024</strong>
-					<span>everyday words in the <a class='link' href='https://wcodes.org/wordlist'>public wordlist <span aria-hidden='true'>&#8599;</span></a></span>
-				</div>
-			</div>
-			<p class='about-appendix-links'>
-				Learn more:
-				<a class='content-link XURL' href='/faq' data-target='faq' data-title='FAQ'>FAQ</a> &middot;
-				<a class='content-link XURL' href='/gis_integration' data-target='gis_integration' data-title='GIS integration guide'>GIS integration guide</a> &middot;
-				<a class='content-link XURL' href='/paper' data-target='paper' data-title='Paper'>Technical Paper</a>
-			</p>
-		</section>
+		<nav class='about-resources' aria-label='Learn more'>
+			Learn more:
+			<a class='content-link XURL' href='/faq' data-target='faq' data-title='FAQ'>FAQ</a> &middot;
+			<a class='content-link XURL' href='/gis_integration' data-target='gis_integration' data-title='GIS integration guide'>GIS integration guide</a> &middot;
+			<a class='content-link XURL' href='/paper' data-target='paper' data-title='Paper'>Technical Paper</a>
+		</nav>
 
 		<section class='about-section about-downloads'>
 			<h2>Get Wolo Code</h2>

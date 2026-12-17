@@ -85,13 +85,11 @@
 				delay += interval;
 			}
 			var words = post.querySelector('.about-plaque').children;
-			Array.from(post.querySelectorAll('.about-post-number tspan')).forEach(function(group, i) {
+			Array.from(post.querySelectorAll('.about-post-number span')).forEach(function(group, i) {
 				// Keep the full serial readable while linking each index to its word.
 				reveal.push(group.animate([
-					{ fill: '#fff', textShadow: 'none' },
-					{ fill: '#7ffff4', textShadow: '0 0 5px #00e6df, 0 0 10px #00e6df', offset: .25 },
-					{ fill: '#7ffff4', textShadow: '0 0 5px #00e6df, 0 0 10px #00e6df', offset: .7 },
-					{ fill: '#fff', textShadow: 'none' }
+					{ color: '#fff', textShadow: '0 0 .2em #00414c, 0 0 .35em #00515c', offset: .25 },
+					{ color: '#fff', textShadow: '0 0 .2em #00414c, 0 0 .35em #00515c', offset: .7 }
 				], { duration: 600, delay: delay }));
 				show(words[i], 620);
 			});
