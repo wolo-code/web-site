@@ -5,6 +5,7 @@
 
 	var currentDemo;
 	var viewportObserver;
+	var explorerObserver;
 	var copyBound = false;
 
 	function formatTime(seconds) {
@@ -49,19 +50,18 @@
 			var value = button.getAttribute('data-copy');
 			if (!value)
 				return;
-			var label = button.querySelector('span');
+			if (button.dataset.copied === 'true') return;
+			var label = button.getAttribute('aria-label');
 			copyText(value).then(function() {
 				if (button.getAttribute('data-copy') !== value)
 					return;
 				if (button._copyTimer)
 					clearTimeout(button._copyTimer);
 				button.dataset.copied = 'true';
-				if (label)
-					label.textContent = 'Copied';
+				button.setAttribute('aria-label', 'Copied');
 				button._copyTimer = setTimeout(function() {
 					button.dataset.copied = 'false';
-					if (label)
-						label.textContent = 'Copy';
+					button.setAttribute('aria-label', label);
 				}, 1800);
 			}).catch(function() {});
 		});
@@ -71,13 +71,13 @@
 		var posts = intro.querySelectorAll('.about-post');
 		var reveals = new WeakMap();
 
-		function typePlaque(post) {
+		function typePlaque(post, startDelay) {
 			(reveals.get(post) || []).forEach(function(animation) { animation.cancel(); });
 			var reveal = [];
 			reveals.set(post, reveal);
 			if (!post.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 				return;
-			var delay = 280;
+			var delay = startDelay;
 			function show(part, interval) {
 				reveal.push(part.animate([{opacity: 0}, {opacity: 1}], {
 					duration: 150, delay: delay, fill: 'backwards'
@@ -85,24 +85,61 @@
 				delay += interval;
 			}
 			var words = post.querySelector('.about-plaque').children;
-			Array.from(post.querySelector('.about-post-number').children).forEach(function(group, i) {
+			Array.from(post.querySelectorAll('.about-post-number tspan')).forEach(function(group, i) {
 				// Keep the full serial readable while linking each index to its word.
 				reveal.push(group.animate([
-					{ transform: 'scale(1)', textShadow: 'none' },
-					{ transform: 'scale(1.13)', textShadow: '0 0 .4em #5affee', backgroundColor: '#007579', offset: .25 },
-					{ transform: 'scale(1.13)', textShadow: '0 0 .4em #5affee', backgroundColor: '#007579', offset: .7 },
-					{ transform: 'scale(1)', textShadow: 'none' }
+					{ fill: '#fff', textShadow: 'none' },
+					{ fill: '#7ffff4', textShadow: '0 0 5px #00e6df, 0 0 10px #00e6df', offset: .25 },
+					{ fill: '#7ffff4', textShadow: '0 0 5px #00e6df, 0 0 10px #00e6df', offset: .7 },
+					{ fill: '#fff', textShadow: 'none' }
 				], { duration: 600, delay: delay }));
 				show(words[i], 620);
 			});
 			show(words[3], 0);
 		}
 
+		var scene = intro.querySelector('.about-scene');
+		var entrances = [];
+		function stopEntrance() {
+			if (explorerObserver) {
+				explorerObserver.disconnect();
+				explorerObserver = null;
+			}
+			scene.classList.remove('about-waiting');
+			entrances.forEach(function(animation) { animation.cancel(); });
+			entrances = [];
+		}
+		if (scene.animate && typeof IntersectionObserver === 'function' &&
+			!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			scene.classList.add('about-waiting');
+			explorerObserver = new IntersectionObserver(function(entries) {
+				if (!entries.some(function(entry) { return entry.intersectionRatio >= .5; }))
+					return;
+				stopEntrance();
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+					return;
+				posts.forEach(function(post, i) {
+					entrances.push(post.querySelector('.about-beam').animate(
+						[{scale: '1 0'}, {scale: '1 1'}],
+						{duration: 540, delay: i * 90, easing: 'cubic-bezier(.2,.75,.3,1)', fill: 'backwards'}
+					));
+				});
+				var middle = posts[1];
+				middle.querySelectorAll('.about-plaque, .about-post-number, .about-coverage').forEach(function(part) {
+					entrances.push(part.animate([{opacity: 0}, {opacity: 1}],
+						{duration: 240, delay: 580, fill: 'backwards'}));
+				});
+				typePlaque(middle, 980);
+			}, {threshold: .5});
+			explorerObserver.observe(scene);
+		}
+
 		intro.querySelector('.about-prompt').hidden = false;
 		posts.forEach(function(post) {
 			post.disabled = false;
 			post.addEventListener('click', function() {
-				typePlaque(post);
+				stopEntrance();
+				typePlaque(post, 280);
 				if (post.getAttribute('aria-pressed') === 'true')
 					return;
 				posts.forEach(function(other) {
@@ -114,6 +151,10 @@
 
 	function bindDemo(content) {
 		var demo = content.querySelector('.about-demo');
+		if (demo !== currentDemo && explorerObserver) {
+			explorerObserver.disconnect();
+			explorerObserver = null;
+		}
 		if (!demo) {
 			if (viewportObserver) {
 				viewportObserver.disconnect();

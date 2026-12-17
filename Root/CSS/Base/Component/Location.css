@@ -264,25 +264,33 @@ html.dark-mode #message > .about-page {
 	pointer-events: none;
 }
 
+.about-waiting .about-post > * {
+	visibility: hidden;
+}
+
 .about-post-number {
 	position: absolute;
 	left: 50%;
-	bottom: calc(18% - 4.6cqw);
-	transform: translateX(-50%);
-	display: flex;
-	gap: .25cqw;
-	padding: .18cqw .45cqw;
-	border-radius: 2cqw;
-	background: var(--ink);
-	font: 650 3cqw/1.15 system-ui, sans-serif;
-	font-variant-numeric: tabular-nums;
-	color: white;
+	bottom: 18%;
+	transform: translate(-50%, 50%);
+	width: 29cqw;
+	height: 12cqw;
 	pointer-events: none;
+	font: 700 31px system-ui, sans-serif;
+	font-variant-numeric: tabular-nums;
+	fill: white;
 }
 
-.about-post-number span {
-	padding: 0 .35cqw;
-	border-radius: .8cqw;
+.about-post-number path {
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 35;
+	stroke-linecap: round;
+	transform: translateY(-11px);
+}
+
+.about-plaque {
+	filter: drop-shadow(0 0 1px white) drop-shadow(0 0 1px white);
 }
 
 .about-plaque::after {
@@ -358,11 +366,14 @@ html.dark-mode #message > .about-page {
 	color: var(--about-link);
 }
 
-.about-copy-btn {
+.about-copy-btn, #message .about-example-open {
 	display: inline-flex;
 	align-items: center;
-	gap: 5px;
-	padding: 4px 10px;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 36px;
+	height: 36px;
+	padding: 0;
 	border: 1px solid var(--about-border);
 	border-radius: 999px;
 	background: var(--about-panel);
@@ -374,7 +385,18 @@ html.dark-mode #message > .about-page {
 	transition: background-color .15s ease, border-color .15s ease;
 }
 
-.about-copy-btn:hover {
+.about-copy-btn:not([data-copied='true']) .about-copied,
+.about-copy-btn[data-copied='true'] svg:first-child {
+	display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.about-example-card:not(:hover, :focus-within) .about-example-actions {
+		opacity: 0;
+	}
+}
+
+.about-copy-btn:hover, #message .about-example-open:hover {
 	background: var(--about-accent-soft);
 	border-color: var(--about-border-strong);
 }
@@ -430,7 +452,7 @@ html.dark-mode #message > .about-page {
 
 .about-app-links {
 	display: grid;
-	grid-template-columns: minmax(170px, 1.15fr) auto 162px;
+	grid-template-columns: repeat(3, 162px);
 	align-items: start;
 	justify-content: center;
 	gap: 12px 14px;
@@ -468,7 +490,7 @@ html.dark-mode #message > .about-page {
 #message a.about-app-web {
 	width: 100%;
 	gap: 8px;
-	padding: 8px 16px;
+	padding: 8px 6px;
 	border: 1px solid var(--about-cta-bg);
 	background: var(--about-cta-bg);
 	color: var(--about-cta-fg) !important;
@@ -666,7 +688,7 @@ html.dark-mode #message > .about-page {
 /* Key highlights */
 .about-pillars {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 12px;
 	margin: 2rem 0 0;
 }
@@ -807,7 +829,7 @@ html.dark-mode #message > .about-page {
 	align-items: center;
 	justify-content: space-between;
 	flex-wrap: wrap;
-	gap: 8px 20px;
+	gap: 8px;
 }
 
 #message .about-example-open {
@@ -1039,6 +1061,8 @@ html.dark-mode #message > .about-page {
 	}
 
 	.about-web-option {
+		width: 162px;
+		justify-self: center;
 		grid-column: 1 / -1;
 	}
 
@@ -1048,7 +1072,7 @@ html.dark-mode #message > .about-page {
 	}
 }
 
-@media (max-width: 440px) {
+@media (max-width: 680px) {
 	.about-pillars {
 		grid-template-columns: minmax(0, 1fr);
 	}

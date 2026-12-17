@@ -1,13 +1,6 @@
 <?php
 $woloExamples = [
 	[
-		'title' => 'Lalbagh Glass House',
-		'place' => 'Bengaluru, India',
-		'ref' => 'Bengaluru',
-		'words' => 'leopard lotus guitar',
-		'slug' => 'bengaluru.leopard.lotus.guitar',
-	],
-	[
 		'title' => 'Giga Texas — Door',
 		'place' => 'Austin, USA',
 		'ref' => 'Austin',
@@ -54,7 +47,10 @@ $woloExamples = [
 						aria-label='Pillar <?= $number ?>, leopard lotus <?= $word ?>' disabled>
 						<span class='about-coverage' aria-hidden='true'></span>
 						<span class='about-beam' aria-hidden='true'></span>
-						<span class='about-post-number' aria-hidden='true'><span>474</span> <span>499</span> <span><?= $index ?></span></span>
+						<svg class='about-post-number' viewBox='0 0 290 120' aria-hidden='true'>
+							<path id='serial-<?= $index ?>' d='M25 60 Q145 125 265 60'/>
+							<text dy="10"><textPath href='#serial-<?= $index ?>' startOffset='50%' text-anchor='middle'><tspan>474</tspan>,<tspan>499</tspan>,<tspan><?= $index ?></tspan></textPath></text>
+						</svg>
 						<span class='about-plaque' aria-hidden='true' translate='no'>\ <span>leopard</span> <span>lotus</span> <span><?= $word ?></span> <span>/</span></span>
 					</button>
 					<?php endforeach; ?>
@@ -96,16 +92,12 @@ $woloExamples = [
 
 		<section id='why_wolo' class='about-pillars' aria-label='Key highlights'>
 			<div class='about-pillar'>
-				<strong>About 2 m apart</strong>
+				<strong>Meter-level accuracy</strong>
 				<span>Two nearby doors can have different codes. Phone GPS accuracy varies.</span>
 			</div>
 			<div class='about-pillar'>
 				<strong>Works offline</strong>
 				<span>After a first visit, you can use saved city data offline. New map areas need a connection.</span>
-			</div>
-			<div class='about-pillar'>
-				<strong>No sign-in required</strong>
-				<span>Look up and share a spot for free without creating an account.</span>
 			</div>
 			<div class='about-pillar'>
 				<strong>No street address needed</strong>
@@ -137,9 +129,13 @@ $woloExamples = [
 								<rect x='9' y='9' width='13' height='13' rx='2'/>
 								<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/>
 							</svg>
-							<span>Copy</span>
+							<svg class='about-copied' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M4 12l5 5L20 6'/></svg>
 						</button>
-						<a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.'>Open on map <span aria-hidden='true'>&rarr;</span></a>
+						<a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.' aria-label='Open <?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?> on map'>
+							<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+								<path d='M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'/>
+							</svg>
+						</a>
 					</div>
 				</article>
 				<?php endforeach; ?>
