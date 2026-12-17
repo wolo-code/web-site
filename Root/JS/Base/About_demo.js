@@ -219,8 +219,6 @@
 
 		video.removeAttribute('controls');
 		controls.hidden = false;
-		if (captionsBox)
-			captionsBox.hidden = false;
 
 		function getTrack() {
 			return video.textTracks && video.textTracks.length ? video.textTracks[0] : null;
@@ -235,13 +233,14 @@
 		function updateCaptions() {
 			if (!captionsBox)
 				return;
-			captionsBox.hidden = !captionsEnabled;
 			if (ccBtn) {
 				ccBtn.setAttribute('aria-pressed', String(captionsEnabled));
 				ccBtn.setAttribute('aria-label', captionsEnabled ? 'Hide captions' : 'Show captions');
 			}
-			if (!captionsEnabled)
+			if (!captionsEnabled) {
+				captionsBox.hidden = true;
 				return;
+			}
 			var track = getTrack();
 			var text = '';
 			if (track && track.activeCues && track.activeCues.length) {
@@ -250,13 +249,8 @@
 					parts.push(track.activeCues[i].text);
 				text = parts.join(' ').trim();
 			}
-			if (text) {
-				captionsBox.textContent = text;
-				captionsBox.dataset.empty = 'false';
-			} else {
-				captionsBox.textContent = video.ended ? 'Play again' : (video.paused && !video.currentTime ? 'Play the walkthrough' : '');
-				captionsBox.dataset.empty = 'true';
-			}
+			captionsBox.textContent = text;
+			captionsBox.hidden = !text;
 		}
 
 		function updatePlayState() {

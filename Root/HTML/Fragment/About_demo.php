@@ -1,10 +1,6 @@
 <?php $demoVideoUrl = ($_GET['mode'] ?? '') === 'prod' ? 'https://wolo-codes.web.app/about/wolo-core.mp4' : '/about/wolo-core.mp4'; ?>
 <div class='about-demo'>
 	<div class='about-demo-frame'>
-		<div class='about-demo-header'>
-			<span class='about-demo-badge'>35-sec demo</span>
-			<span class='about-demo-caption-title'>Meet at the Glass House</span>
-		</div>
 		<div class='about-demo-stage'>
 			<video class='about-demo-video' aria-label='Wolo Code demo' width='1080' height='1920' controls playsinline muted preload='metadata' poster='/about/wolo-core-poster.png'>
 				<source src='<?= $demoVideoUrl ?>' type='video/mp4'>
@@ -15,8 +11,8 @@
 					<path d='M8 5.5v13l11-6.5z'/>
 				</svg>
 			</button>
+			<div class='about-demo-captions' aria-live='polite' hidden></div>
 		</div>
-		<div class='about-demo-captions' aria-live='polite' hidden></div>
 		<div class='about-demo-controls' hidden>
 			<button class='about-demo-btn about-demo-play' type='button' aria-label='Play' title='Play' data-playing='false'>
 				<svg class='about-demo-icon-play' viewBox='0 0 24 24' width='18' height='18' fill='currentColor' aria-hidden='true' focusable='false'>
