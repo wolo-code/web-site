@@ -1,5 +1,21 @@
 # About video
 
+## Current edition
+
+Use the 35-second About master from site commit f0a80f3. From the workspace root in PowerShell, run
+
+```powershell
+$site = "Web/site/project"
+$film = "Root/Resource/About/wolo-core.mp4"
+git -C $site archive --format=zip -o "$env:TEMP/about-master.zip" f0a80f3 $film
+Expand-Archive "$env:TEMP/about-master.zip" "$env:TEMP/about-master" -Force
+python "$site/tools/about-demo/finish.py" "$env:TEMP/about-master/$film" Intro/Cuts/Wolo-Tall-39.mp4 Intro/wolo-shorts/project/out/wolo-core-music.wav "$site/$film"
+```
+
+The logo adds 136 frames at 30 fps. The music crossfades into the master mix, and the end card uses a clean background from before the example appears. The checked-in captions include the 4.533-second offset.
+
+## Original 35-second master
+
 The About edition uses the Wolo Shorts project at revision `1f171aa` and its original 25-second export at `out/wolo-core.mp4`. The source export has SHA-256 `721c8d5eb5e37c99bf31ecc501c99dfd89dcc449e29fccdd3a5e2cdec5924810`. The renderer reads that project without modifying it.
 
 With Python Playwright, Chromium and FFmpeg installed, run this from the site repository. Set `FFMPEG_PATH` if FFmpeg is outside your PATH.
@@ -8,7 +24,7 @@ With Python Playwright, Chromium and FFmpeg installed, run this from the site re
 python3 tools/about-demo/render.py /path/to/shorts
 ```
 
-The renderer replaces `Root/Resource/About/wolo-core.mp4` and `wolo-core-poster.png`. It draws the opening through 11.4 seconds, resumes the call at source time 1.4 seconds with Bengaluru in the reply, then joins the original walkthrough at source time 5.4 seconds. The original audio starts 10 seconds later. The English cues in `wolo-core.vtt` use the final timeline.
+The renderer replaces `Root/Resource/About/wolo-core.mp4` and `wolo-core-poster.png`. It draws the opening through 11.4 seconds, resumes the call at source time 1.4 seconds with Bengaluru in the reply, then joins the original walkthrough at source time 5.4 seconds. The original audio starts 10 seconds later. The current captions are for the finished edition.
 
 ## Illustration
 
