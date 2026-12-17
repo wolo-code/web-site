@@ -152,7 +152,7 @@ html.dark-mode #message > .about-page {
 
 /* Keep the side pillars behind the centre, including when selected. */
 .about-post:nth-of-type(2) {
-	bottom: 8%;
+	bottom: 10%;
 	left: 40%;
 	width: 20%;
 	height: 42%;
@@ -160,20 +160,6 @@ html.dark-mode #message > .about-page {
 
 .about-post:nth-of-type(3) { left: 70.5%; }
 .about-post[aria-pressed='true'] { z-index: 1; }
-
-/* Cut the back arc out behind the translucent cylinder. */
-.about-post::before {
-	content: '';
-	position: absolute;
-	inset: auto 10% 12.5%;
-	height: 15%;
-	box-sizing: border-box;
-	border-radius: 50%;
-	border: max(1.5px, .35cqw) solid #f1ffff;
-	background: radial-gradient(ellipse, #085961bf, #15a7ae33 68%, #e4ffff99);
-	box-shadow: 0 0 0 .4cqw #15475c99;
-	clip-path: polygon(-15% -50%, 25% -50%, 25% 50%, 75% 50%, 75% -50%, 115% -50%, 115% 150%, -15% 150%);
-}
 
 .about-beam {
 	position: absolute;
@@ -213,6 +199,17 @@ html.dark-mode #message > .about-page {
 }
 
 .about-post[aria-pressed='true']::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	bottom: 18%;
+	transform: translate(-50%, 50%);
+	width: 29cqw;
+	height: 9cqw;
+	box-sizing: border-box;
+	border-radius: 50%;
+	border: max(1.5px, .35cqw) solid #f1ffff;
+	pointer-events: none;
 	background: radial-gradient(ellipse, #08768bd9, #02c6ce66 65%, #ccffffba);
 	box-shadow: 0 0 0 .5cqw #006075, 0 0 0 1.25cqw #00b8bc66;
 }
@@ -232,8 +229,7 @@ html.dark-mode #message > .about-page {
 	bottom: 104%;
 	left: 50%;
 	transform: translateX(-50%);
-	display: grid;
-	gap: .4cqw;
+	white-space: nowrap;
 	width: max-content;
 	padding: 1.5cqw 2.5cqw;
 	border-radius: 2cqw;
@@ -246,10 +242,17 @@ html.dark-mode #message > .about-page {
 }
 
 .about-post-number {
-	font-size: .83em;
+	position: absolute;
+	left: 50%;
+	bottom: 52%;
+	transform: translate(-50%, 50%);
+	padding: .5cqw 1cqw;
+	border-radius: 1cqw;
+	background: var(--ink);
+	font: 650 3.5cqw/1.25 system-ui, sans-serif;
+	pointer-events: none;
 	font-variant-numeric: tabular-nums;
-	font-weight: 500;
-	letter-spacing: .04em;
+	letter-spacing: .01em;
 	color: #98f2e9;
 }
 
@@ -263,11 +266,11 @@ html.dark-mode #message > .about-page {
 	border-top-color: var(--ink);
 }
 
-.about-post[aria-pressed='false'] .about-plaque { display: none; }
-.about-post:first-of-type .about-plaque { transform: translateX(-39%); }
-.about-post:first-of-type .about-plaque::after { left: 39%; }
-.about-post:last-of-type .about-plaque { transform: translateX(-61%); }
-.about-post:last-of-type .about-plaque::after { left: 61%; }
+.about-post[aria-pressed='false'] :is(.about-plaque, .about-post-number, .about-distance) { display: none; }
+.about-post:first-of-type .about-plaque { transform: translateX(-34%); }
+.about-post:first-of-type .about-plaque::after { left: 34%; }
+.about-post:last-of-type .about-plaque { transform: translateX(-66%); }
+.about-post:last-of-type .about-plaque::after { left: 66%; }
 
 @media (prefers-reduced-motion: reduce) {
 	.about-post .about-beam {
@@ -287,9 +290,10 @@ html.dark-mode #message > .about-page {
 
 .about-distance {
 	position: absolute;
-	bottom: 1.5%;
-	left: 21%;
-	width: 29%;
+	bottom: calc(18% - 10cqw);
+	left: 50%;
+	width: 14.5cqw;
+	white-space: nowrap;
 	display: flex;
 	gap: 1cqw;
 	align-items: center;

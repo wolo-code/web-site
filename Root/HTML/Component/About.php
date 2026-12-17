@@ -52,13 +52,11 @@ $woloExamples = [
 					<button type='button' class='about-post' translate='no' aria-pressed='<?= $index === 387 ? "true" : "false" ?>'
 						aria-label='Pillar <?= $number ?>, leopard lotus <?= $word ?>' data-word='<?= $word ?>' disabled>
 						<span class='about-beam' aria-hidden='true'></span>
-						<span class='about-plaque' aria-hidden='true' translate='no'>
-							<span class='about-post-number'><?= $number ?></span>
-							<span class='about-post-words'>leopard lotus <?= $word ?></span>
-						</span>
+						<span class='about-post-number' aria-hidden='true'><?= $number ?></span>
+						<span class='about-plaque' aria-hidden='true' translate='no'>\ <span class='about-post-words'>leopard lotus <?= $word ?></span> /</span>
+						<span class='about-distance' aria-hidden='true'>1 m</span>
 					</button>
 					<?php endforeach; ?>
-					<span class='about-distance' aria-hidden='true'>2 m</span>
 				</div>
 				<figcaption>
 					<span>Lalbagh Glass House, Bengaluru</span>
