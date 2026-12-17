@@ -25,6 +25,10 @@ $woloExamples = [
 ?>
 <div id='message'>
 	<div class='about-page'>
+		<div class='about-headline'>
+			<h2>Share any location in <span>three everyday words.</span></h2>
+			<p>Wolo Code pinpoints the spot, even without a street address.</p>
+		</div>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
 			<div class='about-intro-copy'>
 				<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11.</em>&rdquo;</h2>

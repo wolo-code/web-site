@@ -82,6 +82,29 @@ html.dark-mode #message > .about-page {
 	outline-offset: 2px;
 }
 
+.about-headline {
+	text-align: center;
+	text-wrap: balance;
+	padding: clamp(1rem, 3vw, 2rem) 0;
+	border-bottom: 1px solid var(--about-border);
+	margin-bottom: 1rem;
+}
+
+#message .about-headline h2 {
+	font: 700 clamp(1.75rem, 4.8vw, 3.75rem)/1.06 system-ui, sans-serif;
+	letter-spacing: -.04em;
+}
+
+.about-headline span {
+	display: block;
+	color: var(--about-cta-bg);
+}
+
+#message .about-headline p {
+	margin: 1rem 0 0;
+	font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+
 /* Virtual Pillar Explorer */
 .about-intro {
 	display: grid;
