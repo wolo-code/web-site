@@ -2,7 +2,7 @@
 
 ## Current edition
 
-The 39.53-second film uses five Google Translate text-to-speech clips in `voice/`. Each numbered MP3 corresponds to one line in `captions.txt`. Keep delivery punctuation in the script. When replacing a clip, check the tempo and start time in `narrate.py` and update the matching WebVTT cue. The opening starts after the 136-frame logo and lasts 342 frames.
+The 39.53-second film has a separate filtered air sound in `logo-air.wav` under the smoke reveal. The opening starts after the 136-frame logo and lasts 342 frames. The command below renders a captioned preview without opening speech. To include narration, append a timed voice file as the fourth argument to `narrate.py`. It starts at 4.533 seconds and should fit within 11.4 seconds. Match the five lines in `captions.txt` to the WebVTT cues when fitting the recording. The previous Translate clips in `voice/` belong to the earlier script.
 
 From the site repository, with Python Playwright, Chromium and FFmpeg installed, use the last master without opening speech to avoid doubling the voice. Use a fresh directory for the frames.
 

@@ -21,7 +21,7 @@ function pillar(x, height, selected, number, pulse) {
 function opening(t, garden, poster) {
 	const fade = (start, end) => seg(t, start, start+.25) * (1-seg(t, end-.25, end));
 	const title = (a, b, opacity) => G(540, 283+30*(1-opacity), 1, opacity,
-		T(0, 0, a, {size: 83, weight: 700, anchor: 'middle', fill: DARK}) +
+		T(0, 0, a, {size: a.length > 24 ? 76 : 83, weight: 700, anchor: 'middle', fill: DARK}) +
 		T(0, 106, b, {size: b.length > 19 ? 87 : 96, weight: 700, anchor: 'middle', fill: '#097a8d'}));
 	const line = (y, str, size, fill=DARK, x=540) => T(x, y, str, {size, fill, weight: 650, anchor: 'middle'});
 
@@ -49,7 +49,7 @@ function opening(t, garden, poster) {
 		art += title('“Meet me at', 'pillar #11”', 1-seg(t,3.6,3.85));
 		art += title('Imagine invisible pillars', 'each covering a metre', fade(3.85,6.4));
 		art += title('One big number', 'Just three words', fade(6.4,8.95));
-		art += title('Add the city', 'Share the spot', seg(t,8.95,9.25));
+		art += title('In Bengaluru, these words', 'pinpoint this spot', seg(t,8.95,9.25));
 	}
 	art += `<image href="${garden}" x="0" y="468" width="1080" height="820" preserveAspectRatio="xMidYMid slice"/>`;
 	const lift = (offset) => 1-seg(t,3.7,4.05) + eo(seg(t,4.05+offset,4.42+offset));
