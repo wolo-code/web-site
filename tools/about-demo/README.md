@@ -2,6 +2,21 @@
 
 ## Current edition
 
+The 39.53-second film uses five Google Translate text-to-speech clips in `voice/`. Each numbered MP3 corresponds to one line in `captions.txt`. Keep delivery punctuation in the script. When replacing a clip, check the tempo and start time in `narrate.py` and update the matching WebVTT cue. The opening starts after the 136-frame logo and lasts 342 frames.
+
+From the site repository, with Python Playwright, Chromium and FFmpeg installed, use the last master without opening speech to avoid doubling the voice. Use a fresh directory for the frames.
+
+```powershell
+$film = "Root/Resource/About/wolo-core.mp4"
+git archive --format=zip -o "$env:TEMP/about-base.zip" 2aecdee $film
+Expand-Archive "$env:TEMP/about-base.zip" "$env:TEMP/about-base" -Force
+$frames = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+python tools/about-demo/render.py ../../../Intro/wolo-shorts/project $frames
+python tools/about-demo/narrate.py "$env:TEMP/about-base/$film" $frames $film
+```
+
+## Previous edition without opening narration
+
 Use the 35-second About master from site commit f0a80f3. From the workspace root in PowerShell, run
 
 ```powershell

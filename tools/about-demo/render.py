@@ -37,6 +37,14 @@ with TemporaryDirectory() as work, sync_playwright() as pw:
             else render((frame-300)/30);
         };
     }''', garden)
+    if len(sys.argv) == 3:
+        frames = Path(sys.argv[2])
+        frames.mkdir(parents=True, exist_ok=True)
+        for frame in range(342):
+            page.evaluate('draw', frame)
+            page.screenshot(path=str(frames / f'{frame:04}.png'))
+        browser.close()
+        sys.exit(0)
     page.evaluate('draw(-1)')
     page.screenshot(path=f'{work}/poster.png')
     subprocess.run([

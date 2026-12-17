@@ -22,7 +22,7 @@ function opening(t, garden, poster) {
 	const fade = (start, end) => seg(t, start, start+.25) * (1-seg(t, end-.25, end));
 	const title = (a, b, opacity) => G(540, 283+30*(1-opacity), 1, opacity,
 		T(0, 0, a, {size: 83, weight: 700, anchor: 'middle', fill: DARK}) +
-		T(0, 106, b, {size: 96, weight: 700, anchor: 'middle', fill: '#097a8d'}));
+		T(0, 106, b, {size: b.length > 19 ? 87 : 96, weight: 700, anchor: 'middle', fill: '#097a8d'}));
 	const line = (y, str, size, fill=DARK, x=540) => T(x, y, str, {size, fill, weight: 650, anchor: 'middle'});
 
 	let art = `<defs>
@@ -46,10 +46,10 @@ function opening(t, garden, poster) {
 	if (poster) {
 		art += title('How can three words', 'point to a place?', 1);
 	} else {
-		art += title('“Meet me at', 'pillar #11.”', 1-seg(t,3.6,3.85));
-		art += title('Imagine invisible pillars', 'two metres apart.', fade(3.85,6.4));
-		art += title('One big number.', 'Just three words.', fade(6.4,8.95));
-		art += title('Add the city.', 'Share the spot.', seg(t,8.95,9.25));
+		art += title('“Meet me at', 'pillar #11”', 1-seg(t,3.6,3.85));
+		art += title('Imagine invisible pillars', 'each covering a metre', fade(3.85,6.4));
+		art += title('One big number', 'Just three words', fade(6.4,8.95));
+		art += title('Add the city', 'Share the spot', seg(t,8.95,9.25));
 	}
 	art += `<image href="${garden}" x="0" y="468" width="1080" height="820" preserveAspectRatio="xMidYMid slice"/>`;
 	const lift = (offset) => 1-seg(t,3.7,4.05) + eo(seg(t,4.05+offset,4.42+offset));
@@ -63,8 +63,8 @@ function opening(t, garden, poster) {
 	}
 	const measure = fade(4.75,6.35);
 	if (measure > 0) {
-		art += G(0,0,1,measure,`<path d="M204 1215v44m0-22h336m0-22v44" stroke="#814132" stroke-width="5"/>`
-			+ rr(306,1202,132,70,20,'#913821') + line(1254,'2 m',50,'#fff',372));
+		art += G(0,0,1,measure,`<path d="M456 1215v44m0-22h168m0-22v44" stroke="#814132" stroke-width="5"/>`
+			+ rr(482,1202,116,70,20,'#913821') + line(1254,'1 m',50,'#fff'));
 	}
 	if (t>9.05) art += pin(540,1174-(1-pinDrop)*440,2.2,pinDrop);
 	if (poster) {
@@ -72,16 +72,16 @@ function opening(t, garden, poster) {
 			+ line(1760, 'Lalbagh Glass House', 54);
 	} else {
 		art += G(0,0,1,fade(.9,3.85),line(1480, 'Would you say “one-one”?', 73)
-			+ G(0,0,1,seg(t,1.88,2.15),line(1620, 'You’d say “eleven”.', 97, '#097a8d')));
+			+ G(0,0,1,seg(t,1.88,2.15),line(1620, 'You’d say “eleven”', 97, '#097a8d')));
 		const digits = '497,536,387';
 		const visible = Math.floor(seg(t,4.65,5.5)*9);
 		const number = digits.match(/,?\d/g).map((digit, i) => i < visible ? digit :
 			`<tspan opacity="0">${digit}</tspan>`).join('');
-		art += G(0,0,1,fade(3.85,6.4),line(1460, 'Each has its own number.', 71));
+		art += G(0,0,1,fade(3.85,6.4),line(1460, 'Each has its own number', 71));
 		const shift = eio(seg(t,6.15,6.7));
 		const address = seg(t,8.95,9.35);
 		art += G(0,0,1,1-address,line(1635-200*shift,number,120-17*shift,'#097a8d'));
-		art += G(0,0,1,seg(t,6.4,6.7),G(0,0,1,1-address,line(1515,'=',78,'#097a8d'))
+		art += G(0,0,1,seg(t,6.4,6.7),G(0,0,1,1-address,`<path d="M514 1477h52m-52 17h52" stroke="#097a8d" stroke-width="10"/>`)
 			+ G(0,0,1,address,codeCity(110,1455,76))
 			+ G(0,0,1,seg(t,6.75,6.88),line(1590,'leopard',84,DARK,276))
 			+ G(0,0,1,seg(t,7.1,7.23),line(1590,'lotus',84,DARK,568))
