@@ -173,7 +173,7 @@ html.dark-mode #message > .about-page {
 		linear-gradient(90deg, #113850e6, #87d6e58f 20%, #e4ffff94 25%, #4c8ea359 40%, #15435cba 84%, #397b909c);
 	box-shadow: 0 .5cqw 1cqw #13354547;
 	transform-origin: bottom;
-	transition: transform .25s ease;
+	transition: transform .25s ease, box-shadow .3s ease;
 }
 
 .about-beam::before {
@@ -198,11 +198,25 @@ html.dark-mode #message > .about-page {
 	background: linear-gradient(135deg, #f1ffffed, #4ce7dfd9);
 }
 
-.about-post[aria-pressed='true']::before {
+.about-post::before {
 	content: '';
 	position: absolute;
+	inset: auto 20% 12%;
+	height: 12%;
+	border-radius: 50%;
+	background: #18333a70;
+	box-shadow: 0 .4cqw 1cqw #43240780;
+	transition: opacity .3s;
+}
+
+.about-post[aria-pressed='true']::before { opacity: 0; }
+
+/* The beam ends 18% of the button height above its bottom edge. */
+.about-coverage {
+	position: absolute;
 	left: 50%;
-	bottom: 18%;
+	bottom: 17.56%;
+	transition: left .35s ease, bottom .35s ease;
 	transform: translate(-50%, 50%);
 	width: 29cqw;
 	height: 9cqw;
@@ -212,6 +226,16 @@ html.dark-mode #message > .about-page {
 	pointer-events: none;
 	background: radial-gradient(ellipse, #08768bd9, #02c6ce66 65%, #ccffffba);
 	box-shadow: 0 0 0 .5cqw #006075, 0 0 0 1.25cqw #00b8bc66;
+}
+
+.about-scene:has(.about-post:first-of-type[aria-pressed='true']) .about-coverage {
+	left: 21%;
+	bottom: 21.48%;
+}
+
+.about-scene:has(.about-post:last-of-type[aria-pressed='true']) .about-coverage {
+	left: 79%;
+	bottom: 21.48%;
 }
 
 .about-post[aria-pressed='false']:is(:hover, :focus-visible) .about-beam {
@@ -244,7 +268,7 @@ html.dark-mode #message > .about-page {
 .about-post-number {
 	position: absolute;
 	left: 50%;
-	bottom: 52%;
+	bottom: 18%;
 	transform: translate(-50%, 50%);
 	padding: .5cqw 1cqw;
 	border-radius: 1cqw;
@@ -253,7 +277,7 @@ html.dark-mode #message > .about-page {
 	pointer-events: none;
 	font-variant-numeric: tabular-nums;
 	letter-spacing: .01em;
-	color: #98f2e9;
+	color: white;
 }
 
 .about-plaque::after {
@@ -266,14 +290,23 @@ html.dark-mode #message > .about-page {
 	border-top-color: var(--ink);
 }
 
-.about-post[aria-pressed='false'] :is(.about-plaque, .about-post-number, .about-distance) { display: none; }
+.about-post :is(.about-plaque, .about-post-number) {
+	opacity: 0;
+	transition: opacity .15s ease;
+}
+
+.about-post[aria-pressed='true'] :is(.about-plaque, .about-post-number) {
+	opacity: 1;
+	transition-delay: .12s;
+}
+
 .about-post:first-of-type .about-plaque { transform: translateX(-34%); }
 .about-post:first-of-type .about-plaque::after { left: 34%; }
 .about-post:last-of-type .about-plaque { transform: translateX(-66%); }
 .about-post:last-of-type .about-plaque::after { left: 66%; }
 
 @media (prefers-reduced-motion: reduce) {
-	.about-post .about-beam {
+	.about-coverage, .about-post::before, .about-post :is(.about-beam, .about-plaque, .about-post-number) {
 		transition: none;
 	}
 }
@@ -290,8 +323,8 @@ html.dark-mode #message > .about-page {
 
 .about-distance {
 	position: absolute;
-	bottom: calc(18% - 10cqw);
-	left: 50%;
+	bottom: 2cqw;
+	right: 4cqw;
 	width: 14.5cqw;
 	white-space: nowrap;
 	display: flex;

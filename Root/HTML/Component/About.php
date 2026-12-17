@@ -43,6 +43,8 @@ $woloExamples = [
 			<figure class='about-explorer'>
 				<div class='about-scene' role='group' aria-label='Virtual pillars at Lalbagh Glass House'>
 					<img src='/about/lalbagh-garden.jpg' alt='Illustration of the plaza outside Lalbagh Glass House in Bengaluru' width='1280' height='853' fetchpriority='high'>
+					<span class='about-coverage' aria-hidden='true'></span>
+					<span class='about-distance' aria-hidden='true'>1 m</span>
 					<?php
 					// Read the three 10-bit dictionary indices as one number for the analogy.
 					// These adjacent east-west points share leopard (474) and lotus (499).
@@ -52,9 +54,8 @@ $woloExamples = [
 					<button type='button' class='about-post' translate='no' aria-pressed='<?= $index === 387 ? "true" : "false" ?>'
 						aria-label='Pillar <?= $number ?>, leopard lotus <?= $word ?>' data-word='<?= $word ?>' disabled>
 						<span class='about-beam' aria-hidden='true'></span>
-						<span class='about-post-number' aria-hidden='true'><?= $number ?></span>
-						<span class='about-plaque' aria-hidden='true' translate='no'>\ <span class='about-post-words'>leopard lotus <?= $word ?></span> /</span>
-						<span class='about-distance' aria-hidden='true'>1 m</span>
+						<span class='about-post-number' aria-hidden='true'><span>474</span> <span>499</span> <span><?= $index ?></span></span>
+						<span class='about-plaque' aria-hidden='true' translate='no'>\ <span>leopard</span> <span>lotus</span> <span><?= $word ?></span> <span>/</span></span>
 					</button>
 					<?php endforeach; ?>
 				</div>

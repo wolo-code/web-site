@@ -71,35 +71,28 @@
 		var posts = intro.querySelectorAll('.about-post');
 		var copy = intro.querySelector('.about-copy-btn');
 		var map = intro.querySelector('.about-try-btn');
-		var reveal = [];
+		var reveals = new WeakMap();
 
-		// Reserve the full plaque width while digits and then whole words appear.
+		// Each dictionary index precedes its word. The last plaque span closes the code.
 		function typePlaque(post) {
-			reveal.forEach(function(animation) { animation.cancel(); });
-			reveal = [];
+			(reveals.get(post) || []).forEach(function(animation) { animation.cancel(); });
+			var reveal = [];
+			reveals.set(post, reveal);
 			if (!post.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 				return;
-			var delay = 0;
-			function typeLine(line, pattern, interval) {
-				if (!line.children.length) {
-					var tokens = line.textContent.match(pattern);
-					line.textContent = '';
-					tokens.forEach(function(token) {
-						var part = document.createElement('span');
-						part.textContent = token;
-						line.appendChild(part);
-					});
-				}
-				Array.from(line.children).forEach(function(part) {
-					reveal.push(part.animate([{opacity: 0}, {opacity: 1}], {
-						duration: 55, delay: delay, fill: 'backwards'
-					}));
-					delay += interval;
-				});
+			var delay = 280;
+			function show(part, interval) {
+				reveal.push(part.animate([{opacity: 0}, {opacity: 1}], {
+					duration: 150, delay: delay, fill: 'backwards'
+				}));
+				delay += interval;
 			}
-			typeLine(post.querySelector('.about-post-number'), /,?\d/g, 85);
-			delay += 130;
-			typeLine(post.querySelector('.about-post-words'), / ?\S+/g, 260);
+			var words = post.querySelector('.about-plaque').children;
+			Array.from(post.querySelector('.about-post-number').children).forEach(function(group, i) {
+				show(group, 310);
+				show(words[i], 360);
+			});
+			show(words[3], 0);
 		}
 
 		intro.querySelector('.about-prompt').hidden = false;
