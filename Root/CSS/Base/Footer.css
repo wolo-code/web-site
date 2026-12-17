@@ -19,3 +19,28 @@
 #download-apple-bottom {
 	margin-left: 8px;
 }
+
+#download-apple-bottom .about-ios-status {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .4em;
+	width: 135px;
+	min-height: 40px;
+	box-sizing: border-box;
+	border: 1px solid #cde2ea;
+	border-radius: 8px;
+	color: #546a76;
+	font: 600 .85rem/1.2 system-ui, sans-serif;
+	vertical-align: middle;
+}
+
+#download-apple-bottom .about-ios-status span {
+	font-size: .84em;
+	font-weight: 450;
+}
+
+html.dark-mode #download-apple-bottom .about-ios-status {
+	border-color: #364968;
+	color: #a1b6c2;
+}

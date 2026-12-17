@@ -18,8 +18,8 @@
 			<span id='download-android-bottom' class="download active">
 				<a href='https://play.google.com/store/apps/details?id=codes.wolo.droid' class='content-link'><span class='image'><?php includeSVG('', 'Google-Play-badge'); ?></span></a>
 			</span>
-			<span id='download-apple-bottom' class="download coming-soon">
-				<a class='content-link'><span class='image'><?php includeSVG('', 'Apple-App-Store-badge'); ?></span></a>
+			<span id='download-apple-bottom' class="download">
+				<span class='about-ios-status'>iOS <span>Coming soon</span></span>
 			</span>
 		</div>
 		
