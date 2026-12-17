@@ -43,7 +43,6 @@ $woloExamples = [
 			<figure class='about-explorer'>
 				<div class='about-scene' role='group' aria-label='Virtual pillars at Lalbagh Glass House'>
 					<img src='/about/lalbagh-garden.jpg' alt='Illustration of the plaza outside Lalbagh Glass House in Bengaluru' width='1280' height='853' fetchpriority='high'>
-					<span class='about-coverage' aria-hidden='true'></span>
 					<span class='about-distance' aria-hidden='true'>1 m</span>
 					<?php
 					// Read the three 10-bit dictionary indices as one number for the analogy.
@@ -52,7 +51,8 @@ $woloExamples = [
 						$number = number_format((474 * 1024 + 499) * 1024 + $index);
 					?>
 					<button type='button' class='about-post' translate='no' aria-pressed='<?= $index === 387 ? "true" : "false" ?>'
-						aria-label='Pillar <?= $number ?>, leopard lotus <?= $word ?>' data-word='<?= $word ?>' disabled>
+						aria-label='Pillar <?= $number ?>, leopard lotus <?= $word ?>' disabled>
+						<span class='about-coverage' aria-hidden='true'></span>
 						<span class='about-beam' aria-hidden='true'></span>
 						<span class='about-post-number' aria-hidden='true'><span>474</span> <span>499</span> <span><?= $index ?></span></span>
 						<span class='about-plaque' aria-hidden='true' translate='no'>\ <span>leopard</span> <span>lotus</span> <span><?= $word ?></span> <span>/</span></span>
@@ -64,30 +64,6 @@ $woloExamples = [
 					<span class='about-prompt' hidden>Tap another pillar</span>
 				</figcaption>
 			</figure>
-
-			<div class='about-sample-card'>
-				<div class='about-sample-head'>
-					<code id='about-sample-code' class='about-wcode-lockup' aria-live='polite' aria-atomic='true' translate='no'>
-						<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
-						<span class='about-wcode-ref'>Bengaluru</span>
-						<span class='about-wcode-words'>leopard lotus <b>guitar</b> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
-					</code>
-					<button type='button' class='about-copy-btn' data-copy='\ Bengaluru leopard lotus guitar /' aria-label='Copy sample Wolo Code'>
-						<svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
-							<rect x='9' y='9' width='13' height='13' rx='2'/>
-							<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/>
-						</svg>
-						<span>Copy</span>
-					</button>
-				</div>
-				<p class='about-sample-anatomy'>Share the city and the three words. Together they tell Wolo where to drop the pin.</p>
-				<a class='about-try-btn' href='/bengaluru.leopard.lotus.guitar.' aria-describedby='about-sample-code'>
-					<svg viewBox='0 0 24 24' width='19' height='19' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'>
-						<path d='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z'/><circle cx='12' cy='10' r='2.6'/>
-					</svg>
-					Open this spot on the map
-				</a>
-			</div>
 		</section>
 
 		<section id='how_wolo_works' class='about-section about-how' aria-labelledby='about-how-heading'>

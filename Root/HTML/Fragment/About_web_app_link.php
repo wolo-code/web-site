@@ -7,5 +7,4 @@
 		</svg>
 		<span>Open web app</span>
 	</a>
-	<small>No install or sign-in required</small>
 </div>

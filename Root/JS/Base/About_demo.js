@@ -69,11 +69,8 @@
 
 	function bindExplorer(intro) {
 		var posts = intro.querySelectorAll('.about-post');
-		var copy = intro.querySelector('.about-copy-btn');
-		var map = intro.querySelector('.about-try-btn');
 		var reveals = new WeakMap();
 
-		// Each dictionary index precedes its word. The last plaque span closes the code.
 		function typePlaque(post) {
 			(reveals.get(post) || []).forEach(function(animation) { animation.cancel(); });
 			var reveal = [];
@@ -89,8 +86,14 @@
 			}
 			var words = post.querySelector('.about-plaque').children;
 			Array.from(post.querySelector('.about-post-number').children).forEach(function(group, i) {
-				show(group, 310);
-				show(words[i], 360);
+				// Keep the full serial readable while linking each index to its word.
+				reveal.push(group.animate([
+					{ transform: 'scale(1)', textShadow: 'none' },
+					{ transform: 'scale(1.13)', textShadow: '0 0 .4em #5affee', backgroundColor: '#007579', offset: .25 },
+					{ transform: 'scale(1.13)', textShadow: '0 0 .4em #5affee', backgroundColor: '#007579', offset: .7 },
+					{ transform: 'scale(1)', textShadow: 'none' }
+				], { duration: 600, delay: delay }));
+				show(words[i], 620);
 			});
 			show(words[3], 0);
 		}
@@ -105,12 +108,6 @@
 				posts.forEach(function(other) {
 					other.setAttribute('aria-pressed', String(other === post));
 				});
-				var word = post.getAttribute('data-word');
-				intro.querySelector('.about-wcode-words b').textContent = word;
-				map.href = '/bengaluru.leopard.lotus.' + word + '.';
-				copy.setAttribute('data-copy', '\\ Bengaluru leopard lotus ' + word + ' /');
-				copy.dataset.copied = 'false';
-				copy.querySelector('span').textContent = 'Copy';
 			});
 		});
 	}
