@@ -2,6 +2,8 @@
 function pillar(x, height, selected, number, pulse) {
 	const w = selected ? 55 : 42;
 	const y = -height;
+	// Leave the front of the coverage ring clear for the serial.
+	const base = selected && !number ? -20 : 0;
 	const ink = selected ? '#006976' : DARK;
 	const rim = selected ? '#b4fff9' : '#b9dee5';
 	const r = 222 + 60 * pulse;
@@ -13,7 +15,7 @@ function pillar(x, height, selected, number, pulse) {
 			<ellipse rx="220" ry="68" fill="none" stroke="#f1ffff" stroke-width="5"/>
 			<ellipse rx="${r}" ry="${r*.31}" fill="none" stroke="#fff" stroke-width="5" opacity="${.8*(1-pulse)}"/>`
 			: '<ellipse rx="78" ry="19" fill="#18333a" opacity=".44"/>'}
-		<path d="M${-w} ${y} V0 a${w} 14 0 0 0 ${2*w} 0 V${y}Z"
+		<path d="M${-w} ${y} V${base} a${w} 14 0 0 0 ${2*w} 0 V${y} a${w} 14 0 0 1 ${-2*w} 0Z"
 			fill="url(#${selected ? 'bright' : 'dim'})" stroke="white" stroke-width="5"/>
 		<ellipse cy="${y}" rx="${w}" ry="14" fill="${rim}" fill-opacity=".8" stroke="white" stroke-width="5"/>
 		` + (number ? rr(-74, y+38, 148, 94, 18, ink)
@@ -68,7 +70,7 @@ function opening(t, garden, poster) {
 	}
 	const measure = fade(4.17,6.35);
 	if (measure > 0) {
-		art += G(919,1660,1,measure,
+		art += G(919,1730,1,measure,
 			line(16,'1 m',48,'#8d3019',0)
 			+ '<path d="M-115 -13v26m0-13h60m170-13v26m0-13h-60" fill="none" stroke="#8d3019" stroke-width="5"/>');
 	}
@@ -86,17 +88,18 @@ function opening(t, garden, poster) {
 		const words = ['leopard', 'lotus', 'guitar'];
 		const reveal = i => seg(t,6.45+i*.4,6.68+i*.4);
 		if (serial) {
-			art += G(540,1174+offset+36,1,serial,
+			art += G(540,1174+offset+32,1,serial,
 				'<g stroke="#e2ffff" stroke-width="3" paint-order="stroke">'
-				+ groups.map((n,i) => line(11,n+(i<2?',':''),51,
-					reveal(i)>0 && reveal(i)<1 ? '#a34b08' : '#073c45', (i-1)*103)).join('')
+				+ groups.map((n,i) => line(11,n+(i<2?',':''),47,
+					reveal(i)>0 && reveal(i)<1 ? '#a34b08' : '#073c45', (i-1)*91)).join('')
 				+ '</g>');
 		}
 		if (t>6.35) {
 			const top = 1024-94*address;
+			const edge = 122+94*address;
 			art += G(540,top,1,seg(t,6.35,6.55),
-				rr(-440,0,880,122+94*address,28,'#123742','white',5)
-				+ '<path d="M-25 120l25 32 25-32" fill="#123742" transform="translate(0 ' + 94*address + ')"/>'
+				`<path d="M-412 0H412q28 0 28 28V${edge-28}q0 28-28 28H25l-25 30-25-30H-412q-28 0-28-28V28q0-28 28-28Z"
+					fill="#123742" stroke="white" stroke-width="5" stroke-linejoin="round"/>`
 				+ G(0,0,1,address,line(84,'Bengaluru',74,'#91e7ef',0))
 				+ G(0,94*address,1,1,line(87,OPEN_SLASH,74,'white',-392)
 					+ words.map((word,i) => G(0,0,1,reveal(i),

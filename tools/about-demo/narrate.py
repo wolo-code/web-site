@@ -16,7 +16,13 @@ filters = [
     "[0:v:0]split[before][after]",
     "[before]trim=end_frame=136,setpts=PTS-STARTPTS[logo]",
     "[1:v]trim=end_frame=342,scale=out_color_matrix=bt709,format=yuv420p,setsar=1[opening]",
-    "[after]trim=start_frame=478,setpts=PTS-STARTPTS[body]",
+    "[after]trim=start_frame=478,setpts=PTS-STARTPTS,split=3[base][icons][blank]",
+    # The closing icons span y=894..1244. Shift them up 110 px to center
+    # the group at y=960, filling the vacated strip from the same background.
+    "[icons]crop=216:454:432:830[group]",
+    "[blank]crop=216:110:432:680[paper]",
+    "[base][paper]overlay=432:1174:enable='gte(n,642)'[clean]",
+    "[clean][group]overlay=432:720:enable='gte(n,642)'[body]",
     "[logo][opening][body]concat=n=3:v=1:a=0[film]",
     "[2:a]volume=-6dB,pan=stereo|c0=c0|c1=c0[air]",
     "[0:a]afade=t=in:st=14:d=1.55:curve=qua[body_audio]",
