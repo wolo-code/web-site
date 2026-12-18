@@ -1,4 +1,28 @@
 
+#footer-wrapper .about-web-option {
+	display: inline-block;
+	margin: 6px 8px;
+	vertical-align: middle;
+}
+
+#footer-wrapper a.about-app-web {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 135px;
+	min-height: 40px;
+	border-radius: 8px;
+	background: #146a82;
+	color: white !important;
+	font: 700 .875rem/1.2 system-ui, sans-serif;
+	text-decoration: none;
+}
+
+#footer-wrapper a.about-app-web:is(:hover, :focus-visible) {
+	background: #0f566a;
+}
+
 #download-bottom-url {
 	display: block;
 	margin-top: 7px;

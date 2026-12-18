@@ -15,6 +15,7 @@
 			<span id='download-bottom-url'>
 				<span>app:</span> <a class='content-link' href="https://wolo.codes/get">wolo.codes/get</a>
 			</span>
+			<?php require __DIR__ . '/About_web_app_link.php'; ?>
 			<span id='download-android-bottom' class="download active">
 				<a href='https://play.google.com/store/apps/details?id=codes.wolo.droid' class='content-link'><span class='image'><?php includeSVG('', 'Google-Play-badge'); ?></span></a>
 			</span>
