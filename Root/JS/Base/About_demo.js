@@ -1,11 +1,12 @@
 (function() {
-	if (window.__woloAboutDemoVersion === 4)
+	if (window.__woloAboutDemoVersion === 5)
 		return;
-	window.__woloAboutDemoVersion = 4;
+	window.__woloAboutDemoVersion = 5;
 
 	var currentDemo;
 	var viewportObserver;
 	var explorerObserver;
+	var revealObserver;
 	var copyBound = false;
 
 	function formatTime(seconds) {
@@ -147,8 +148,30 @@
 		});
 	}
 
+	function revealSections(page) {
+		if (!page || typeof IntersectionObserver !== 'function' ||
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+			return;
+
+		revealObserver = new IntersectionObserver(function(entries, observer) {
+			entries.forEach(function(entry) {
+				if (!entry.isIntersecting)
+					return;
+				observer.unobserve(entry.target);
+				entry.target.classList.add('about-enter');
+			});
+		}, {rootMargin: '0px 0px -32px'});
+		page.querySelectorAll('.about-section-head, .about-step, .about-pillar, .about-example-card, .about-card, .about-app-links, .about-data-use').forEach(function(item) {
+			revealObserver.observe(item);
+		});
+	}
+
 	function bindDemo(content) {
 		var demo = content.querySelector('.about-demo');
+		if (demo !== currentDemo && revealObserver) {
+			revealObserver.disconnect();
+			revealObserver = null;
+		}
 		if (demo !== currentDemo && explorerObserver) {
 			explorerObserver.disconnect();
 			explorerObserver = null;
@@ -168,6 +191,7 @@
 			viewportObserver = null;
 		}
 		var intro = content.querySelector('.about-intro');
+		revealSections(content.querySelector('.about-page'));
 		if (intro)
 			bindExplorer(intro);
 		currentDemo = demo;
