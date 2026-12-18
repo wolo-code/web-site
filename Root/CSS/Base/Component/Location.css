@@ -105,10 +105,8 @@ html.dark-mode #message > .about-page {
 	to { opacity: 1; translate: 0 0; }
 }
 
-@keyframes about-ripple {
-	0% { scale: .94; opacity: 0; }
-	20% { opacity: .85; }
-	80%, 100% { scale: 1.32; opacity: 0; }
+@keyframes about-coverage-glow {
+	50% { background-color: #61f4ff55; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -127,13 +125,8 @@ html.dark-mode #message > .about-page {
 		--about-delay: .18s;
 	}
 
-	.about-post[aria-pressed='true'] .about-coverage::after {
-		content: '';
-		position: absolute;
-		inset: -1cqw;
-		border: .4cqw solid white;
-		border-radius: 50%;
-		animation: about-ripple 3.4s ease-out .8s infinite;
+	.about-post[aria-pressed='true'] .about-coverage {
+		animation: about-coverage-glow 3.4s ease-in-out infinite;
 	}
 }
 
@@ -277,10 +270,9 @@ html.dark-mode #message > .about-page {
 	height: 9cqw;
 	box-sizing: border-box;
 	border-radius: 50%;
-	border: max(1.5px, .35cqw) solid #f1ffff;
+	border: max(1.5px, .4cqw) solid #006075;
 	pointer-events: none;
 	background: radial-gradient(ellipse, #08768bd9, #02c6ce66 65%, #ccffffba);
-	box-shadow: 0 0 0 .5cqw #006075, 0 0 0 1.25cqw #00b8bc66;
 }
 
 .about-post[aria-pressed='true'] .about-coverage {
