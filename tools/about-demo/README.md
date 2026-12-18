@@ -6,21 +6,23 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
-The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated garden opening. The logo whoosh comes from `logo-air.wav`. The first 17.8 seconds use `prelude.flac`, a soft piano rendering of bars 1–4 of J. S. Bach’s Prelude in C major, BWV 846 (Bach-Gesellschaft, volume XIV, 1866), at 57 bpm. The master audio fades back in from 17.8 seconds.
+The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated garden opening. The logo whoosh comes from `logo-air.wav`. The first 17.8 seconds use `prelude.flac`, a soft piano rendering of bars 1–4 of J. S. Bach’s Prelude in C major, BWV 846 (Bach-Gesellschaft, volume XIV, 1866), at 57 bpm. The original walkthrough mix fades in at 18.355 seconds. See [audio sources and licenses](AUDIO_SOURCES.md).
 
-The default speech in `narrator.flac` uses Kokoro 82M v1.0, voice `am_michael`, synthesized locally at speed 0.93. The five lines start 0.10, 2.00, 5.25, 8.33 and 11.67 seconds into the garden scene. For pronunciation, “Wolo” was read as “Woh-loh” and “Lalbagh” as “Lahl Bahg”. To change the narration, append a timed recording as the fourth argument to `narrate.py`. It starts at 4.533 seconds and should fit within 15.2 seconds. Match the five lines in `captions.txt` to the WebVTT cues. The Translate clips in `voice/` belong to an earlier script.
+The default speech in `narrator.flac` uses Kokoro 82M v1.0, voice `am_michael`, synthesized locally at speed 0.93. The five lines start 0.10, 2.00, 5.25, 8.33 and 11.67 seconds into the garden scene. For pronunciation, “Wolo” was read as “Woh-loh” and “Lalbagh” as “Lahl Bahg”. To change the narration, append a timed recording as the fifth argument to `narrate.py`. It starts at 4.533 seconds and should fit within 15.2 seconds. Match the five lines in `captions.txt` to the WebVTT cues. The Translate clips in `voice/` belong to an earlier script.
 
 The silent `logo-portrait.mp4` is a 1080 × 1920 Cycles render of the Wolo Tall camera in `Intro/Wolo-Tall.blend`, frames 39–100 at 24 fps, 32 samples with OptiX denoising. The 30 fps export holds the final frame through frame 135. The current walkthrough and its audio start 3.8 seconds later than in the previous edition.
 
-From the site repository, with Python Playwright, Chromium and FFmpeg installed, use the last master without opening speech to avoid doubling the voice. Use a fresh directory for the frames.
+From the site repository, with Python Playwright, Chromium and FFmpeg installed, extract the picture master and the original walkthrough mix separately. Use a fresh directory for the frames.
 
 ```powershell
 $film = "Root/Resource/About/wolo-core.mp4"
 git archive --format=zip -o "$env:TEMP/about-base.zip" 2aecdee $film
 Expand-Archive "$env:TEMP/about-base.zip" "$env:TEMP/about-base" -Force
+git archive --format=zip -o "$env:TEMP/about-walkthrough.zip" 66ca875 $film
+Expand-Archive "$env:TEMP/about-walkthrough.zip" "$env:TEMP/about-walkthrough" -Force
 $frames = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
 python tools/about-demo/render.py ../../../Intro/wolo-shorts/project $frames
-python tools/about-demo/narrate.py "$env:TEMP/about-base/$film" $frames $film
+python tools/about-demo/narrate.py "$env:TEMP/about-base/$film" $frames $film "$env:TEMP/about-walkthrough/$film"
 ```
 
 ## Previous edition without opening narration

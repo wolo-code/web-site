@@ -5,15 +5,16 @@ import subprocess
 import sys
 
 here = Path(__file__).resolve().parent
-master, frames, output = map(Path, sys.argv[1:4])
-if master.resolve() == output.resolve():
+master, frames, output, walkthrough = map(Path, sys.argv[1:5])
+if output.resolve() in (master.resolve(), walkthrough.resolve()):
     raise ValueError("Keep the original master separate")
 if any(not (frames / f"{i:04}.png").is_file() for i in range(456)):
     raise ValueError("Render all 456 opening frames first")
 inputs = ["-i", here / "logo-air.wav", "-i", here / "prelude.flac",
-          "-i", sys.argv[4] if len(sys.argv) == 5 else here / "narrator.flac",
+          "-i", sys.argv[5] if len(sys.argv) == 6 else here / "narrator.flac",
           "-i", here / "logo-portrait.mp4",
-          "-i", here.parents[1] / "Root/Resource/About/wolo-core-poster.png"]
+          "-i", here.parents[1] / "Root/Resource/About/wolo-core-poster.png",
+          "-i", walkthrough]
 filters = [
     "[5:v]trim=end_frame=136,setpts=PTS-STARTPTS,setsar=1[logo]",
     "[1:v]trim=end_frame=456,scale=out_color_matrix=bt709,format=yuv420p,setsar=1[opening]",
@@ -26,7 +27,9 @@ filters = [
     "[clean][group]overlay=432:720:enable='gte(n,642)'[body]",
     "[logo][opening][body]concat=n=3:v=1:a=0[film]",
     "[2:a]volume=-6dB,pan=stereo|c0=c0|c1=c0[air]",
-    "[0:a]afade=t=in:st=14:d=1.55:curve=qua,adelay=3800:all=1[body_audio]",
+    # Use the original 25-second mix directly. The older picture master
+    # includes a separate stock music lead-in. Keep the measured AAC offset.
+    "[7:a]aresample=48000,asetpts=PTS-STARTPTS,afade=t=in:d=0.95,adelay=881024S:all=1[body_audio]",
     "[4:a]aresample=48000,adelay=4533:all=1,pan=stereo|c0=c0|c1=c0[voice]",
     "[body_audio][air][3:a][voice]amix=inputs=4:duration=first:normalize=0[audio]",
 ]
