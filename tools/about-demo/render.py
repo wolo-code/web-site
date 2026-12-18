@@ -33,34 +33,29 @@ with TemporaryDirectory() as work, sync_playwright() as pw:
         replyBubble = t => reply(t).replace(codeWords(305,145,62,true),
             codeCity(48,105,53) + codeWords(305,181,62));
         window.draw = frame => {
-            if (frame < 342) opening(frame < 0 ? 7.5 : frame/30, url, frame < 0);
-            else render((frame-300)/30);
+            if (frame < 456) opening(frame < 0 ? 7.5 : frame/30, url, frame < 0);
+            else render((frame-414)/30);
         };
     }''', garden)
+    page.evaluate('draw(-1)')
+    page.screenshot(path=str(poster))
     if len(sys.argv) == 3:
         frames = Path(sys.argv[2])
         frames.mkdir(parents=True, exist_ok=True)
-        for frame in range(342):
+        for frame in range(456):
             page.evaluate('draw', frame)
             page.screenshot(path=str(frames / f'{frame:04}.png'))
         browser.close()
         sys.exit(0)
-    page.evaluate('draw(-1)')
-    page.screenshot(path=f'{work}/poster.png')
-    subprocess.run([
-        ffmpeg, '-loglevel', 'error', '-y', '-i', f'{work}/poster.png',
-        '-vf', 'split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer',
-        str(poster)
-    ], check=True)
     # Render just the new opening and revised conversation. The remaining frames
     # are unchanged in the source reel, including the globe and arrival sequence.
-    for frame in range(462):
+    for frame in range(576):
         page.evaluate('draw', frame)
         page.screenshot(path=f'{work}/{frame:04}.png')
     browser.close()
     subprocess.run([
         ffmpeg, '-loglevel', 'error', '-y', '-framerate', '30', '-i', f'{work}/%04d.png',
-        '-itsoffset', '10', '-i', str(shorts / 'out/wolo-core.mp4'), '-i', str(poster),
+        '-itsoffset', '13.8', '-i', str(shorts / 'out/wolo-core.mp4'), '-i', str(poster),
         '-filter_complex',
         '[0:v]scale=out_color_matrix=bt709,format=yuv420p,setsar=1[intro];'
         '[1:v:0]trim=start_frame=162,setpts=PTS-STARTPTS[rest];'
