@@ -25,13 +25,22 @@ $woloExamples = [
 ?>
 <div id='message'>
 	<div class='about-page'>
-		<h1 class='about-headline'>Share any location in <span>three everyday words.</span></h1>
+		<h1 class='about-headline'>
+			Share any spot in your city with <span>three everyday words</span><br>
+			instead of long complicated addresses
+		</h1>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
 			<div class='about-intro-copy'>
-				<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11.</em>&rdquo;</h2>
-				<p>Even in a crowded station, you know where to wait.</p>
-				<p>How would you say 11 over the phone? You could say &ldquo;one-one&rdquo;, but <strong>&ldquo;eleven&rdquo;</strong> comes naturally.</p>
-				<p>Now imagine invisible pillars about two metres apart all over Bengaluru. Each has its own long number. <strong>Wolo turns that number into three words.</strong></p>
+				<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11</em>&rdquo;</h2>
+				<p>
+					This is the easiest way to communicate a meet-up spot<br>
+					when there is a pillar nearby with a unique serial number.
+				</p>
+				<p>Now imagine invisible pillars - all over your city, with its own serial number.</p>
+				<p>
+					Next, just as for 11 you could say &ldquo;one-one&rdquo;, but the word <strong>&ldquo;eleven&rdquo;</strong> comes naturally,
+					<strong>in a similar fashion - Wolo</strong> turns those virtual pillar's serial numbers into <strong>three everyday words</strong>
+				</p>
 			</div>
 
 			<figure class='about-explorer'>
@@ -63,13 +72,13 @@ $woloExamples = [
 		<section id='how_wolo_works' class='about-section about-how' aria-labelledby='about-how-heading'>
 			<div class='about-section-head'>
 				<h2 id='about-how-heading'>Where should we meet?</h2>
-				<p>&ldquo;I&rsquo;m at Lalbagh&rdquo; could leave your friend at the park gate while you wait by the Glass House. Here&rsquo;s how to meet at the same spot.</p>
+				<p>&ldquo;I&rsquo;m at Lalbagh&rdquo; could leave your guest at the park gate while you wait by the Glass House. Here&rsquo;s how to meet at the same spot.</p>
 			</div>
 			<?php require __DIR__ . '/../Fragment/About_demo.php'; ?>
 			<ol class='about-steps'>
 				<li class='about-step'>
 					<h3>Pick any spot</h3>
-					<p>Tap the map where you want to meet. Wolo calculates the code for the nearest virtual pillar, even if nobody has ever marked it.</p>
+					<p>Tap the map where you want to meet. Wolo shows the code for the nearest virtual pillar.</p>
 				</li>
 				<li class='about-step'>
 					<h3>Share the code or link</h3>
@@ -77,7 +86,7 @@ $woloExamples = [
 				</li>
 				<li class='about-step'>
 					<h3>Open and walk right there</h3>
-					<p>Your friend enters the code or opens the link. Wolo works backwards from the words to drop a pin at the same spot. Tap <strong>Navigate</strong> for directions.</p>
+					<p>Your guest enters the code or opens the link. Wolo works backwards from the words to drop a pin at the same spot. Tap <strong>Navigate</strong> for directions.</p>
 				</li>
 			</ol>
 		</section>
