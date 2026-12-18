@@ -51,7 +51,9 @@ function opening(t, garden, poster) {
 		art += title('One big number', 'Just three words', fade(6.4,8.95));
 		art += title('In Bengaluru, these words', 'pinpoint this spot', seg(t,8.95,9.25));
 	}
-	art += `<image href="${garden}" x="0" y="468" width="1080" height="820" preserveAspectRatio="xMidYMid slice"/>`;
+	const expand = poster ? 0 : eio(seg(t,3.55,4.35));
+	const offset = 275 * expand;
+	art += `<image href="${garden}" x="0" y="468" width="1080" height="${820 + 632 * expand}" preserveAspectRatio="xMidYMid slice"/>`;
 	const lift = (offset) => 1-seg(t,3.7,4.05) + eo(seg(t,4.05+offset,4.42+offset));
 	const pick = eo(seg(t,.55,.95));
 	const pinDrop = eo(seg(t,9.05,9.5));
@@ -59,35 +61,47 @@ function opening(t, garden, poster) {
 	for (let i=0; i<3; i++) {
 		const highlight = i===1 && pick>0;
 		const height = (192 + (highlight ? 74 * pick : 0)) * lift(i*.15) * shrink;
-		art += pillar(204+336*i, height, highlight, t<3.85 ? String(10+i) : '', (t+.3)%1);
+		art += G(0,offset,1,1,pillar(227+313*i, height*(1+.42*expand), highlight,
+			t<3.85 ? String(10+i) : '', (t+.3)%1));
 	}
-	const measure = fade(4.75,6.35);
+	const measure = fade(4.4,6.35);
 	if (measure > 0) {
-		art += G(0,0,1,measure,`<path d="M456 1215v44m0-22h168m0-22v44" stroke="#814132" stroke-width="5"/>`
-			+ rr(482,1202,116,70,20,'#913821') + line(1254,'1 m',50,'#fff'));
+		art += G(795,1490,1,measure,rr(0,0,232,90,20,'#123742')
+			+ line(54,'1 m',49,'white',116)
+			+ '<path d="M32 60v14h168V60" fill="none" stroke="white" stroke-width="5"/>');
 	}
-	if (t>9.05) art += pin(540,1174-(1-pinDrop)*440,2.2,pinDrop);
+	if (t>9.05) art += pin(540,1174+offset-(1-pinDrop)*440,2.2,pinDrop);
 	if (poster) {
 		art += line(1440, 'Bengaluru', 73, '#097a8d') + line(1552, 'leopard lotus guitar', 90)
 			+ line(1760, 'Lalbagh Glass House', 54);
 	} else {
 		art += G(0,0,1,fade(.9,3.85),line(1480, 'Would you say “one-one”?', 73)
 			+ G(0,0,1,seg(t,1.88,2.15),line(1620, 'You’d say “eleven”', 97, '#097a8d')));
-		const digits = '497,536,387';
-		const visible = Math.floor(seg(t,4.65,5.5)*9);
-		const number = digits.match(/,?\d/g).map((digit, i) => i < visible ? digit :
-			`<tspan opacity="0">${digit}</tspan>`).join('');
-		art += G(0,0,1,fade(3.85,6.4),line(1460, 'Each has its own number', 71));
-		const shift = eio(seg(t,6.15,6.7));
+		// Match the explorer's three dictionary indices and their word order.
 		const address = seg(t,8.95,9.35);
-		art += G(0,0,1,1-address,line(1635-200*shift,number,120-17*shift,'#097a8d'));
-		art += G(0,0,1,seg(t,6.4,6.7),G(0,0,1,1-address,`<path d="M514 1477h52m-52 17h52" stroke="#097a8d" stroke-width="10"/>`)
-			+ G(0,0,1,address,codeCity(110,1455,76))
-			+ G(0,0,1,seg(t,6.75,6.88),line(1590,'leopard',84,DARK,276))
-			+ G(0,0,1,seg(t,7.1,7.23),line(1590,'lotus',84,DARK,568))
-			+ G(0,0,1,seg(t,7.45,7.58),line(1590,'guitar',84,DARK,816))
-			+ G(0,0,1,address,T(948,1590,'/',{size:80,fill:DBLUE})
-				+ line(1770,'Lalbagh Glass House',57,'#097a8d')));
+		const serial = seg(t,4.15,4.42) * (1-address);
+		const groups = ['474', '499', '387'];
+		const words = ['leopard', 'lotus', 'guitar'];
+		const reveal = i => seg(t,6.45+i*.4,6.68+i*.4);
+		if (serial) {
+			art += G(540,1470,1,serial,
+				'<ellipse rx="232" ry="72" fill="#006675" stroke="#ecffff" stroke-width="6"/>'
+				+ groups.map((n,i) => line(21,n+(i<2?',':''),62,
+					reveal(i)>0 && reveal(i)<1 ? '#ffde80' : 'white', (i-1)*123)).join(''));
+		}
+		if (t>6.35) {
+			const top = 910-94*address;
+			art += G(540,top,1,seg(t,6.35,6.55),
+				rr(-440,0,880,122+94*address,28,'#123742','white',5)
+				+ '<path d="M-25 120l25 32 25-32" fill="#123742" transform="translate(0 ' + 94*address + ')"/>'
+				+ G(0,0,1,address,line(84,'Bengaluru',74,'#91e7ef',0))
+				+ G(0,94*address,1,1,line(87,OPEN_SLASH,74,'white',-392)
+					+ words.map((word,i) => G(0,0,1,reveal(i),
+						line(87,word,78,'white',[-229,27,247][i]))).join('')
+					+ line(87,CLOSE_SLASH,74,'white',392)));
+			art += G(540,1480,1,address,rr(-330,0,660,94,22,'#123742')
+				+ line(66,'Lalbagh Glass House',58,'white',0));
+		}
 	}
 	document.getElementById('s').innerHTML = art;
 }
