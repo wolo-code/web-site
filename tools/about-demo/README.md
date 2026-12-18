@@ -2,7 +2,9 @@
 
 ## Current edition
 
-The 39.53-second film has a separate filtered air sound in `logo-air.wav` under the smoke reveal. The opening starts after the 136-frame logo and lasts 342 frames. The command below renders a captioned preview without opening speech. To include narration, append a timed voice file as the fourth argument to `narrate.py`. It starts at 4.533 seconds and should fit within 11.4 seconds. Match the five lines in `captions.txt` to the WebVTT cues when fitting the recording. The previous Translate clips in `voice/` belong to the earlier script.
+The 39.53-second film uses the 136-frame logo and a 342-frame narrated garden opening. The logo whoosh comes from `logo-air.wav`. The first 14 seconds use `prelude.flac`, a soft piano rendering of bars 1–4 of J. S. Bach’s Prelude in C major, BWV 846 (Bach-Gesellschaft, volume XIV, 1866), at 72 bpm. The master audio fades back in from 14 seconds.
+
+The default speech in `narrator.flac` uses Kokoro 82M v1.0, voice `am_michael`, synthesized locally. For pronunciation, “Wolo” was read as “Woh-loh” and “Lalbagh” as “Lahl Bahg”. To change the narration, append a timed recording as the fourth argument to `narrate.py`. It starts at 4.533 seconds and should fit within 11.4 seconds. Match the five lines in `captions.txt` to the WebVTT cues. The Translate clips in `voice/` belong to an earlier script.
 
 From the site repository, with Python Playwright, Chromium and FFmpeg installed, use the last master without opening speech to avoid doubling the voice. Use a fresh directory for the frames.
 
