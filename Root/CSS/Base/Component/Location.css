@@ -143,23 +143,9 @@ html.dark-mode #message > .about-page {
 	padding: 1rem;
 }
 
-.about-city {
-	color: var(--about-link);
-	font-weight: 550;
-}
-
-.about-words {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	color: var(--about-cta-bg);
-	font-size: clamp(1rem, 2.3vw, 1.45rem);
-	font-weight: 700;
-}
-
-.about-words svg {
-	display: block;
-	width: min(72%, 76px);
-	margin: .25rem auto;
+.about-share .about-wcode-lockup {
+	margin-inline: auto;
+	text-align: left;
 }
 
 @media (max-width: 620px) {
@@ -184,10 +170,6 @@ html.dark-mode #message > .about-page {
 
 	.about-share {
 		padding: .75rem .25rem;
-	}
-
-	.about-words svg {
-		max-width: 58px;
 	}
 }
 
@@ -520,7 +502,7 @@ html.dark-mode #message > .about-page {
 	display: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
 	.about-example-card:not(:hover, :focus-within) .about-example-actions {
 		opacity: 0;
 	}
@@ -1077,12 +1059,12 @@ html.dark-mode #message > .about-page {
 
 @media (max-width: 700px) {
 	.about-example-card {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 8px;
 	}
 
-	.about-example-actions {
-		justify-content: start;
+	.about-example-card .about-wcode-lockup {
+		grid-column: 1 / -1;
 	}
 }
 

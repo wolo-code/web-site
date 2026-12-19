@@ -42,54 +42,11 @@ $woloExamples = [
 			</svg>
 			<div class='about-share'>
 				<strong>Wolo Code</strong>
-				<div translate='no'>
-					<span class='about-city'>Bengaluru</span>
-					<div class='about-words'>
-						<span>
-							<svg viewBox='0 0 80 80' aria-hidden='true'>
-								<g fill='#f5ad43' stroke='#492f29' stroke-width='2.5'>
-									<circle cx='17' cy='20' r='12'/><circle cx='63' cy='20' r='12'/>
-									<path d='M40 11C19 11 9 27 9 46S26 71 40 71 71 65 71 46 61 11 40 11Z'/>
-								</g>
-								<path fill='#fff3d8' d='M40 44C20 38 16 61 40 65 64 61 60 38 40 44'/>
-								<g fill='#492f29'>
-									<circle cx='28' cy='39' r='3'/><circle cx='52' cy='39' r='3'/>
-									<circle cx='40' cy='26' r='3'/><circle cx='31' cy='21' r='3.5'/><circle cx='49' cy='21' r='3.5'/>
-									<path d='M34 47Q40 44 46 47L40 53Z'/>
-								</g>
-								<g fill='none' stroke='#492f29' stroke-linecap='round'>
-									<path stroke-width='4' d='M17 40q6-1 2-7m-3 16 2 3m45-12q-6-1-2-7m3 16-2 3'/>
-									<path stroke-width='2' d='M40 52v3q-4 6-9 1m9-1q4 6 9 1'/>
-								</g>
-							</svg>
-							leopard
-						</span>
-						<span>
-							<svg viewBox='0 0 80 80' aria-hidden='true'>
-								<ellipse cx='40' cy='62' rx='34' ry='7' fill='#469c87'/>
-								<g stroke='#9f365f' stroke-width='2' stroke-linejoin='round'>
-									<path fill='#f580a3' d='M40 60Q9 57 16 18Q40 27 40 60Q71 57 64 18Q40 27 40 60Z'/>
-									<path fill='#ffcee0' d='M40 8Q14 36 40 60Q66 36 40 8Z'/>
-									<path fill='#ff9abe' d='M40 60Q12 64 4 34Q30 34 40 60Q68 64 76 34Q50 34 40 60Z'/>
-								</g>
-							</svg>
-							lotus
-						</span>
-						<span>
-							<svg viewBox='0 0 80 80' aria-hidden='true'>
-								<g transform='rotate(38 40 40)' stroke='#573127' stroke-width='2'>
-									<path fill='#9c5531' d='M37 43V15L35 3H45L43 15V43Z'/>
-									<path fill='#efa044' d='M40 31Q25 31 27 44C29 50 21 50 21 61C21 81 59 81 59 61C59 50 51 50 53 44Q55 31 40 31Z'/>
-									<circle cx='40' cy='48' r='7' fill='#573127' stroke='#ffe0a2'/>
-									<path stroke-width='4' d='M32 63H48'/>
-									<path d='M33 6H47M34 11H46'/>
-									<path stroke='#fff1cf' stroke-width='1' d='M39 15V62M41 15V62'/>
-								</g>
-							</svg>
-							guitar
-						</span>
-					</div>
-				</div>
+				<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
+					<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
+					<span class='about-wcode-ref'>Bengaluru</span>
+					<span class='about-wcode-words'>leopard lotus guitar <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
+				</code>
 			</div>
 		</figure>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
