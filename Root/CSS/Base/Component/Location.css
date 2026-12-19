@@ -100,6 +100,97 @@ html.dark-mode #message > .about-page {
 	color: var(--about-cta-bg);
 }
 
+.about-comparison {
+	display: grid;
+	grid-template-columns: 1fr 10% 1.4fr;
+	align-items: center;
+	gap: .75rem 2%;
+	max-width: 860px;
+	margin: .5rem auto 1.5rem;
+	text-align: center;
+}
+
+.about-comparison figcaption {
+	grid-column: 1 / -1;
+	color: var(--about-muted);
+	font-size: 1rem;
+}
+
+#message .about-comparison strong {
+	display: block;
+	color: var(--about-heading) !important;
+	font-size: 1.08rem;
+	margin-bottom: .3rem;
+}
+
+.about-address {
+	justify-self: center;
+	text-align: left;
+	border-left: 3px solid var(--about-border-strong);
+	padding-left: 1rem;
+	color: var(--about-muted);
+	line-height: 1.45;
+}
+
+.about-arrow {
+	width: 100%;
+	color: var(--about-accent);
+}
+
+.about-share {
+	background: var(--about-panel);
+	border-radius: 1.25rem;
+	padding: 1rem;
+}
+
+.about-city {
+	color: var(--about-link);
+	font-weight: 550;
+}
+
+.about-words {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	color: var(--about-cta-bg);
+	font-size: clamp(1rem, 2.3vw, 1.45rem);
+	font-weight: 700;
+}
+
+.about-words svg {
+	display: block;
+	width: min(72%, 76px);
+	margin: .25rem auto;
+}
+
+@media (max-width: 620px) {
+	.about-comparison {
+		grid-template-columns: 100%;
+		gap: .45rem;
+	}
+
+	.about-address {
+		font-size: .92rem;
+		text-align: center;
+		padding: 0;
+		border: 0;
+	}
+
+	.about-arrow {
+		width: 42px;
+		justify-self: center;
+		transform: rotate(90deg);
+		margin-block: .5rem;
+	}
+
+	.about-share {
+		padding: .75rem .25rem;
+	}
+
+	.about-words svg {
+		max-width: 58px;
+	}
+}
+
 @keyframes about-rise {
 	from { opacity: 0; translate: 0 18px; }
 	to { opacity: 1; translate: 0 0; }
