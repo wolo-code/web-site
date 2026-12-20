@@ -1,6 +1,8 @@
 
 #footer-wrapper .about-web-option {
 	display: inline-block;
+	width: fit-content;
+	max-width: calc(100% - 16px);
 	margin: 6px 8px;
 	vertical-align: middle;
 }
@@ -10,7 +12,11 @@
 	align-items: center;
 	justify-content: center;
 	gap: 6px;
-	width: 135px;
+	width: max-content;
+	min-width: min(135px, 100%);
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 6px 10px;
 	min-height: 40px;
 	border-radius: 8px;
 	background: #146a82;
