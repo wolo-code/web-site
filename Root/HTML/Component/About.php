@@ -30,8 +30,8 @@ $woloExamples = [
 		</h1>
 		<figure class='about-comparison'>
 			<figcaption>One spot, two ways to share it</figcaption>
+			<strong class='about-address-heading'>Street address</strong>
 			<div class='about-address'>
-				<strong>Street address</strong>
 				Near the Glass House,<br>
 				Lalbagh Botanical Garden,<br>
 				Mavalli, Bengaluru,<br>
@@ -40,8 +40,8 @@ $woloExamples = [
 			<svg class='about-arrow' viewBox='0 0 80 40' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
 				<path d='M5 29Q33 2 74 21m-14-15 14 15-20 5'/>
 			</svg>
+			<strong class='about-share-heading'>Wolo Code</strong>
 			<div class='about-share'>
-				<strong>Wolo Code</strong>
 				<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
 					<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
 					<span class='about-wcode-ref'>Bengaluru</span>
@@ -121,8 +121,8 @@ $woloExamples = [
 				<span>After a first visit, you can use saved city data offline. New map areas need a connection.</span>
 			</div>
 			<div class='about-pillar'>
-				<strong>No street address needed</strong>
-				<span>Use a regional code to share a lakeside picnic spot or the start of a hiking trail.</span>
+				<strong>Easy to share by phone</strong>
+				<span>Three familiar words are easy to say and hear, so you’re less likely to be misheard or have to repeat yourself.</span>
 			</div>
 		</section>
 

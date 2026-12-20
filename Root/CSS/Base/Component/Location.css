@@ -103,6 +103,10 @@ html.dark-mode #message > .about-page {
 .about-comparison {
 	display: grid;
 	grid-template-columns: 1fr 10% 1.4fr;
+	grid-template-areas:
+		"caption caption caption"
+		"street  .       wolo"
+		"address arrow   code";
 	align-items: center;
 	gap: .75rem 2%;
 	max-width: 860px;
@@ -111,7 +115,7 @@ html.dark-mode #message > .about-page {
 }
 
 .about-comparison figcaption {
-	grid-column: 1 / -1;
+	grid-area: caption;
 	color: var(--about-muted);
 	font-size: 1rem;
 }
@@ -120,10 +124,18 @@ html.dark-mode #message > .about-page {
 	display: block;
 	color: var(--about-heading) !important;
 	font-size: 1.08rem;
-	margin-bottom: .3rem;
+}
+
+.about-address-heading {
+	grid-area: street;
+}
+
+.about-share-heading {
+	grid-area: wolo;
 }
 
 .about-address {
+	grid-area: address;
 	justify-self: center;
 	text-align: left;
 	border-left: 3px solid var(--about-border-strong);
@@ -133,11 +145,13 @@ html.dark-mode #message > .about-page {
 }
 
 .about-arrow {
+	grid-area: arrow;
 	width: 100%;
 	color: var(--about-accent);
 }
 
 .about-share {
+	grid-area: code;
 	background: var(--about-panel);
 	border-radius: 1.25rem;
 	padding: 1rem;
@@ -151,6 +165,7 @@ html.dark-mode #message > .about-page {
 @media (max-width: 620px) {
 	.about-comparison {
 		grid-template-columns: 100%;
+		grid-template-areas: "caption" "street" "address" "arrow" "wolo" "code";
 		gap: .45rem;
 	}
 
