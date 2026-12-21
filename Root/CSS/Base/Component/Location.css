@@ -100,6 +100,34 @@ html.dark-mode #message > .about-page {
 	color: var(--about-cta-bg);
 }
 
+.about-gates {
+	max-width: 860px;
+	margin: .5rem auto 1.5rem;
+	text-align: center;
+}
+
+.about-gates img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 1rem;
+}
+
+.about-gates figcaption {
+	max-width: 54ch;
+	margin: 1rem auto 0;
+	text-wrap: balance;
+	color: var(--about-muted);
+	line-height: 1.5;
+}
+
+#message .about-gates strong {
+	display: block;
+	font-size: clamp(1.15rem, 4vw, 1.6rem);
+	margin-bottom: .35rem;
+	color: var(--about-heading) !important;
+}
+
 .about-comparison {
 	display: grid;
 	grid-template-columns: 1fr 10% 1.4fr;

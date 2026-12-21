@@ -28,6 +28,14 @@ $woloExamples = [
 		<h1 class='about-headline'>
 			Share any spot in your city with <span>three everyday words</span>
 		</h1>
+		<figure class='about-gates'>
+			<img src='/about/lalbagh-gates.jpg' width='1774' height='887' fetchpriority='high'
+				alt='Illustration of four gates around Lalbagh Botanical Garden in Bengaluru, with the Glass House in the middle'>
+			<figcaption>
+				<strong>&ldquo;Meet me at Lalbagh.&rdquo; &mdash; Which gate?</strong>
+				One address covers the whole garden. Share your city and three words to show exactly where you&rsquo;re waiting.
+			</figcaption>
+		</figure>
 		<figure class='about-comparison'>
 			<figcaption>One spot, two ways to share it</figcaption>
 			<strong class='about-address-heading'>Street address</strong>
@@ -52,14 +60,14 @@ $woloExamples = [
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
 			<div class='about-intro-copy'>
 				<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11</em>&rdquo;</h2>
-				<p>At a busy station, a pillar number tells you exactly where to meet. What if every spot in your city had a number like that?</p>
+				<p>At a busy airport drop-off, a pillar number tells you exactly where to meet. What if every spot in your city had a number like that?</p>
 				<p>Imagine invisible pillars about two metres apart. Each has a long number. Wolo turns it into <strong>three everyday words</strong>.</p>
 				<p>Share the city and those words. Your friend can open the same spot on the map.</p>
 			</div>
 
 			<figure class='about-explorer'>
 				<div class='about-scene' role='group' aria-label='Virtual pillars at Lalbagh Glass House'>
-					<img src='/about/lalbagh-garden.jpg' alt='Illustration of the plaza outside Lalbagh Glass House in Bengaluru' width='1280' height='853' fetchpriority='high'>
+					<img src='/about/lalbagh-garden.jpg' alt='Illustration of the plaza outside Lalbagh Glass House in Bengaluru' width='1280' height='853'>
 					<span class='about-distance' aria-hidden='true'>1 m</span>
 					<?php
 					// Read the three 10-bit dictionary indices as one number for the analogy.
