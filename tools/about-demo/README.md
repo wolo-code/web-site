@@ -10,7 +10,7 @@ The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated 
 
 The default speech in `narrator.flac` uses Gero from Google AI Studio (Gemini 3.8 Flash TTS). The five lines start 0.10, 2.00, 5.25, 8.33 and 11.67 seconds after the logo. For pronunciation, “Wolo” was read as “Woh-loh” and “Lalbagh” as “Lahl Bahg”. To change the narration, append a timed recording as the fifth argument to `narrate.py`. It starts at 4.533 seconds and should fit within 15.2 seconds. Match the five lines in `captions.txt` to the WebVTT cues. The Translate clips in `voice/` belong to an earlier script.
 
-The silent `logo-portrait.mp4` is a 1080 × 1920 Cycles render of the Wolo Tall camera in `Intro/Wolo-Tall.blend`, frames 39–100 at 24 fps, 32 samples with OptiX denoising. The 30 fps export holds the final frame through frame 135. The current walkthrough and its audio start 3.8 seconds later than in the previous edition.
+The silent `logo-portrait.mp4` is a 1080 × 1920 Cycles render of the Wolo Tall camera in `Intro/Wolo-Tall.blend`, frames 39–100 at 24 fps, 32 samples with OptiX denoising. The 30 fps export holds the final frame through frame 135. The final mix smooths render noise and jagged edges only on these logo frames. It keeps a constant 30 fps and inserts keyframes at most two seconds apart to limit decoding after a seek. The current walkthrough and its audio start 3.8 seconds later than in the previous edition.
 
 From the site repository, with Python Playwright, Chromium and FFmpeg installed, extract the picture master and the original walkthrough mix separately. Use a fresh directory for the frames.
 

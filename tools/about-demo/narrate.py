@@ -16,7 +16,10 @@ inputs = ["-i", here / "logo-air.wav", "-i", here / "prelude.flac",
           "-i", here.parents[1] / "Root/Resource/About/wolo-core-poster.png",
           "-i", walkthrough]
 filters = [
-    "[5:v]trim=end_frame=136,setpts=PTS-STARTPTS,setsar=1[logo]",
+    # Smooth render noise and stair-stepped edges as the smoke clears.
+    # Keep the text and illustrations in the rest of the film unfiltered.
+    "[5:v]trim=end_frame=136,setpts=PTS-STARTPTS,setsar=1,"
+    "hqdn3d=2:1.5:3:2,gblur=sigma=0.65:steps=3[logo]",
     "[1:v]trim=end_frame=456,scale=out_color_matrix=bt709,format=yuv420p,setsar=1[opening]",
     "[0:v:0]trim=start_frame=478,setpts=PTS-STARTPTS,split=3[base][icons][blank]",
     # The closing icons span y=894..1244. Shift them up 110 px to center
@@ -25,7 +28,7 @@ filters = [
     "[blank]crop=216:110:432:680[paper]",
     "[base][paper]overlay=432:1174:enable='gte(n,642)'[clean]",
     "[clean][group]overlay=432:720:enable='gte(n,642)'[body]",
-    "[logo][opening][body]concat=n=3:v=1:a=0[film]",
+    "[logo][opening][body]concat=n=3:v=1:a=0,fps=30[film]",
     "[2:a]volume=-6dB,pan=stereo|c0=c0|c1=c0[air]",
     # Use the original 25-second mix directly. The older picture master
     # includes a separate stock music lead-in. Keep the measured AAC offset.
@@ -37,7 +40,10 @@ subprocess.run([
     os.getenv("FFMPEG_PATH", "ffmpeg"), "-y", "-loglevel", "error",
     "-i", master, "-framerate", "30", "-i", frames / "%04d.png", *inputs,
     "-filter_complex", ";".join(filters), "-map", "[film]", "-map", "[audio]", "-map", "6:v:0",
-    "-c:v:0", "libx264", "-preset", "fast", "-threads:v:0", "6", "-crf", "15", "-pix_fmt:v:0", "yuv420p",
+    "-c:v:0", "libx264", "-preset", "fast", "-threads:v:0", "6", "-crf", "17", "-pix_fmt:v:0", "yuv420p",
+    # Limit seek preroll to two seconds and start the opening, garden and walkthrough on a clean frame.
+    "-g:v:0", "60", "-force_key_frames:v:0", "expr:eq(n,136)+eq(n,293)+eq(n,592)",
+    "-x264-params:v:0", "zones=0,135,b=1.2",
     "-colorspace:v:0", "bt709", "-color_trc:v:0", "bt709", "-color_primaries:v:0", "bt709",
     "-c:a", "aac", "-b:a", "224k", "-c:v:1", "copy", "-disposition:v:1", "attached_pic",
     "-t", "43.333333", "-movflags", "+faststart", output
