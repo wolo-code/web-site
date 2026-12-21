@@ -30,7 +30,7 @@ $woloExamples = [
 		</h1>
 		<figure class='about-gates'>
 			<img src='/about/lalbagh-gates.jpg' width='1774' height='887' fetchpriority='high'
-				alt='Illustration of four gates around Lalbagh Botanical Garden in Bengaluru, with the Glass House in the middle'>
+				alt='Lalbagh Botanical Garden in Bengaluru has four gates. A single pin marks the path beside the Glass House.'>
 			<figcaption>
 				<strong>&ldquo;Meet me at Lalbagh.&rdquo; &mdash; Which gate?</strong>
 				One address covers the whole garden. Share your city and three words to show exactly where you&rsquo;re waiting.
