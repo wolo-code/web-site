@@ -1,7 +1,7 @@
 (function() {
-	if (window.__woloAboutDemoVersion === 5)
+	if (window.__woloAboutDemoVersion === 6)
 		return;
-	window.__woloAboutDemoVersion = 5;
+	window.__woloAboutDemoVersion = 6;
 
 	var currentDemo;
 	var viewportObserver;
@@ -309,11 +309,60 @@
 			}
 		}
 
-		function togglePlay() {
-			if (video.paused || video.ended)
-				video.play().catch(function() {});
-			else
+		var playRequest = 0;
+		var startTimer;
+		var reloadOnPlay = false;
+
+		function clearStartTimer() {
+			clearTimeout(startTimer);
+		}
+
+		function watchStart() {
+			clearStartTimer();
+			var position = video.currentTime;
+			startTimer = setTimeout(function() {
+				if (!demo.isConnected || video.paused || video.ended || video.currentTime !== position)
+					return;
+				// A pending play() can remain unresolved when a range request stalls.
+				reloadOnPlay = true;
 				video.pause();
+				updatePlayState();
+			}, 8000);
+		}
+
+		function startPlayback() {
+			var request = ++playRequest;
+			if (video.error || reloadOnPlay) {
+				var position = video.currentTime;
+				reloadOnPlay = false;
+				video.load();
+				if (position > 0)
+					video.currentTime = position;
+			} else if (video.ended) {
+				video.currentTime = 0;
+			}
+			video.play().catch(function(error) {
+				// A later click may already have started another play request.
+				if (request !== playRequest)
+					return;
+				clearStartTimer();
+				reloadOnPlay = error.name !== 'NotAllowedError' && error.name !== 'AbortError';
+				video.pause();
+				updatePlayState();
+			});
+		}
+
+		function togglePlay() {
+			if (viewportObserver) {
+				viewportObserver.disconnect();
+				viewportObserver = null;
+			}
+			if (video.paused || video.ended) {
+				startPlayback();
+			} else {
+				++playRequest;
+				video.pause();
+			}
 		}
 
 		playBtn.addEventListener('click', togglePlay);
@@ -341,6 +390,15 @@
 		}
 
 		video.addEventListener('play', updatePlayState);
+		video.addEventListener('play', watchStart);
+		video.addEventListener('waiting', watchStart);
+		video.addEventListener('playing', clearStartTimer);
+		video.addEventListener('pause', clearStartTimer);
+		video.addEventListener('error', function() {
+			clearStartTimer();
+			video.pause();
+			updatePlayState();
+		});
 		video.addEventListener('pause', updatePlayState);
 		video.addEventListener('ended', updatePlayState);
 		video.addEventListener('volumechange', updateSound);
@@ -375,12 +433,12 @@
 			return;
 		var observer = new IntersectionObserver(function(entries) {
 			var entry = entries[entries.length - 1];
-			if (entry.intersectionRatio < 0.5 || !demo.isConnected)
+			if (observer !== viewportObserver || entry.intersectionRatio < 0.5 || !demo.isConnected)
 				return;
 			observer.disconnect();
 			var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			if (!reduceMotion && video.muted && video.paused && !video.ended)
-				video.play().catch(function() {});
+				startPlayback();
 		}, { threshold: 0.5 });
 		video.addEventListener('play', function() {
 			observer.disconnect();
