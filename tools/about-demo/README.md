@@ -6,9 +6,9 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
-The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated garden opening. The logo whoosh comes from `logo-air.wav`. The first 17.8 seconds use `prelude.flac`, a soft piano rendering of bars 1–4 of J. S. Bach’s Prelude in C major, BWV 846 (Bach-Gesellschaft, volume XIV, 1866), at 57 bpm. The original walkthrough mix fades in at 18.355 seconds. See [audio sources and licenses](AUDIO_SOURCES.md).
+The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated airport and garden opening. The logo whoosh comes from `logo-air.wav`. The first 17.8 seconds use `prelude.flac`, a soft piano rendering of bars 1–4 of J. S. Bach’s Prelude in C major, BWV 846 (Bach-Gesellschaft, volume XIV, 1866), at 57 bpm. The original walkthrough mix fades in at 18.355 seconds. See [audio sources and licenses](AUDIO_SOURCES.md).
 
-The default speech in `narrator.flac` uses Kokoro 82M v1.0, voice `am_michael`, synthesized locally at speed 0.93. The five lines start 0.10, 2.00, 5.25, 8.33 and 11.67 seconds into the garden scene. For pronunciation, “Wolo” was read as “Woh-loh” and “Lalbagh” as “Lahl Bahg”. To change the narration, append a timed recording as the fifth argument to `narrate.py`. It starts at 4.533 seconds and should fit within 15.2 seconds. Match the five lines in `captions.txt` to the WebVTT cues. The Translate clips in `voice/` belong to an earlier script.
+The default speech in `narrator.flac` uses Gero from Google AI Studio (Gemini 3.8 Flash TTS). The five lines start 0.10, 2.00, 5.25, 8.33 and 11.67 seconds after the logo. For pronunciation, “Wolo” was read as “Woh-loh” and “Lalbagh” as “Lahl Bahg”. To change the narration, append a timed recording as the fifth argument to `narrate.py`. It starts at 4.533 seconds and should fit within 15.2 seconds. Match the five lines in `captions.txt` to the WebVTT cues. The Translate clips in `voice/` belong to an earlier script.
 
 The silent `logo-portrait.mp4` is a 1080 × 1920 Cycles render of the Wolo Tall camera in `Intro/Wolo-Tall.blend`, frames 39–100 at 24 fps, 32 samples with OptiX denoising. The 30 fps export holds the final frame through frame 135. The current walkthrough and its audio start 3.8 seconds later than in the previous edition.
 
@@ -52,6 +52,8 @@ python3 tools/about-demo/render.py /path/to/shorts
 In the current renderer, the one-argument command replaces `Root/Resource/About/wolo-core.mp4` and `wolo-core-poster.png`. It draws the opening through 15.2 seconds, resumes the call at source time 1.4 seconds with Bengaluru in the reply, then joins the original walkthrough at source time 5.4 seconds. The original audio starts 13.8 seconds later. The current captions are for the finished edition.
 
 ## Illustration
+
+The generated airport illustration in `airport.jpg` includes pillar 11. It fills the picture area from 4.533 seconds until the crossfade to the garden at 9.46–9.76 seconds. The poster keeps the garden.
 
 The interactive scene and video share `Root/Resource/About/lalbagh-garden.jpg`. The built-in image generator created the background with the following prompt. The page and video each draw their own pillars and text.
 

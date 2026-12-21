@@ -10,7 +10,7 @@ The composition and the historical edition are public domain. [IMSLP’s score l
 
 ## Opening narration · 0:04.533–0:19.733
 
-[narrator.flac](narrator.flac) uses the American English male preset [am_michael](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/voices/am_michael.pt) from [Kokoro 82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M). The local render used kokoro-js 1.2.1, the [quantized ONNX model](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), CPU inference and speed 0.93. The model cards list Apache License 2.0. That license describes the model weights and does not establish public-domain status for the narration. The site distributes rendered speech only.
+[narrator.flac](narrator.flac) contains the Gero voice generated in [Google AI Studio](https://aistudio.google.com/generate-speech) with Gemini 3.8 Flash TTS. The five lines were separated at pauses, aligned with the existing captions and reduced by 4 dB before mixing.
 
 ## Effects and walkthrough
 

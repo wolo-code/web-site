@@ -24,19 +24,21 @@ with TemporaryDirectory() as work, sync_playwright() as pw:
     page.goto((shorts / 'src/index.html').as_uri())
     page.evaluate('window.ready')
     page.add_script_tag(path=str(here / 'opening.js'))
-    page.evaluate('''async url => {
-        const img = new Image();
-        img.src = url;
-        await img.decode();
+    page.evaluate('''async ([url, airport]) => {
+        for (const src of [url, airport]) {
+            const img = new Image();
+            img.src = src;
+            await img.decode();
+        }
         // Keep the full reference visible during the caller's spoken shorthand.
         const reply = replyBubble;
         replyBubble = t => reply(t).replace(codeWords(305,145,62,true),
             codeCity(48,105,53) + codeWords(305,181,62));
         window.draw = frame => {
-            if (frame < 456) opening(frame < 0 ? 7.5 : frame/30, url, frame < 0);
+            if (frame < 456) opening(frame < 0 ? 7.5 : frame/30, url, airport, frame < 0);
             else render((frame-414)/30);
         };
-    }''', garden)
+    }''', [garden, (here / 'airport.jpg').as_uri()])
     page.evaluate('draw(-1)')
     page.screenshot(path=str(poster))
     if len(sys.argv) == 3:

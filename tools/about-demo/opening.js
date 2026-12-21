@@ -19,7 +19,7 @@ function pillar(x, height, selected, number, glow) {
 			+ T(0, y+111, number, {size: 74, fill: 'white', weight: 700, anchor: 'middle'}) : ''));
 }
 
-function opening(t, garden, poster) {
+function opening(t, garden, airport, poster) {
 	const fade = (start, end) => seg(t, start, start+.25) * (1-seg(t, end-.25, end));
 	const title = (a, b, opacity) => G(540, 283+30*(1-opacity), 1, opacity,
 		T(0, 0, a, {size: a.length > 24 ? 76 : 83, weight: 700, anchor: 'middle', fill: DARK}) +
@@ -55,7 +55,10 @@ function opening(t, garden, poster) {
 	const expand = poster ? 0 : eio(seg(t,4.93,5.73));
 	const offset = 420 * expand;
 	art += `<image href="${garden}" x="0" y="468" width="1080" height="${820 + 632 * expand}" preserveAspectRatio="xMidYMid slice"/>`;
-	const lift = (offset) => 1-seg(t,5.08,5.43) + eo(seg(t,5.43+offset,5.80+offset));
+	if (!poster && t < 5.23) {
+		art += `<image href="${airport}" x="0" y="468" width="1080" height="${820 + 632 * expand}" opacity="${1-seg(t,4.93,5.23)}" preserveAspectRatio="xMidYMid slice"/>`;
+	}
+	const lift = (offset) => eo(seg(t,5.43+offset,5.80+offset));
 	const pick = eo(seg(t,.55,.95));
 	const pinDrop = eo(seg(t,11.75,12.20));
 	const shrink = 1-seg(t,11.6,11.95);
@@ -63,7 +66,7 @@ function opening(t, garden, poster) {
 		const highlight = i===1 && pick>0;
 		const height = (192 + (highlight ? 74 * pick : 0)) * lift(i*.07) * shrink;
 		art += G(0,offset,1,1,pillar(227+313*i, height*(1+.54*expand), highlight,
-			t<5.23 ? String(10+i) : '', .16*(1-Math.cos(t*2*Math.PI/3.4))));
+			'', .16*(1-Math.cos(t*2*Math.PI/3.4))));
 	}
 	const measure = fade(5.55,8.26);
 	if (!poster && measure > 0) {
