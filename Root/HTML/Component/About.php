@@ -32,7 +32,7 @@ $woloExamples = [
 			<img src='/about/lalbagh-gates.jpg' width='1774' height='887' fetchpriority='high'
 				alt='Lalbagh Botanical Garden in Bengaluru has four gates. A single pin marks the path beside the Glass House.'>
 			<figcaption>
-				<strong>&ldquo;Meet me at Lalbagh.&rdquo; &mdash; Which gate?</strong>
+				<strong>&ldquo;Meet me at Lalbagh&rdquo; &mdash; but where exactly?</strong>
 				One address covers the whole garden. Share your city and three words to show exactly where you&rsquo;re waiting.
 			</figcaption>
 		</figure>
@@ -60,6 +60,8 @@ $woloExamples = [
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
 			<div class='about-intro-copy'>
 				<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11</em>&rdquo;</h2>
+				<img class='about-airport' src='/about/airport.jpg' width='1080' height='810' loading='lazy'
+					alt='Travellers with luggage beside pillar 11 at the airport taxi drop-off'>
 				<p>At a busy airport drop-off, a pillar number tells you exactly where to meet. What if every spot in your city had a number like that?</p>
 				<p>Imagine invisible pillars about two metres apart. Each has a long number. Wolo turns it into <strong>three everyday words</strong>.</p>
 				<p>Share the city and those words. Your friend can open the same spot on the map.</p>
