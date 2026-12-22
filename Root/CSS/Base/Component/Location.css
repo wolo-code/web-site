@@ -741,9 +741,9 @@ html.dark-mode #message > .about-page {
 	width: 36px;
 	height: 36px;
 	padding: 0;
-	border: 1px solid var(--about-border);
+	border: 1px solid transparent;
 	border-radius: 999px;
-	background: var(--about-panel);
+	background: transparent;
 	color: var(--about-link);
 	font: inherit;
 	font-size: .78rem;
@@ -763,14 +763,14 @@ html.dark-mode #message > .about-page {
 	}
 }
 
-.about-copy-btn:hover, #message .about-example-open:hover {
-	background: var(--about-accent-soft);
-	border-color: var(--about-border-strong);
+@media (hover: hover) {
+	.about-copy-btn:hover, #message .about-example-open:hover {
+		background: var(--about-accent-soft);
+		border-color: var(--about-border-strong);
+	}
 }
 
 .about-copy-btn[data-copied='true'] {
-	border-color: var(--about-accent);
-	background: var(--about-accent-soft);
 	color: var(--about-heading);
 }
 
@@ -1146,7 +1146,7 @@ html.dark-mode #message > .about-page {
 
 .about-example-card {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto minmax(15rem, .95fr) auto;
+	grid-template-columns: minmax(0, 1fr) 64px minmax(15rem, .95fr) auto;
 	gap: 12px 24px;
 	align-items: center;
 	padding: 18px 0;
@@ -1170,6 +1170,7 @@ html.dark-mode #message > .about-page {
 }
 
 #message .about-example-open {
+	justify-self: center;
 	color: var(--about-link) !important;
 	font-size: .9rem;
 	font-weight: 650;
@@ -1183,6 +1184,7 @@ html.dark-mode #message > .about-page {
 /* Paired illustrations */
 .about-showcase-grid {
 	display: grid;
+	grid-auto-rows: 1fr;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 20px;
 }
@@ -1210,9 +1212,23 @@ html.dark-mode .about-media-frame {
 	color-scheme: dark;
 }
 
-html:not(.dark-mode) #location_qr .about-media-frame {
+#location_qr .about-media-frame {
+	container-type: inline-size;
+}
+
+/* Match the screen rectangle and centered stroke in app-sample.svg (1200 × 626). */
+#location_qr .about-media-frame img {
+	width: 83%;
+	height: 48cqw;
+	margin: calc(28cqw / 12) auto calc(22cqw / 12);
+	object-fit: contain;
 	background: white;
-	color-scheme: light;
+	border-radius: calc(38cqw / 12);
+	box-shadow: 0 0 0 calc(2.5cqw / 12) #cbdbe1;
+}
+
+html.dark-mode #location_qr .about-media-frame img {
+	box-shadow: 0 0 0 calc(2.5cqw / 12) #4e6e8f;
 }
 
 .about-media-frame img {
