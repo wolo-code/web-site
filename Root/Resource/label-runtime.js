@@ -222,8 +222,10 @@ function createMinimalistLayout(label, measureText, heroWords) {
   const cityWidth = hasCity ? measureText(city, cityFont, 0.6) : 0;
   const heroOneWidth = measureText(hero.lines[0], hero.size, hero.letterSpacing);
   const heroTwoWidth = hero.lines.length > 1 ? measureText(hero.lines[1], hero.size, hero.letterSpacing) : 0;
+  // Keep the city and first word aligned even when the city is wider.
+  const codeLeft = Math.min(textCenter - heroOneWidth / 2, textRight - cityWidth);
   const heroRight = Math.max(
-    textCenter + heroOneWidth / 2,
+    codeLeft + heroOneWidth,
     hero.lines.length > 1 ? textCenter + heroTwoWidth / 2 : -Infinity
   );
   const slashFont = 30;
@@ -232,14 +234,14 @@ function createMinimalistLayout(label, measureText, heroWords) {
   const slashBaseline = hero.lines.length > 1 ? heroTwoBaseline : heroOneBaseline;
   const slashBox = boxFromMetrics(heroRight + slashGap, slashBaseline, slashWidth, slashFont);
 
-  const cityBox = hasCity ? boxFromMetrics(textLeft, cityBaseline, cityWidth, cityFont) : null;
+  const cityBox = hasCity ? boxFromMetrics(codeLeft, cityBaseline, cityWidth, cityFont) : null;
   const sectionBox = hasSection ? boxFromMetrics(textCenter - measureText(resolvedSection, sectionFont, 0.4) / 2, sectionBaseline, measureText(resolvedSection, sectionFont, 0.4), sectionFont) : null;
 
   const boxes = {
     title: hasTitle ? boxFromMetrics(textCenter - measureText(label.title, titleFont, 0.2) / 2, titleBaseline, measureText(label.title, titleFont, 0.2), titleFont) : null,
     section: sectionBox,
     city: cityBox,
-    heroOne: boxFromMetrics(textCenter - heroOneWidth / 2, heroOneBaseline, heroOneWidth, hero.size),
+    heroOne: boxFromMetrics(codeLeft, heroOneBaseline, heroOneWidth, hero.size),
     heroTwo: hero.lines.length > 1 ? boxFromMetrics(textCenter - heroTwoWidth / 2, heroTwoBaseline, heroTwoWidth, hero.size) : null,
     address1: address1Baseline ? boxFromMetrics(textCenter - measureText(address1Text, addressFont, 0.2) / 2, address1Baseline, measureText(address1Text, addressFont, 0.2), addressFont) : null,
     address2: address2Baseline ? boxFromMetrics(textCenter - measureText(address2Text, addressFont, 0.2) / 2, address2Baseline, measureText(address2Text, addressFont, 0.2), addressFont) : null,
@@ -309,7 +311,7 @@ function createMinimalistLayout(label, measureText, heroWords) {
     topRule,
     logo,
     bracket: { ...bracket, top: bracketTop },
-    textLeft,
+    textLeft: codeLeft,
     textCenter,
     titleBaseline,
     sectionBaseline,
@@ -377,8 +379,10 @@ function createCodeLayout(label, measureText, heroWords) {
   const cityWidth = hasCity ? measureText(city, cityFont, 0.6) : 0;
   const heroOneWidth = measureText(hero.lines[0], hero.size, hero.letterSpacing);
   const heroTwoWidth = hero.lines.length > 1 ? measureText(hero.lines[1], hero.size, hero.letterSpacing) : 0;
+  // Keep the city and first word aligned even when the city is wider.
+  const codeLeft = Math.min(textCenter - heroOneWidth / 2, textRight - cityWidth);
   const heroRight = Math.max(
-    textCenter + heroOneWidth / 2,
+    codeLeft + heroOneWidth,
     hero.lines.length > 1 ? textCenter + heroTwoWidth / 2 : -Infinity
   );
   const slashFont = 30;
@@ -387,11 +391,11 @@ function createCodeLayout(label, measureText, heroWords) {
   const slashBaseline = hero.lines.length > 1 ? heroTwoBaseline : heroOneBaseline;
   const slashBox = boxFromMetrics(heroRight + slashGap, slashBaseline, slashWidth, slashFont);
 
-  const cityBox = hasCity ? boxFromMetrics(textLeft, cityBaseline, cityWidth, cityFont) : null;
+  const cityBox = hasCity ? boxFromMetrics(codeLeft, cityBaseline, cityWidth, cityFont) : null;
 
   const boxes = {
     city: cityBox,
-    heroOne: boxFromMetrics(textCenter - heroOneWidth / 2, heroOneBaseline, heroOneWidth, hero.size),
+    heroOne: boxFromMetrics(codeLeft, heroOneBaseline, heroOneWidth, hero.size),
     heroTwo: hero.lines.length > 1 ? boxFromMetrics(textCenter - heroTwoWidth / 2, heroTwoBaseline, heroTwoWidth, hero.size) : null
   };
 
@@ -437,7 +441,7 @@ function createCodeLayout(label, measureText, heroWords) {
     topRule: null,
     logo: null,
     bracket,
-    textLeft,
+    textLeft: codeLeft,
     textCenter,
     titleBaseline: null,
     sectionBaseline: null,
@@ -634,7 +638,7 @@ function buildLabelSvg(label, layout, logoHref) {
 	addPath(svg, `M ${b.x} ${b.top + b.h - b.arm} L ${b.x} ${b.top + b.h} L ${b.x + b.arm} ${b.top + b.h}`, { stroke: BRAND_BLUE, "stroke-width": b.stroke, fill: "none" });
 	addPath(svg, `M ${b.x + b.w - b.arm} ${b.top + b.h} L ${b.x + b.w} ${b.top + b.h} L ${b.x + b.w} ${b.top + b.h - b.arm}`, { stroke: BRAND_BLUE, "stroke-width": b.stroke, fill: "none" });
 
-	addText(svg, layout.hero.lines[0], layout.textCenter, layout.heroOneBaseline, { class: "abel dark hero", "font-size": layout.hero.size, "text-anchor": "middle" });
+	addText(svg, layout.hero.lines[0], layout.textLeft, layout.heroOneBaseline, { class: "abel dark hero", "font-size": layout.hero.size, "text-anchor": "start" });
 	if(layout.hero.lines.length > 1) {
 		addText(svg, layout.hero.lines[1], layout.textCenter, layout.heroTwoBaseline, { class: "abel dark hero", "font-size": layout.hero.size, "text-anchor": "middle" });
 	}
