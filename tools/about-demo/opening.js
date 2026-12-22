@@ -79,8 +79,8 @@ function opening(t, garden, airport, poster) {
 		art += line(1440, 'Bengaluru', 73, '#097a8d') + line(1552, 'leopard lotus guitar', 90)
 			+ line(1760, 'Lalbagh Glass House', 54);
 	} else {
-		art += G(0,0,1,fade(1.8,5.23),line(1480, 'Would you say “one-one”?', 73)
-			+ G(0,0,1,seg(t,3.55,3.82),line(1620, 'You’d say “eleven”', 97, '#097a8d')));
+		art += G(0,0,1,fade(1.8,5.23),line(1480, '“one-one”', 97)
+			+ G(0,0,1,seg(t,3.55,3.82),line(1620, 'Or “eleven”', 97, '#097a8d')));
 		// Match the explorer's three dictionary indices and their word order.
 		const address = seg(t,11.65,12.05);
 		const serial = seg(t,5.53,5.8) * (1-address);
@@ -88,6 +88,12 @@ function opening(t, garden, airport, poster) {
 		const words = ['leopard', 'lotus', 'guitar'];
 		const reveal = i => seg(t,8.58+i*.62,8.86+i*.62);
 		if (serial) {
+			for (const side of [-1, 1]) {
+				art += G(540+313*side,1128+offset+57,1,serial,
+					'<g stroke="#fff7e8" stroke-width="4" paint-order="stroke">'
+					+ T(0,0,`474,499,${387+side}`,{size:34,weight:500,fill:DARK,anchor:'middle'})
+					+ '</g>');
+			}
 			art += G(540,1174+offset+32,1,serial,
 				'<g stroke="#e2ffff" stroke-width="3" paint-order="stroke">'
 				+ groups.map((n,i) => line(11,n+(i<2?',':''),47,

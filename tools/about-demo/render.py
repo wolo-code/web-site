@@ -40,15 +40,20 @@ with TemporaryDirectory() as work, sync_playwright() as pw:
         };
     }''', [garden, (here / 'airport.jpg').as_uri()])
     page.evaluate('draw(-1)')
-    page.screenshot(path=str(poster))
     if len(sys.argv) == 3:
         frames = Path(sys.argv[2])
         frames.mkdir(parents=True, exist_ok=True)
         for frame in range(456):
             page.evaluate('draw', frame)
             page.screenshot(path=str(frames / f'{frame:04}.png'))
+        # Replace the navigation shot without moving the arrival or soundtrack.
+        page.add_script_tag(path=str(here / 'navigation.js'))
+        for frame in range(405, 540):
+            page.evaluate('render', frame / 30)
+            page.screenshot(path=str(frames / f'nav-{frame:04}.png'))
         browser.close()
         sys.exit(0)
+    page.screenshot(path=str(poster))
     # Render just the new opening and revised conversation. The remaining frames
     # are unchanged in the source reel, including the globe and arrival sequence.
     for frame in range(576):

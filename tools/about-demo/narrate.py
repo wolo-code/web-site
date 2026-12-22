@@ -10,11 +10,13 @@ if output.resolve() in (master.resolve(), walkthrough.resolve()):
     raise ValueError("Keep the original master separate")
 if any(not (frames / f"{i:04}.png").is_file() for i in range(456)):
     raise ValueError("Render all 456 opening frames first")
+if any(not (frames / f"nav-{i:04}.png").is_file() for i in range(405, 540)):
+    raise ValueError("Render all 135 navigation frames first")
 inputs = ["-i", here / "logo-air.wav", "-i", here / "prelude.flac",
           "-i", sys.argv[5] if len(sys.argv) == 6 else here / "narrator.flac",
           "-i", here / "logo-portrait.mp4",
           "-i", here.parents[1] / "Root/Resource/About/wolo-core-poster.png",
-          "-i", walkthrough]
+          "-i", walkthrough, "-framerate", "30", "-start_number", "405", "-i", frames / "nav-%04d.png"]
 filters = [
     # Smooth render noise and stair-stepped edges as the smoke clears.
     # Keep the text and illustrations in the rest of the film unfiltered.
@@ -28,7 +30,12 @@ filters = [
     "[blank]crop=216:110:432:680[paper]",
     "[base][paper]overlay=432:1174:enable='gte(n,642)'[clean]",
     "[clean][group]overlay=432:720:enable='gte(n,642)'[body]",
-    "[logo][opening][body]concat=n=3:v=1:a=0,fps=30[film]",
+    # Walkthrough time starts at film frame 550. The body begins 42 frames later.
+    "[body]split[before][after]",
+    "[before]trim=end_frame=363,setpts=PTS-STARTPTS[call]",
+    "[8:v]trim=end_frame=135,scale=out_color_matrix=bt709,format=yuv420p,setsar=1[nav]",
+    "[after]trim=start_frame=498,setpts=PTS-STARTPTS[arrival]",
+    "[logo][opening][call][nav][arrival]concat=n=5:v=1:a=0,fps=30[film]",
     "[2:a]volume=-6dB,pan=stereo|c0=c0|c1=c0[air]",
     # Use the original 25-second mix directly. The older picture master
     # includes a separate stock music lead-in. Keep the measured AAC offset.
