@@ -63,8 +63,6 @@ $woloExamples = [
 				<img class='about-airport' src='/about/airport.jpg' width='1080' height='810' loading='lazy'
 					alt='Travellers with luggage beside pillar 11 at the airport taxi drop-off'>
 				<p>At a busy airport drop-off, a pillar number tells you exactly where to meet. What if every spot in your city had a number like that?</p>
-				<p>Imagine invisible pillars about two metres apart. Each has a long number. Wolo turns it into <strong>three everyday words</strong>.</p>
-				<p>Share the city and those words. Your friend can open the same spot on the map.</p>
 			</div>
 
 			<figure class='about-explorer'>
@@ -87,8 +85,12 @@ $woloExamples = [
 					<?php endforeach; ?>
 				</div>
 				<figcaption>
-					<span>Lalbagh Glass House, Bengaluru</span>
-					<span class='about-prompt' hidden>Tap another pillar</span>
+					<div class='about-explorer-meta'>
+						<span>Lalbagh Glass House, Bengaluru</span>
+						<span class='about-prompt' hidden>Tap another pillar</span>
+					</div>
+					<p>Imagine invisible pillars about two metres apart. Each has a long number. Wolo turns it into <strong>three everyday words</strong>.</p>
+					<p>Share the city and those words. Your friend can open the same spot on the map.</p>
 				</figcaption>
 			</figure>
 		</section>

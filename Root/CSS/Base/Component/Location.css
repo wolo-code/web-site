@@ -275,7 +275,7 @@ html.dark-mode #message > .about-page {
 	border-radius: 1rem;
 }
 
-#message .about-intro-copy p {
+#message .about-intro p {
 	font-size: clamp(1rem, 1.35vw, 1.08rem);
 	line-height: 1.52;
 	margin: .75em 0 0;
@@ -486,7 +486,7 @@ html.dark-mode #message > .about-page {
 	}
 }
 
-.about-explorer figcaption {
+.about-explorer-meta {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
@@ -1102,7 +1102,7 @@ html.dark-mode #message > .about-page {
 		padding-top: .35rem;
 	}
 
-	.about-explorer figcaption {
+	.about-explorer-meta {
 		font-size: clamp(.71rem, 3vw, .82rem);
 	}
 }
