@@ -58,14 +58,15 @@ $woloExamples = [
 			</div>
 		</figure>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
+			<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11</em>&rdquo;</h2>
 			<div class='about-intro-copy'>
-				<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11</em>&rdquo;</h2>
 				<img class='about-airport' src='/about/airport.jpg' width='1080' height='810' loading='lazy'
 					alt='Travellers with luggage beside pillar 11 at the airport taxi drop-off'>
 				<p>At a busy airport drop-off, a pillar number tells you exactly where to meet. What if every spot in your city had a number like that?</p>
 			</div>
 
 			<figure class='about-explorer'>
+				<p>Imagine invisible pillars about two metres apart. Each has a long number. Wolo turns it into <strong>three everyday words</strong>.</p>
 				<div class='about-scene' role='group' aria-label='Virtual pillars at Lalbagh Glass House'>
 					<img src='/about/lalbagh-garden.jpg' alt='Illustration of the plaza outside Lalbagh Glass House in Bengaluru' width='1280' height='853'>
 					<span class='about-distance' aria-hidden='true'>1 m</span>
@@ -89,7 +90,6 @@ $woloExamples = [
 						<span>Lalbagh Glass House, Bengaluru</span>
 						<span class='about-prompt' hidden>Tap another pillar</span>
 					</div>
-					<p>Imagine invisible pillars about two metres apart. Each has a long number. Wolo turns it into <strong>three everyday words</strong>.</p>
 					<p>Share the city and those words. Your friend can open the same spot on the map.</p>
 				</figcaption>
 			</figure>

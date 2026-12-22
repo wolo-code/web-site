@@ -250,7 +250,7 @@ html.dark-mode #message > .about-page {
 .about-intro {
 	display: grid;
 	grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
-	gap: 18px clamp(24px, 3vw, 46px);
+	column-gap: clamp(24px, 3vw, 46px);
 	padding: 1.2rem 0;
 }
 
@@ -266,6 +266,10 @@ html.dark-mode #message > .about-page {
 	color: var(--about-cta-bg);
 	font: italic 1.1em/1 Georgia, serif;
 	white-space: nowrap;
+}
+
+.about-intro-copy {
+	grid-column: 1;
 }
 
 .about-airport {
@@ -286,9 +290,12 @@ html.dark-mode #message > .about-page {
 }
 
 .about-explorer {
-	grid-area: 1 / 2;
-	align-self: center;
+	grid-area: 2 / 2;
 	margin: 0;
+}
+
+#message .about-explorer > p {
+	margin: 0 0 .75em;
 }
 
 .about-scene {
@@ -1062,15 +1069,25 @@ html.dark-mode #message > .about-page {
 }
 
 /* Data use */
-.about-data-use {
+#message .about-page .about-data-use {
+	--about-link: #566a76;
 	padding: 18px 20px;
 	border: 1px solid var(--about-border);
 	border-radius: 14px;
 	background: var(--about-panel);
-	color: var(--about-muted);
+	color: #626f79;
 	font-size: .84rem;
 	font-weight: 350;
 	line-height: 1.6;
+}
+
+html.dark-mode #message .about-page .about-data-use {
+	--about-link: #a4b6c4;
+	color: #96a6b5;
+}
+
+#message .about-page .about-data-use :is(p, em, small) {
+	color: inherit !important;
 }
 
 #message .about-page .about-data-use :is(h2, strong) {
@@ -1087,6 +1104,10 @@ html.dark-mode #message > .about-page {
 @media (max-width: 860px) {
 	.about-intro {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.about-explorer {
+		margin-top: 18px;
 	}
 
 	.about-explorer, .about-how .about-demo {
