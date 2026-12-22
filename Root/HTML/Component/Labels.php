@@ -44,7 +44,6 @@ function label_code_words($label) {
 	if($code === '') {
 		$source = (string)($label['url'] ?? '');
 		$path = (string)parse_url($source, PHP_URL_PATH);
-		$live_code_url = $has_code_variant ? htmlspecialchars(label_dynamic_url(array_merge($label, ['variant' => 'code'])), ENT_QUOTES, 'UTF-8') : '';
 		$code = trim($path, '/');
 	}
 	$code = strtolower(preg_replace('/[^a-z0-9.\-\s]/', '', $code) ?? '');
@@ -60,6 +59,11 @@ function label_code_words($label) {
 	<p class='labels-intro'>
 		Explore print-ready Wolo Code labels and their code-only variants.
 	</p>
+	<?php if($labels): ?>
+	<div class='label-toolbar'>
+		<button type='button' class='label-toggle-all'>Collapse All</button>
+	</div>
+	<?php endif; ?>
 	<?php foreach($labels as $label):
 		$slug = htmlspecialchars($label['slug'] ?? '', ENT_QUOTES, 'UTF-8');
 		$title = htmlspecialchars($label['title'] ?? '', ENT_QUOTES, 'UTF-8');
@@ -78,60 +82,67 @@ function label_code_words($label) {
 		$code = trim(($city !== '' ? $city.' ' : '').$code_words);
 	?>
 	<article class='label-card' id='<?php echo $slug ?>' aria-labelledby='label-title-<?php echo $slug ?>'>
-		<header class='label-header'>
-			<h2 id='label-title-<?php echo $slug ?>'><?php echo ($title !== '' ? $title : 'Untitled label') ?></h2>
-			<a class='content-link label-permalink' href='#<?php echo $slug ?>'>#<?php echo $slug ?></a>
-		</header>
-		<div class='label-card-body'>
-			<div class='label-previews' aria-label='Label Previews' role='group'>
-				<figure>
-					<img class='label-image' src='/labels/<?php echo $asset_stem ?>.png'
-						alt='Wolo Code label for <?php echo ($title ?: 'untitled sample') ?>: <?php echo $code ?> at <?php echo $address2 ?>'
-						loading='lazy'>
-					<figcaption><?php echo ucfirst($variant) ?> label</figcaption>
-				</figure>
-				<?php if($has_code_variant): ?>
-				<figure>
-					<img class='label-image label-image-code' src='/labels/<?php echo $code_asset_stem ?>.png'
-						alt='Code-only Wolo Code label for <?php echo ($title ?: 'sample') ?>'
-						loading='lazy'>
-					<figcaption>Code-only label</figcaption>
-				</figure>
-				<?php endif; ?>
-			</div>
-			<div class='label-information'>
-				<h3>Label Details</h3>
-				<dl class='label-meta'>
-					<dt>Variant</dt><dd><?php echo $variant ?></dd>
-					<?php if($section !== ''): ?>
-					<dt>Section</dt><dd><?php echo $section ?></dd>
-					<?php endif; ?>
-					<dt>City / Territory</dt><dd><?php echo $city ?></dd>
-					<dt>Wolo Code words</dt><dd><?php echo $code_words ?></dd>
-					<dt>Address line 1</dt><dd><?php echo $address1 ?></dd>
-					<dt>Address line 2</dt><dd><?php echo $address2 ?></dd>
-				</dl>
-				<h3>Label Links</h3>
-				<ul class='label-links'>
-					<li><a class='content-link' href='<?php echo $url ?>' title='<?php echo $url ?>'>Open location</a></li>
-					<li><a class='content-link' href='<?php echo $live_label_url ?>'>Open dynamic label</a></li>
+		<details class='label-disclosure' open>
+			<summary class='label-header'>
+				<h2 id='label-title-<?php echo $slug ?>'><?php echo ($title !== '' ? $title : 'Untitled label') ?></h2>
+				<span class='label-disclosure-icon' aria-hidden='true'></span>
+			</summary>
+			<div class='label-card-body'>
+				<div class='label-previews' aria-label='Label Previews' role='group'>
+					<figure>
+						<img class='label-image' src='/labels/<?php echo $asset_stem ?>.png'
+							alt='Wolo Code label for <?php echo ($title ?: 'untitled sample') ?>: <?php echo $code ?> at <?php echo $address2 ?>'
+							loading='lazy'>
+						<figcaption><?php echo ucfirst($variant) ?> label</figcaption>
+					</figure>
 					<?php if($has_code_variant): ?>
-					<li><a class='content-link' href='<?php echo $live_code_url ?>'>Open code-only variant</a></li>
+					<figure>
+						<img class='label-image label-image-code' src='/labels/<?php echo $code_asset_stem ?>.png'
+							alt='Code-only Wolo Code label for <?php echo ($title ?: 'sample') ?>'
+							loading='lazy'>
+						<figcaption>Code-only label</figcaption>
+					</figure>
 					<?php endif; ?>
-				</ul>
-				<details class='label-urls'>
-					<summary>Dynamic URLs</summary>
-					<dl>
-						<dt>Dynamic label URL</dt>
-						<dd><a class='content-link' href='<?php echo $live_label_url ?>'><?php echo $live_label_url ?></a></dd>
-						<?php if($has_code_variant): ?>
-						<dt>Dynamic code variant URL</dt>
-						<dd><a class='content-link' href='<?php echo $live_code_url ?>'><?php echo $live_code_url ?></a></dd>
+				</div>
+				<div class='label-information'>
+					<div class='label-details-heading'>
+						<h3>Label Details</h3>
+						<button type='button' class='label-copy'>Copy details</button>
+						<span class='label-copy-status' role='status'></span>
+					</div>
+					<dl class='label-meta'>
+						<dt>Variant</dt><dd><?php echo $variant ?></dd>
+						<?php if($section !== ''): ?>
+						<dt>Section</dt><dd><?php echo $section ?></dd>
 						<?php endif; ?>
+						<dt>City / Territory</dt><dd><?php echo $city ?></dd>
+						<dt>Wolo Code words</dt><dd><?php echo $code_words ?></dd>
+						<dt>Address line 1</dt><dd><?php echo $address1 ?></dd>
+						<dt>Address line 2</dt><dd><?php echo $address2 ?></dd>
 					</dl>
-				</details>
+					<h3>Label Links</h3>
+					<ul class='label-links'>
+						<li><a class='content-link label-permalink' href='#<?php echo $slug ?>'>#<?php echo $slug ?></a></li>
+						<li><a class='content-link' href='<?php echo $url ?>' title='<?php echo $url ?>'>Open location</a></li>
+						<li><a class='content-link' href='<?php echo $live_label_url ?>'>Open dynamic label</a></li>
+						<?php if($has_code_variant): ?>
+						<li><a class='content-link' href='<?php echo $live_code_url ?>'>Open code-only variant</a></li>
+						<?php endif; ?>
+					</ul>
+					<details class='label-urls'>
+						<summary>Dynamic URLs</summary>
+						<dl>
+							<dt>Dynamic label URL</dt>
+							<dd><a class='content-link' href='<?php echo $live_label_url ?>'><?php echo $live_label_url ?></a></dd>
+							<?php if($has_code_variant): ?>
+							<dt>Dynamic code variant URL</dt>
+							<dd><a class='content-link' href='<?php echo $live_code_url ?>'><?php echo $live_code_url ?></a></dd>
+							<?php endif; ?>
+						</dl>
+					</details>
+				</div>
 			</div>
-		</div>
+		</details>
 	</article>
 	<?php endforeach; ?>
 </div>
