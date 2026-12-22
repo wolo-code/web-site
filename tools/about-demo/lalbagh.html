@@ -16,7 +16,8 @@ header {top:82px;height:90px}
 header svg {width:380px;height:90px}
 strong {display:block;font-size:132px;color:#aaf4f6}
 p {position:absolute;width:100%;margin:0;top:248px}
-#question {top:1310px}
+#scale {top:1230px;font-size:82px}
+#question {top:1550px}
 #question strong {font-size:114px}
 footer {display:none;color:#146f88;background:radial-gradient(circle at 100% 8%,#e5f3f7 0 360px,transparent 362px),
  radial-gradient(circle at 0 76%,#e5f3f7 0 390px,transparent 392px),#f4fafb}
@@ -34,7 +35,8 @@ small {position:absolute;top:1580px;left:10%;width:80%;padding:25px 0;background
 </div>
 <main>
   <p>“Meet me at<strong>Lalbagh”</strong></p>
-  <p id="question">Four gates.<strong>Where are you?</strong></p>
+  <p id="scale">One address.<br>Hundreds of<br>meeting spots.</p>
+  <p id="question"><strong>Where exactly?</strong></p>
 </main>
 <footer>
   <p>Three words</p>
@@ -57,13 +59,14 @@ function draw([shot, n]) {
   };
   if (shot === 'intro') {
     // Start wide, then center the Glass House pin and hold it for the question.
-    const t = ease((n - 9) / 114);
+    const t = ease((n - 9) / 150);
     const breath = 1 + .065 * (1 - Math.cos(2 * Math.PI * n / 108)) / 2;
     document.querySelector('#pin').style.transform = 'translateX(-50%) scale(' + breath + ')';
     document.querySelector('#garden').style.transform = 'translate(' + (-20 - 623*t) + 'px,' +
       (150*t) + 'px) scale(' + (1 + .80*t) + ')';
     show('main p', 6);
-    show('#question', 51);
+    show('#scale', 53);
+    show('#question', 142);
   } else {
     document.querySelector('footer').style.display = 'block';
     document.querySelector('header').style.top = '220px';

@@ -29,12 +29,12 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     (work / 'scene.html').write_text(scene, encoding='utf-8')
     page.goto((work / 'scene.html').as_uri())
     page.evaluate('document.images[0].decode()')
-    # The first and last shots meet forced keyframes at 4.533 and 40.833 s.
-    for shot, count in [('intro', 136), ('end', 74)]:
+    # Replace the 136-frame opening in the 43-second master.
+    for shot, count in [('intro', 196)]:
         for frame in range(count):
             page.evaluate('draw', [shot, frame])
             page.screenshot(path=str(work / f'{shot}-{frame:04}.jpg'), quality=98)
-            if shot == 'intro' and frame == 105:
+            if shot == 'intro' and frame == 165:
                 page.screenshot(path=str(work / 'cover.png'))
         encode('-framerate', '30', '-i', work / f'{shot}-%04d.jpg', '-vf',
                'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1',
@@ -42,17 +42,15 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
                '-color_range', 'tv', '-chroma_sample_location', 'left', '-colorspace', 'bt709', '-color_trc', 'iec61966-2-1', '-color_primaries', 'bt709',
                work / f'{shot}.mp4')
     browser.close()
-    cover = work / 'cover.png'
-    encode('-ss', '4.533334', '-i', master, '-map', '0:v:0', '-frames:v', '1089',
-           '-c', 'copy', work / 'body.mp4')
-    (work / 'list.txt').write_text('file intro.mp4\nfile body.mp4\nfile end.mp4\n')
-    # Reuse "spot" from "See the exact spot" in the same narrator's voice.
-    encode('-f', 'concat', '-i', work / 'list.txt', '-i', master, '-i', cover,
+    encode('-ss', '4.533334', '-i', master, '-map', '0:v:0', '-c', 'copy', work / 'body.mp4')
+    (work / 'list.txt').write_text('file intro.mp4\nfile body.mp4\n')
+    encode('-f', 'concat', '-i', work / 'list.txt', '-i', master, '-i', work / 'cover.png',
+           '-i', Path(__file__).parent / 'voice/lalbagh.flac',
            '-filter_complex',
-           '[1:a]atrim=end=42.910[phrase];'
-           '[1:a]atrim=start=29.640:end=30.220,asetpts=PTS-STARTPTS,atempo=1.21[spot];'
-           '[phrase][spot]acrossfade=d=0.018,afade=t=out:st=43.245:d=0.085,apad,atrim=end=43.333[a]',
-           '-map', '0:v:0', '-map', '[a]', '-map', '2:v:0', '-c:v', 'copy', '-c:a', 'aac',
-           '-b:a', '224k', '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', work / 'film.mp4')
+           '[1:a]adelay=2000:all=1[bed];'
+           '[3:a]adelay=320:all=1,pan=stereo|c0=c0|c1=c0[voice];'
+           '[bed][voice]amix=inputs=2:duration=first:normalize=0,atrim=end=45.333[a]',
+           '-map', '0:v', '-map', '[a]', '-map', '2:v', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '224k',
+           '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', work / 'film.mp4')
     output.write_bytes((work / 'film.mp4').read_bytes())
-    poster.write_bytes(cover.read_bytes())
+    poster.write_bytes((work / 'cover.png').read_bytes())

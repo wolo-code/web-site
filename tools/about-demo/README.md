@@ -2,16 +2,17 @@
 
 ## Captions
 
-Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the timed captions shown by the CC button. Caption edits do not require an MP4 render. The separate `tools/about-demo/captions.txt` contains the opening narration script.
+Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the timed captions shown by the CC button. Caption edits do not require an MP4 render. The separate `tools/about-demo/captions.txt` contains the airport and pillar narration script.
 
 ## Current edition
 
-The first 136 frames zoom in from a wide garden view to the pin by the Glass House under the captioned question “Meet me at Lalbagh” followed by “Four gates. Where are you?” The marker breathes over 3.6 seconds with its tip anchored to the path. The same artwork supplies the poster and embedded cover. The airport starts at 4.533 seconds. The closing card starts at 40.833 seconds. The narrator says “Your exact spot” using “spot” from the earlier line “See the exact spot”.
+The 45.33-second film opens with a 196-frame zoom to the Glass House pin. Rishi says “Meet me at Lalbagh” followed by “One address. Hundreds of meeting spots. Where exactly?” The poster uses frame 165. The airport starts at 6.533 seconds and the closing card starts at 42.833 seconds.
 
-After rendering the narrated master below, run this final step from the site repository with Python Playwright, Chromium and FFmpeg. Keep the narrated master separate from the final film. Using the older master from `97f1832` would lose the alignment of Bengaluru above leopard.
+From the site repository, use Python Playwright, Chromium and FFmpeg with the previous finished film as the source. It includes the final end card and audio edit. The script replaces the first 136 frames and delays the existing soundtrack by two seconds.
 
 ```sh
-python3 tools/about-demo/lalbagh.py /tmp/narrated-master.mp4
+git show 037277b:Root/Resource/About/wolo-core.mp4 > /tmp/gates-base.mp4
+python3 tools/about-demo/lalbagh.py /tmp/gates-base.mp4
 ```
 
 ## Narrated master before the Lalbagh introduction
