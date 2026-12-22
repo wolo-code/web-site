@@ -161,7 +161,7 @@
 				entry.target.classList.add('about-enter');
 			});
 		}, {rootMargin: '0px 0px -32px'});
-		page.querySelectorAll('.about-section-head, .about-step, .about-pillar, .about-example-card, .about-card, .about-app-links, .about-data-use').forEach(function(item) {
+		page.querySelectorAll('.about-gates figcaption, .about-comparison, .about-section-head, .about-step, .about-pillar, .about-example-card, .about-card, .about-app-links, .about-data-use').forEach(function(item) {
 			revealObserver.observe(item);
 		});
 	}
