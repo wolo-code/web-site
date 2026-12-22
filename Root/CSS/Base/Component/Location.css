@@ -113,6 +113,140 @@ html.dark-mode #message > .about-page {
 	border-radius: 1rem;
 }
 
+.about-garden {
+	position: relative;
+	container-type: inline-size;
+	overflow: hidden;
+	border-radius: 1rem;
+}
+
+/* Cover the printed pin with adjacent foliage, keeping the demo artwork intact. */
+.about-garden::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url('/about/lalbagh-gates.jpg') center / cover;
+	transform: translateX(-5%);
+	mask-image: radial-gradient(ellipse 3.3% 9% at 64.3% 41.5%, black 78%, transparent);
+}
+
+.about-spot {
+	position: absolute;
+	left: 59.3%;
+	bottom: 52%;
+	transform: translateX(-50%);
+	display: grid;
+	justify-items: center;
+	gap: 0.8cqw;
+	pointer-events: none;
+}
+
+.about-spot svg {
+	width: clamp(15px, 4.4cqw, 38px);
+	filter: drop-shadow(0 2px 3px #142f3670);
+}
+
+.about-spot-code {
+	padding: .3em .75em .4em;
+	border-radius: .8em;
+	background: #fffaf0;
+	box-shadow: 0 3px 14px #142f3650;
+	color: #12353b;
+	font-size: clamp(12px, 3.8cqw, 21px);
+	font-weight: 650;
+	white-space: nowrap;
+	line-height: 1.25;
+}
+
+.about-spot-code span:first-child {
+	display: block;
+	font-size: .85em;
+	color: #096861;
+}
+
+.about-spot-west, .about-garden-pause {
+	display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+	.about-spot-west {
+		display: grid;
+		left: 23%;
+		bottom: 51%;
+		--spot-delay: 6.2s;
+	}
+
+	.about-spot, .about-spot-code, .about-spot-code span {
+		animation: garden-arrive 12.4s ease-in-out var(--spot-delay, 0s) infinite both;
+	}
+
+	.about-spot-code, .about-spot-code span {
+		animation-name: garden-reveal;
+		animation-delay: calc(var(--spot-delay, 0s) + var(--word-delay, .45s));
+	}
+
+	.about-spot-code span:nth-child(2) { --word-delay: 1.07s; }
+	.about-spot-code span:nth-child(3) { --word-delay: 1.69s; }
+	.about-spot-code span:nth-child(4) { --word-delay: 2.31s; }
+
+	.about-garden-pause {
+		display: grid;
+		place-items: center;
+		appearance: none;
+		position: absolute;
+		right: 8px;
+		bottom: 8px;
+		width: 36px;
+		height: 36px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: #12353be6;
+		cursor: pointer;
+	}
+
+	.about-garden-pause::before {
+		content: "";
+		display: block;
+		margin: auto;
+		width: 5px;
+		height: 14px;
+		border-inline: 3px solid white;
+		box-sizing: content-box;
+	}
+
+	.about-garden-pause:checked::before {
+		width: 0;
+		height: 0;
+		border: 8px solid transparent;
+		border-left: 12px solid white;
+		border-right: 0;
+		transform: translateX(1px);
+	}
+
+	.about-garden-pause:focus-visible {
+		outline: 3px solid white;
+		outline-offset: 2px;
+	}
+
+	.about-garden-pause:checked ~ .about-spot,
+	.about-garden-pause:checked ~ .about-spot * {
+		animation-play-state: paused;
+	}
+}
+
+@keyframes garden-arrive {
+	0% { opacity: 0; translate: 0 -6px; }
+	7%, 43% { opacity: 1; translate: 0 0; }
+	50%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes garden-reveal {
+	0%, 55%, 100% { opacity: 0; }
+	4%, 50% { opacity: 1; }
+}
+
 .about-gates figcaption {
 	max-width: 54ch;
 	margin: 1rem auto 0;

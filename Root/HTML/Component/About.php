@@ -29,8 +29,23 @@ $woloExamples = [
 			Share any spot in your city with <span>three everyday words</span>
 		</h1>
 		<figure class='about-gates'>
-			<img src='/about/lalbagh-gates.jpg' width='1774' height='887' fetchpriority='high'
-				alt='Lalbagh Botanical Garden in Bengaluru has four gates. A single pin marks the path beside the Glass House.'>
+			<div class='about-garden'>
+				<img src='/about/lalbagh-gates.jpg' width='1774' height='887' fetchpriority='high'
+					alt='Lalbagh Botanical Garden in Bengaluru has four gates. Glass House path: leopard lotus guitar. West Gate: leg liquid profit.'>
+				<input type='checkbox' class='about-garden-pause' aria-label='Pause Lalbagh animation'>
+				<?php foreach (['glass' => ['leopard', 'lotus', 'guitar'], 'west' => ['leg', 'liquid', 'profit']] as $spot => $words) { ?>
+					<div class='about-spot about-spot-<?=$spot?>' aria-hidden='true' translate='no'>
+						<span class='about-spot-code'>
+							<span>\ Bengaluru</span>
+							<span><?=$words[0]?></span> <span><?=$words[1]?></span> <span><?=$words[2]?> /</span>
+						</span>
+						<svg viewBox='0 0 40 58' fill='#087b73' stroke='#fff9ed' stroke-width='2.5'>
+							<path d='M20 56C16 46 2 31 2 20a18 18 0 1 1 36 0c0 11-14 26-18 36Z'/>
+							<circle cx='20' cy='20' r='7' fill='#fff9ed'/>
+						</svg>
+					</div>
+				<?php } ?>
+			</div>
 			<figcaption>
 				<strong>&ldquo;Meet me at Lalbagh&rdquo; &mdash; but where exactly?</strong>
 				One address covers the whole garden. Share your city and three words to show exactly where you&rsquo;re waiting.
