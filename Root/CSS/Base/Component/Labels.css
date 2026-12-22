@@ -1,44 +1,153 @@
+#message.labels-gallery {
+	--label-ink: #173d49;
+	--label-muted: #486471;
+	--label-line: #d5e9ef;
+	--label-surface: #fcfeff;
+	--label-accent: #15566c;
+}
+
+#message.labels-gallery > :is(.labels-intro, .label-card) {
+	box-sizing: border-box;
+	margin-inline: auto;
+	max-width: 1060px;
+}
+
 #message .labels-intro {
-	margin-bottom: 24px;
+	margin-block: 0 clamp(20px, 4vw, 36px);
 }
 
 #message .label-card {
-	margin: 24px 0 36px;
-	padding: 18px;
-	border: 1px solid #d5e9ef;
-	border-radius: 12px;
-	background: #fcfeff;
+	margin-block: 0 clamp(20px, 4vw, 36px);
+	padding: clamp(14px, 3vw, 28px);
+	border: 1px solid var(--label-line);
+	border-radius: 16px;
+	background: var(--label-surface);
+	color: var(--label-ink);
+	text-align: left;
+	overflow-wrap: anywhere;
+	scroll-margin-top: 5rem;
 }
 
-#message .label-title {
-	margin: 0 0 14px;
-	font-size: 1.2rem;
+#message .label-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 16px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--label-line);
 }
 
-#message .label-title-name {
-	color: #666;
-	font-size: 0.9em;
-	font-weight: normal;
-	padding-left: 8px;
+#message .label-header h2 {
+	margin: 0;
+	color: inherit;
+	font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+	line-height: 1.2;
 }
 
-#message .label-image-wrap {
-	margin: 0 0 16px;
+#message .label-card a.content-link {
+	color: var(--label-accent);
+}
+
+#message .label-permalink,
+#message .label-previews figcaption {
+	font-size: .875rem;
+}
+
+#message .label-card-body {
+	display: grid;
+	gap: clamp(18px, 3vw, 32px);
+	grid-template-columns: minmax(0, 1fr);
+	padding-top: 18px;
+}
+
+#message .label-previews figure {
+	margin: 0;
+}
+
+#message .label-previews figure + figure {
+	margin-top: 14px;
+}
+
+#message .label-previews figcaption {
+	margin-top: 5px;
+	color: var(--label-muted);
 }
 
 #message .label-image {
-	width: 100%;
-	max-width: 700px;
-	border: 1px solid #d9e3e7;
-	border-radius: 10px;
 	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--label-line);
+	border-radius: 10px;
+	background: white;
 }
 
 #message .label-image-code {
-	max-width: 460px;
+	max-width: 320px;
 }
 
-#message .label-meta p {
-	margin: 8px 0;
-	line-height: 1.45;
+#message .label-information h3 {
+	margin: 0 0 8px;
+	color: inherit;
+	font-size: 1rem;
+}
+
+#message .label-meta {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: 6px 12px;
+	margin: 0 0 18px;
+	font-size: .875rem;
+}
+
+#message .label-meta dt,
+#message .label-urls dt {
+	color: var(--label-muted);
+}
+
+#message .label-information dd {
+	margin: 0;
+}
+
+#message .label-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	list-style: none;
+	margin: 0 0 12px;
+	padding: 0;
+}
+
+#message .label-links a {
+	display: inline-block;
+	padding-block: 5px;
+	font-size: .875rem;
+	font-weight: 600;
+}
+
+#message .label-urls {
+	border-top: 1px solid var(--label-line);
+	padding-top: 10px;
+	font-size: .875rem;
+}
+
+#message .label-urls summary {
+	cursor: pointer;
+	color: var(--label-accent);
+}
+
+#message .label-urls dl {
+	margin: 8px 0 0;
+}
+
+#message .label-urls dd + dt {
+	margin-top: 8px;
+}
+
+@media (min-width: 760px) {
+	#message .label-card-body {
+		grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+	}
 }
