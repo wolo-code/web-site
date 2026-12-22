@@ -1014,12 +1014,9 @@ html.dark-mode #message > .about-page {
 	background: #ffffff;
 }
 
-.about-media-frame .content-image-container {
-	margin: 0;
-}
-
 .about-media-frame img {
 	display: block;
+	height: auto;
 	width: 100%;
 }
 

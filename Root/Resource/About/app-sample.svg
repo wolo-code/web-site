@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 626" font-family="system-ui,sans-serif">
+  <title>Lalbagh Glass House in the Wolo Code app</title>
+  <defs>
+    <clipPath id="screen"><rect x="102" y="28" width="996" height="576" rx="38"/></clipPath>
+  </defs>
+  <g clip-path="url(#screen)">
+    <rect width="1200" height="626" fill="#eef1f2"/>
+    <path d="M260 0H1060L921 292L736 364L283 318Z" fill="#d5ebd0"/>
+    <path d="M846 90Q955 55 933 149T843 207Q766 203 780 146T846 90" fill="#b6deed"/>
+    <g fill="none" stroke="white">
+      <path stroke-width="24" d="M250 0L284 316L173 490M0 353L286 316L736 364L1200 164M1016 0L965 263L1100 396M0 194L265 155"/>
+      <path stroke-width="11" d="M418 0L446 160L600 218L746 176L841 0M446 160L284 316M746 176L736 364M600 218L573 352M746 176L952 253"/>
+    </g>
+    <path d="M290 315L446 160L600 218" stroke="#2983ac" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" fill="none" stroke-dasharray="4 22"/>
+    <circle cx="290" cy="315" r="31" fill="#2983ac" opacity=".18"/>
+    <circle cx="290" cy="315" r="15" fill="#2983ac" stroke="white" stroke-width="6"/>
+    <ellipse cx="600" cy="218" rx="34" ry="10" fill="#385a51" opacity=".2"/>
+    <path d="M600 218C589 192 541 157 541 116A59 59 0 1 1 659 116C659 157 611 192 600 218Z" fill="#2788a5" stroke="white" stroke-width="7"/>
+    <circle cx="600" cy="116" r="22" fill="white"/>
+    <text x="600" y="279" text-anchor="middle" fill="#305448" font-size="34" font-weight="600">Lalbagh Glass House</text>
+    <rect x="102" y="383" width="996" height="240" rx="40" fill="white"/>
+    <rect x="554" y="399" width="92" height="8" rx="4" fill="#d4dfe3"/>
+    <text x="161" y="477" font-size="37" fill="#536674">\ Bengaluru</text>
+    <text x="161" y="550" font-size="54" font-weight="600" fill="#16303b">leopard lotus guitar /</text>
+    <circle cx="971" cy="503" r="67" fill="#187e99"/>
+    <path d="M933 506L1011 463L972 544L964 513Z" fill="white"/>
+  </g>
+  <rect x="102" y="28" width="996" height="576" rx="38" fill="none" stroke="#cbdbe1" stroke-width="5"/>
+</svg>

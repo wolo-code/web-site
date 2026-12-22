@@ -178,7 +178,7 @@ $woloExamples = [
 			<section id='location_qr' class='about-section about-card pagebreak'>
 				<h2>Wolo Code Labels</h2>
 				<div class='about-media-frame'>
-					<?php $img_title='location_label'; $ext='svg'; $extern='true'; $alt='An example Wolo Code label next to the front door it identifies'; $center='true'; require('Fragment/Component_image.php') ?>
+					<img src='/labels/lalbagh.svg' width='1200' height='626' loading='lazy' alt='Lalbagh Glass House label with the Bengaluru code leopard lotus guitar inside four corner marks'>
 				</div>
 				<p>Print a label for your door or gate. Visitors can scan it with the app or type the code at wolo.codes.</p>
 				<div class='about-card-links'>
@@ -189,7 +189,7 @@ $woloExamples = [
 			<section id='location_app_intro' class='about-section about-card pagebreak'>
 				<h2>App</h2>
 				<div class='about-media-frame'>
-					<?php $img_title='location_demo_map'; $ext='svg'; $extern='true'; $alt='An example map showing a location and its Wolo Code'; $center='true'; require('Fragment/Component_image.php') ?>
+					<img src='/about/app-sample.svg' width='1200' height='626' loading='lazy' alt='Wolo Code app showing a route to Lalbagh Glass House and its three words'>
 				</div>
 				<p>Tap the map or enter a Wolo Code, DIGIPIN or Plus Code to find a spot and get directions.</p>
 				<div class='about-card-links'>
