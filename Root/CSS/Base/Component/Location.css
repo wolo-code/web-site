@@ -262,6 +262,29 @@ html.dark-mode #message > .about-page {
 	margin-bottom: 1rem;
 }
 
+#message .about-page .about-lede {
+	padding-inline-start: .86em;
+	text-align: start;
+}
+
+.about-quote {
+	display: inline-block;
+	vertical-align: top;
+	color: var(--about-accent);
+	font: bold 1.55em/.94 Georgia, serif;
+	height: .65em;
+	letter-spacing: 0;
+}
+
+.about-lede > .about-quote {
+	margin-inline-start: -.555em;
+	width: .555em;
+}
+
+.about-pillar-phrase {
+	white-space: nowrap;
+}
+
 #message .about-page .about-lede em {
 	color: var(--about-cta-bg);
 	font: italic 1.1em/1 Georgia, serif;
@@ -296,6 +319,11 @@ html.dark-mode #message > .about-page {
 
 #message .about-explorer > p {
 	margin: 0 0 .75em;
+}
+
+.about-explorer figcaption p {
+	text-align: center;
+	text-wrap: balance;
 }
 
 .about-scene {
@@ -1011,7 +1039,19 @@ html.dark-mode #message > .about-page {
 	padding: 10px;
 	border: 1px solid var(--about-border);
 	border-radius: 10px;
-	background: #ffffff;
+	background: var(--about-surface);
+	isolation: isolate;
+	color-scheme: light;
+}
+
+html.dark-mode .about-media-frame {
+	color-scheme: dark;
+}
+
+/* Keep the printable label intact and blend its paper into the preview. */
+html.dark-mode #location_qr .about-media-frame img {
+	filter: invert(1) hue-rotate(180deg) brightness(1.45);
+	mix-blend-mode: screen;
 }
 
 .about-media-frame img {

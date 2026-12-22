@@ -58,7 +58,7 @@ $woloExamples = [
 			</div>
 		</figure>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
-			<h2 id='about-intro-heading' class='about-lede'>&ldquo;Meet me at pillar <em>#11</em>&rdquo;</h2>
+			<h2 id='about-intro-heading' class='about-lede'><span class='about-quote'>&ldquo;</span>Meet&nbsp;me&nbsp;at <span class='about-pillar-phrase'>pillar <em>#11</em><span class='about-quote'>&rdquo;</span></span></h2>
 			<div class='about-intro-copy'>
 				<img class='about-airport' src='/about/airport.jpg' width='1080' height='810' loading='lazy'
 					alt='Travellers with luggage beside pillar 11 at the airport taxi drop-off'>
