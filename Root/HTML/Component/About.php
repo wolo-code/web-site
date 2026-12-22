@@ -58,7 +58,7 @@ $woloExamples = [
 			</div>
 		</figure>
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
-			<h2 id='about-intro-heading' class='about-lede'><span class='about-quote'>&ldquo;</span>Meet&nbsp;me&nbsp;at <span class='about-pillar-phrase'>pillar <em>#11</em><span class='about-quote'>&rdquo;</span></span></h2>
+			<h2 id='about-intro-heading' class='about-lede'><span>&ldquo;</span><span>Meet&nbsp;me&nbsp;at <span class='about-pillar-phrase'>pillar <em>#11</em>&rdquo;</span></span></h2>
 			<div class='about-intro-copy'>
 				<img class='about-airport' src='/about/airport.jpg' width='1080' height='810' loading='lazy'
 					alt='Travellers with luggage beside pillar 11 at the airport taxi drop-off'>
@@ -90,9 +90,9 @@ $woloExamples = [
 						<span>Lalbagh Glass House, Bengaluru</span>
 						<span class='about-prompt' hidden>Tap another pillar</span>
 					</div>
-					<p>Share the city and those words. Your friend can open the same spot on the map.</p>
 				</figcaption>
 			</figure>
+			<p class='about-sharing'>Share the city and those words. Your friend can open the same spot on the map.</p>
 		</section>
 
 		<section id='how_wolo_works' class='about-section about-how' aria-labelledby='about-how-heading'>
@@ -112,7 +112,7 @@ $woloExamples = [
 				</li>
 				<li class='about-step'>
 					<h3>Open and walk right there</h3>
-					<p>Your guest enters the code or opens the link. Wolo works backwards from the words to drop a pin at the same spot. Tap <strong>Navigate</strong> for directions.</p>
+					<p>Your guest can open the link, enter the code or scan a Wolo Code label in the app. Once the pin appears, tap <strong>Navigate</strong> for directions</p>
 				</li>
 			</ol>
 		</section>

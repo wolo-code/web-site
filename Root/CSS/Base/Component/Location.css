@@ -263,22 +263,9 @@ html.dark-mode #message > .about-page {
 }
 
 #message .about-page .about-lede {
-	padding-inline-start: .86em;
+	display: flex;
+	gap: .06em;
 	text-align: start;
-}
-
-.about-quote {
-	display: inline-block;
-	vertical-align: top;
-	color: var(--about-accent);
-	font: bold 1.55em/.94 Georgia, serif;
-	height: .65em;
-	letter-spacing: 0;
-}
-
-.about-lede > .about-quote {
-	margin-inline-start: -.555em;
-	width: .555em;
 }
 
 .about-pillar-phrase {
@@ -321,7 +308,8 @@ html.dark-mode #message > .about-page {
 	margin: 0 0 .75em;
 }
 
-.about-explorer figcaption p {
+.about-sharing {
+	grid-column: 1 / -1;
 	text-align: center;
 	text-wrap: balance;
 }
