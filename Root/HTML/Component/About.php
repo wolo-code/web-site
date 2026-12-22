@@ -39,7 +39,7 @@ $woloExamples = [
 							<span><span class="about-spot-slash">\</span> Bengaluru</span>
 							<span><?=$words[0]?></span> <span><?=$words[1]?></span> <span><?=$words[2]?> /</span>
 						</span>
-						<svg viewBox='0 0 40 58' fill='#087b73' stroke='#fff9ed' stroke-width='2.5'>
+						<svg viewBox='0 0 40 58' fill='#087b73' stroke='#fff9ed' stroke-width='1.5'>
 							<path d='M20 56C16 46 2 31 2 20a18 18 0 1 1 36 0c0 11-14 26-18 36Z'/>
 							<circle cx='20' cy='20' r='7' fill='#fff9ed'/>
 						</svg>
@@ -165,25 +165,23 @@ $woloExamples = [
 						<h3><?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?></h3>
 						<span><?= htmlspecialchars($example['place'], ENT_QUOTES, 'UTF-8') ?></span>
 					</div>
-					<div class='about-example-actions'>
-						<button type='button' class='about-copy-btn' data-copy='<?= htmlspecialchars($copyValue, ENT_QUOTES, 'UTF-8') ?>' aria-label='Copy Wolo Code for <?= htmlspecialchars(strip_tags($example['title']), ENT_QUOTES, 'UTF-8') ?>'>
-							<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
-								<rect x='9' y='9' width='13' height='13' rx='2'/>
-								<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/>
-							</svg>
-							<svg class='about-copied' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M4 12l5 5L20 6'/></svg>
-						</button>
-						<a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.' aria-label='Open <?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?> on map'>
-							<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-								<path d='M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'/>
-							</svg>
-						</a>
-					</div>
+					<a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.' aria-label='Open <?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?> on map'>
+						<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+							<path d='M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'/>
+						</svg>
+					</a>
 					<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
 						<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
 						<span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
 						<span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
 					</code>
+					<button type='button' class='about-copy-btn' data-copy='<?= htmlspecialchars($copyValue, ENT_QUOTES, 'UTF-8') ?>' aria-label='Copy Wolo Code for <?= htmlspecialchars(strip_tags($example['title']), ENT_QUOTES, 'UTF-8') ?>'>
+						<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
+							<rect x='9' y='9' width='13' height='13' rx='2'/>
+							<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/>
+						</svg>
+						<svg class='about-copied' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M4 12l5 5L20 6'/></svg>
+					</button>
 				</article>
 				<?php endforeach; ?>
 			</div>

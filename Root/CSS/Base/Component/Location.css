@@ -250,6 +250,37 @@ html.dark-mode #message > .about-page {
 	}
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.about-garden-pause {
+		opacity: 0;
+		transition: opacity .35s;
+		animation: garden-hint 2s;
+	}
+
+	.about-garden:hover .about-garden-pause {
+		animation: none;
+		opacity: .55;
+	}
+
+	/* Extend the hover area around the visible circle. */
+	.about-garden-pause::after {
+		content: "";
+		position: absolute;
+		inset: -28px;
+	}
+
+	.about-garden .about-garden-pause:is(:hover, :focus-visible) {
+		animation: none;
+		opacity: 1;
+		transition-duration: .15s;
+	}
+}
+
+@keyframes garden-hint {
+	0%, 65% { opacity: 1; }
+	100% { opacity: 0; }
+}
+
 @keyframes garden-breathe {
 	50% { transform: scale(1.065); }
 }
@@ -726,8 +757,8 @@ html.dark-mode #message > .about-page {
 	display: none;
 }
 
-@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
-	.about-example-card:not(:hover, :focus-within) .about-example-actions {
+@media (hover: hover) and (pointer: fine) {
+	.about-example-card:not(:hover, :focus-within) .about-copy-btn:not([data-copied='true']) {
 		opacity: 0;
 	}
 }
@@ -1115,7 +1146,7 @@ html.dark-mode #message > .about-page {
 
 .about-example-card {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto minmax(15rem, .95fr);
+	grid-template-columns: minmax(0, 1fr) auto minmax(15rem, .95fr) auto;
 	gap: 12px 24px;
 	align-items: center;
 	padding: 18px 0;
@@ -1136,14 +1167,6 @@ html.dark-mode #message > .about-page {
 
 #message .about-page .about-wcode-lockup-compact {
 	font-size: .95rem;
-}
-
-.about-example-actions {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 8px;
 }
 
 #message .about-example-open {
@@ -1187,7 +1210,7 @@ html.dark-mode .about-media-frame {
 	color-scheme: dark;
 }
 
-#location_qr .about-media-frame {
+html:not(.dark-mode) #location_qr .about-media-frame {
 	background: white;
 	color-scheme: light;
 }
@@ -1325,7 +1348,7 @@ html.dark-mode #message .about-page .about-data-use {
 	}
 
 	.about-example-card .about-wcode-lockup {
-		grid-column: 1 / -1;
+		grid-column: 1;
 	}
 }
 
