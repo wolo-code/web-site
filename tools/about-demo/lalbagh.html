@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+* {box-sizing:border-box}
+body {margin:0;overflow:hidden;text-align:center;color:white;background:#f4fafb;font:750 98px/1.08 system-ui;letter-spacing:-3px}
+img,main,footer,header {position:absolute;inset:0}
+img {left:-1380px;width:3840px;height:1920px;will-change:transform}
+main {background:linear-gradient(#031e2be6,#032632a3 22%,transparent 41%,transparent 59%,#032632b5 76%,#021e2bf2)}
+header {top:82px;height:90px}
+header svg {width:380px;height:90px}
+strong {display:block;font-size:132px;color:#aaf4f6}
+p {position:absolute;width:100%;margin:0;top:248px}
+#question {top:1310px}
+footer {display:none;color:#146f88;background:radial-gradient(circle at 100% 8%,#e5f3f7 0 360px,transparent 362px),
+ radial-gradient(circle at 0 76%,#e5f3f7 0 390px,transparent 392px),#f4fafb}
+footer p {top:462px}
+footer svg {margin-top:755px}
+#spot {top:1210px;font-size:100px}
+small {position:absolute;top:1580px;left:10%;width:80%;padding:25px 0;background:#187d96;border-radius:80px;color:white;font:600 48px system-ui;letter-spacing:-1px}
+</style>
+<img src="lalbagh-gates.jpg" alt="">
+<main>
+  <p>“Meet me at<strong>Lalbagh.”</strong></p>
+  <p id="question">But where<strong>exactly?</strong></p>
+</main>
+<footer>
+  <p>Three words</p>
+  <svg width="290" height="360" viewBox="0 0 290 360">
+    <path fill="#268eaa" d="M145 352C118 318 8 225 8 147a137 137 0 1 1 274 0c0 78-110 171-137 205"/>
+    <circle cx="145" cy="147" r="60" fill="#f4fafb"/>
+  </svg>
+  <p id="spot">Your exact spot</p>
+  <small>Scan or enter at wolo.codes</small>
+</footer>
+<header><!--logo--></header>
+<script>
+function draw([shot, n]) {
+  const ease = t => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, t)))) / 2;
+  const show = (selector, start) => {
+    const el = document.querySelector(selector);
+    const f = ease((n - start) / 12);
+    el.style.opacity = f;
+    el.style.transform = 'translateY(' + 32 * (1 - f) + 'px)';
+  };
+  if (shot === 'intro') {
+    // Begin at the southern gate and move toward the Glass House pin.
+    const t = ease(n / 135);
+    document.images[0].style.transform = 'translate(' + (-45 - 177*t) + 'px,' +
+      (-360 + 420*t) + 'px) scale(' + (1.40 - .32*t) + ')';
+    show('main p', 6);
+    show('#question', 51);
+  } else {
+    document.querySelector('footer').style.display = 'block';
+    document.querySelector('header').style.top = '220px';
+    show('footer p', 0);
+    show('footer svg', 9);
+    show('#spot', 21);
+    show('small', 31);
+  }
+}
+</script>

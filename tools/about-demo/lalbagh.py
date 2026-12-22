@@ -1,4 +1,4 @@
-"""Replace the 136-frame logo intro in the narrated master, keeping its audio and walkthrough."""
+"""Render the Lalbagh opening and closing card around the narrated walkthrough."""
 import os
 import subprocess
 import sys
@@ -23,49 +23,36 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     work = Path(tmp)
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={'width': 1080, 'height': 1920})
-    # Match the airport shot's brand placement and keep all four gates visible.
     logo = (media.parent / 'logo_full.svg').read_text().replace('-55 -18 228 100', '-165 -18 430 100')
-    (work / 'scene.html').write_text(f'''<!doctype html><meta charset="utf-8">
-<style>
-body {{margin:0;background:#f6fafc;color:#16303b;text-align:center;font:700 88px/1.15 system-ui}}
-svg {{display:block;width:344px;height:80px;margin:72px auto 95px}}
-strong {{color:#097a8d}}
-figure {{position:relative;margin:94px 0 96px}}
-img {{display:block;width:100%}}
-i {{position:absolute;width:98px;height:98px;border:6px solid white;border-radius:50%;
-    box-shadow:0 0 0 5px #097a8d,0 4px 20px #16303baa;transform:translate(-50%,-50%)}}
-</style>
-{logo}
-“Meet me at<br><strong>Lalbagh.”</strong>
-<figure><img src="{(media / 'lalbagh-gates.jpg').as_uri()}">
-<i style="left:21%;top:44%"></i><i style="left:51%;top:17%"></i>
-<i style="left:79%;top:44%"></i><i style="left:51%;top:82%"></i></figure>
-<div>But where<br><strong>exactly?</strong></div>
-''', encoding='utf-8')
+    scene = (Path(__file__).with_name('lalbagh.html')).read_text()
+    scene = scene.replace('<!--logo-->', logo).replace('lalbagh-gates.jpg', (media / 'lalbagh-gates.jpg').as_uri())
+    (work / 'scene.html').write_text(scene, encoding='utf-8')
     page.goto((work / 'scene.html').as_uri())
     page.evaluate('document.images[0].decode()')
-    # Hold the invitation, then highlight the gates and reveal the question.
-    for frame in range(54):
-        page.evaluate('''n => {
-            const ramp = x => Math.min(1, Math.max(0, x / 10));
-            document.querySelectorAll('i').forEach((ring, j) => {
-                ring.style.opacity = ramp(n - 14 - j * 7);
-            });
-            document.querySelector('div').style.opacity = ramp(n - 43);
-        }''', frame)
-        page.screenshot(path=str(work / f'{frame:04}.png'))
+    # The first and last shots meet forced keyframes at 4.533 and 40.833 s.
+    for shot, count in [('intro', 136), ('end', 74)]:
+        for frame in range(count):
+            page.evaluate('draw', [shot, frame])
+            page.screenshot(path=str(work / f'{shot}-{frame:04}.jpg'), quality=98)
+            if shot == 'intro' and frame == 105:
+                page.screenshot(path=str(work / 'cover.png'))
+        encode('-framerate', '30', '-i', work / f'{shot}-%04d.jpg', '-vf',
+               'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1',
+               '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-g', '60',
+               '-color_range', 'tv', '-chroma_sample_location', 'left', '-colorspace', 'bt709', '-color_trc', 'iec61966-2-1', '-color_primaries', 'bt709',
+               work / f'{shot}.mp4')
     browser.close()
-    cover = work / '0053.png'
-    encode('-framerate', '30', '-i', work / '%04d.png', '-vf',
-           'tpad=stop_mode=clone:stop=82,scale=out_color_matrix=bt709,format=yuv420p,setsar=1',
-           '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-g', '60',
-           '-colorspace', 'bt709', '-color_trc', 'iec61966-2-1', '-color_primaries', 'bt709',
-           work / 'intro.mp4')
-    # Frame 136 is a forced keyframe in narrate.py. Copy from there without re-encoding.
-    encode('-ss', '4.533334', '-i', master, '-map', '0:v:0', '-c', 'copy', work / 'body.mp4')
-    (work / 'list.txt').write_text('file intro.mp4\nfile body.mp4\n')
+    cover = work / 'cover.png'
+    encode('-ss', '4.533334', '-i', master, '-map', '0:v:0', '-frames:v', '1089',
+           '-c', 'copy', work / 'body.mp4')
+    (work / 'list.txt').write_text('file intro.mp4\nfile body.mp4\nfile end.mp4\n')
+    # Reuse "spot" from "See the exact spot" in the same narrator's voice.
     encode('-f', 'concat', '-i', work / 'list.txt', '-i', master, '-i', cover,
-           '-map', '0:v:0', '-map', '1:a:0', '-map', '2:v:0', '-c', 'copy',
-           '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', work / 'film.mp4')
+           '-filter_complex',
+           '[1:a]atrim=end=42.910[phrase];'
+           '[1:a]atrim=start=29.640:end=30.220,asetpts=PTS-STARTPTS,atempo=1.21[spot];'
+           '[phrase][spot]acrossfade=d=0.018,afade=t=out:st=43.245:d=0.085,apad,atrim=end=43.333[a]',
+           '-map', '0:v:0', '-map', '[a]', '-map', '2:v:0', '-c:v', 'copy', '-c:a', 'aac',
+           '-b:a', '224k', '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', work / 'film.mp4')
     output.write_bytes((work / 'film.mp4').read_bytes())
     poster.write_bytes(cover.read_bytes())
