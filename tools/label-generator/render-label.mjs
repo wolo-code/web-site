@@ -92,7 +92,7 @@ export function renderMinimalistSvg(label) {
   const titlePath = layout.hasTitle ? textPath(label.title, layout.textCenter, layout.titleBaseline, 44, 0.2) : "";
   const sectionPath = layout.hasSection ? textPath(layout.sectionText, layout.textCenter, layout.sectionBaseline, 30, 0.4) : "";
   const cityPath = layout.hasCity ? textPath(layout.cityText, layout.textLeft, layout.cityBaseline, 34, 0.6, "start") : "";
-  const heroOne = textPath(layout.hero.lines[0], layout.textCenter, layout.heroOneBaseline, layout.hero.size, layout.hero.letterSpacing);
+  const heroOne = textPath(layout.hero.lines[0], layout.textLeft, layout.heroOneBaseline, layout.hero.size, layout.hero.letterSpacing, "start");
   const heroTwo = layout.hero.lines.length > 1 ? textPath(layout.hero.lines[1], layout.textCenter, layout.heroTwoBaseline, layout.hero.size, layout.hero.letterSpacing) : "";
   const leftSlash = layout.hasCity ? textPath("\\", layout.citySlashX, layout.cityBaseline, 30, 0, "start") : "";
   const rightSlash = textPath("/", layout.heroSlashX, layout.hero.lines.length === 1 ? layout.heroOneBaseline : layout.heroTwoBaseline, 30, 0, "start");

@@ -1,0 +1,101 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+* {box-sizing:border-box}
+body {margin:0;overflow:hidden;text-align:center;color:white;background:#f4fafb;font:750 98px/1.08 system-ui;letter-spacing:-3px}
+#garden,main,footer,header {position:absolute;inset:0}
+#garden {left:-1380px;width:3840px;height:1920px;will-change:transform}
+#garden img {width:100%;height:100%}
+/* Hide the printed pin with adjacent foliage so the moving tip stays on the path. */
+#garden::after {content:"";position:absolute;inset:0;background:url("lalbagh-gates.jpg") center / cover;
+ transform:translateX(-5%);mask-image:radial-gradient(ellipse 3.3% 9% at 64.3% 41.5%,black 78%,transparent)}
+#pin {position:absolute;z-index:1;left:59.3%;bottom:52%;width:4%;transform-origin:50% 100%;
+ filter:drop-shadow(0 4px 6px #142f3670)}
+main {background:linear-gradient(#031e2be6,#032632a3 22%,transparent 41%,transparent 59%,#032632b5 76%,#021e2bf2)}
+header {top:82px;height:90px}
+header svg {width:380px;height:90px}
+strong {display:block;font-size:132px;color:#aaf4f6}
+p {position:absolute;width:100%;margin:0;top:248px}
+#scale {top:1230px;font-size:82px}
+#question {top:1550px}
+#question strong {font-size:114px}
+footer {display:none;color:#146f88;background:radial-gradient(circle at 100% 8%,#e5f3f7 0 360px,transparent 362px),
+ radial-gradient(circle at 0 76%,#e5f3f7 0 390px,transparent 392px),#f4fafb}
+footer p {top:462px}
+footer svg {margin-top:755px}
+#spot {top:1210px;font-size:100px}
+small {position:absolute;top:1580px;left:10%;width:80%;padding:25px 0;background:#187d96;border-radius:80px;color:white;font:600 48px system-ui;letter-spacing:-1px}
+#airport {position:absolute;inset:0;opacity:0;background:url(airport.png) center/cover}
+#terminal {position:absolute;top:468px;width:100%;height:820px;overflow:hidden}
+#terminal img {position:absolute;left:0;top:-468px;width:100%;transform-origin:50% 45%}
+#bridge {position:absolute;inset:180px 0 1460px;background:#f4fafb;color:#16303b;
+ display:grid;place-content:center;font-size:94px}
+#answer {position:absolute;top:1380px;width:100%;color:#16303b;font-size:78px}
+#answer strong {color:#097a8d;font-size:96px}
+</style>
+<div id="garden">
+  <img src="lalbagh-gates.jpg" alt="">
+  <svg id="pin" viewBox="0 0 40 58" fill="#087b73" stroke="#fff9ed" stroke-width="2.5">
+    <path d="M20 56C16 46 2 31 2 20a18 18 0 1 1 36 0c0 11-14 26-18 36Z"/>
+    <circle cx="20" cy="20" r="7" fill="#fff9ed"/>
+  </svg>
+</div>
+<main>
+  <p>“Meet me at<strong>Lalbagh”</strong></p>
+  <p id="scale">One address.<br>Hundreds of<br>meeting spots</p>
+  <p id="question"><strong>Where exactly?</strong></p>
+</main>
+<footer>
+  <p>Three words</p>
+  <svg width="290" height="360" viewBox="0 0 290 360">
+    <path fill="#268eaa" d="M145 352C118 318 8 225 8 147a137 137 0 1 1 274 0c0 78-110 171-137 205"/>
+    <circle cx="145" cy="147" r="60" fill="#f4fafb"/>
+  </svg>
+  <p id="spot">Your exact spot</p>
+  <small>Scan or enter at wolo.codes</small>
+</footer>
+<header><!--logo--></header>
+<div id="airport">
+  <div id="terminal"><img src="airport.png" alt=""></div>
+  <div id="bridge"><span>At the airport</span></div>
+  <div id="answer">A pillar number tells you<strong>exactly where</strong></div>
+</div>
+<script>
+function draw([shot, n]) {
+  const ease = t => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, t)))) / 2;
+  const show = (selector, start) => {
+    const el = document.querySelector(selector);
+    const f = ease((n - start) / 12);
+    el.style.opacity = f;
+    el.style.transform = 'translateY(' + 32 * (1 - f) + 'px)';
+  };
+  if (shot === 'intro') {
+    // Start wide, then center the Glass House pin and hold it for the question.
+    const t = ease((n - 9) / 150);
+    const breath = 1 + .065 * (1 - Math.cos(2 * Math.PI * n / 108)) / 2;
+    document.querySelector('#pin').style.transform = 'translateX(-50%) scale(' + breath + ')';
+    document.querySelector('#garden').style.transform = 'translate(' + (-20 - 623*t) + 'px,' +
+      (150*t) + 'px) scale(' + (1 + .80*t) + ')';
+    show('main p', 6);
+    show('#scale', 53);
+    show('#question', 134);
+    document.querySelector('#airport').style.opacity = ease((n-170)/23);
+    document.querySelector('#terminal img').style.transform =
+      'scale(' + (1 + .18*(1-ease((n-174)/105))) + ')';
+    show('#answer', 201);
+    // Keep only one heading readable at a time during each dissolve.
+    document.querySelector('main').style.opacity = 1-ease((n-166)/13);
+    document.querySelector('#bridge span').style.opacity = ease((n-181)/12)*(1-ease((n-261)/12));
+    const dissolve = 1-ease((n-273)/12);
+    document.querySelector('#bridge').style.opacity = dissolve;
+    document.querySelector('#answer').style.opacity *= dissolve;
+  } else {
+    document.querySelector('footer').style.display = 'block';
+    document.querySelector('header').style.top = '220px';
+    show('footer p', 0);
+    show('footer svg', 9);
+    show('#spot', 21);
+    show('small', 31);
+  }
+}
+</script>

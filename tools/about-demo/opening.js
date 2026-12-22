@@ -19,7 +19,7 @@ function pillar(x, height, selected, number, glow) {
 			+ T(0, y+111, number, {size: 74, fill: 'white', weight: 700, anchor: 'middle'}) : ''));
 }
 
-function opening(t, garden, poster) {
+function opening(t, garden, airport, poster) {
 	const fade = (start, end) => seg(t, start, start+.25) * (1-seg(t, end-.25, end));
 	const title = (a, b, opacity) => G(540, 283+30*(1-opacity), 1, opacity,
 		T(0, 0, a, {size: a.length > 24 ? 76 : 83, weight: 700, anchor: 'middle', fill: DARK}) +
@@ -55,15 +55,19 @@ function opening(t, garden, poster) {
 	const expand = poster ? 0 : eio(seg(t,4.93,5.73));
 	const offset = 420 * expand;
 	art += `<image href="${garden}" x="0" y="468" width="1080" height="${820 + 632 * expand}" preserveAspectRatio="xMidYMid slice"/>`;
-	const lift = (offset) => 1-seg(t,5.08,5.43) + eo(seg(t,5.43+offset,5.80+offset));
+	if (!poster && t < 5.23) {
+		art += `<image href="${airport}" x="0" y="468" width="1080" height="${820 + 632 * expand}" opacity="${1-seg(t,4.93,5.23)}" preserveAspectRatio="xMidYMid slice"/>`;
+	}
+	const lift = (offset) => eo(seg(t,5.43+offset,5.80+offset));
 	const pick = eo(seg(t,.55,.95));
-	const pinDrop = eo(seg(t,11.75,12.20));
+	const marker = eo(seg(t,11.75,12.25));
+	const spacing = 341;
 	const shrink = 1-seg(t,11.6,11.95);
 	for (let i=0; i<3; i++) {
 		const highlight = i===1 && pick>0;
 		const height = (192 + (highlight ? 74 * pick : 0)) * lift(i*.07) * shrink;
-		art += G(0,offset,1,1,pillar(227+313*i, height*(1+.54*expand), highlight,
-			t<5.23 ? String(10+i) : '', .16*(1-Math.cos(t*2*Math.PI/3.4))));
+		art += G(0,offset,1,1,pillar(540+spacing*(i-1), height*(1+.54*expand), highlight,
+			'', .16*(1-Math.cos(t*2*Math.PI/3.4))));
 	}
 	const measure = fade(5.55,8.26);
 	if (!poster && measure > 0) {
@@ -71,13 +75,25 @@ function opening(t, garden, poster) {
 			line(16,'1 m',48,'#8d3019',0)
 			+ '<path d="M-115 -13v26m0-13h60m170-13v26m0-13h-60" fill="none" stroke="#8d3019" stroke-width="5"/>');
 	}
-	if (t>11.75) art += pin(540,1174+offset-(1-pinDrop)*440,2.2,pinDrop);
+	if (marker) {
+		// Lift the marker's eye four fifths of the way from the ground to the plaque.
+		const ground = 1174 + offset;
+		const rise = (ground - 1176) * .8 - 70 * 1.6;
+		art += G(540,ground,1,marker,`
+			<ellipse rx="28" ry="10" fill="#16313b" opacity=".2"/>
+			<circle r="10" fill="#006976" stroke="white" stroke-width="4"/>
+			<path d="M0 -18V${-rise*marker}" stroke="#124451" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
+			<g transform="translate(0 ${-rise*marker}) scale(1.6)">
+				<path d="M0 0C-10 -24 -36 -42 -36 -70A36 36 0 1 1 36 -70C36 -42 10 -24 0 0Z" fill="${BLUE}" stroke="white" stroke-width="4"/>
+				<circle cy="-70" r="14" fill="white"/>
+			</g>`);
+	}
 	if (poster) {
 		art += line(1440, 'Bengaluru', 73, '#097a8d') + line(1552, 'leopard lotus guitar', 90)
 			+ line(1760, 'Lalbagh Glass House', 54);
 	} else {
-		art += G(0,0,1,fade(1.8,5.23),line(1480, 'Would you say “one-one”?', 73)
-			+ G(0,0,1,seg(t,3.55,3.82),line(1620, 'You’d say “eleven”', 97, '#097a8d')));
+		art += G(0,0,1,fade(1.8,5.23),line(1480, '“one-one”', 97)
+			+ G(0,0,1,seg(t,3.55,3.82),line(1620, 'or “eleven”', 97, '#097a8d')));
 		// Match the explorer's three dictionary indices and their word order.
 		const address = seg(t,11.65,12.05);
 		const serial = seg(t,5.53,5.8) * (1-address);
@@ -85,6 +101,12 @@ function opening(t, garden, poster) {
 		const words = ['leopard', 'lotus', 'guitar'];
 		const reveal = i => seg(t,8.58+i*.62,8.86+i*.62);
 		if (serial) {
+			for (const side of [-1, 1]) {
+				art += G(540+spacing*side,1128+offset+57,1,serial*(1-seg(t,8.32,8.62)),
+					'<g stroke="#fff7e8" stroke-width="4" paint-order="stroke">'
+					+ T(0,0,`474,499,${387+side}`,{size:34,weight:500,fill:DARK,anchor:'middle'})
+					+ '</g>');
+			}
 			art += G(540,1174+offset+32,1,serial,
 				'<g stroke="#e2ffff" stroke-width="3" paint-order="stroke">'
 				+ groups.map((n,i) => line(11,n+(i<2?',':''),47,
@@ -97,10 +119,10 @@ function opening(t, garden, poster) {
 			art += G(540,top,1,seg(t,8.26,8.46),
 				`<path d="M-412 0H412q28 0 28 28V${edge-28}q0 28-28 28H25l-25 30-25-30H-412q-28 0-28-28V28q0-28 28-28Z"
 					fill="#123742" stroke="white" stroke-width="5" stroke-linejoin="round"/>`
-				+ G(0,0,1,address,line(84,'Bengaluru',74,'#91e7ef',0))
-				+ G(0,94*address,1,1,line(87,OPEN_SLASH,74,'white',-392)
+				+ G(0,0,1,address,T(-346,84,'Bengaluru',{size:74,weight:650,fill:'#91e7ef'}))
+				+ G(0,94*address,1,1,line(87-97*address,OPEN_SLASH,74,'white',-392)
 					+ words.map((word,i) => G(0,0,1,reveal(i),
-						line(87,word,78,'white',[-229,27,247][i]))).join('')
+						T([-346,-48,153][i],87,word,{size:78,weight:650,fill:'white'}))).join('')
 					+ line(87,CLOSE_SLASH,74,'white',392)));
 		}
 	}

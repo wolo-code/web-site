@@ -17,7 +17,7 @@
 - Vertical order: top rule -> logo -> optional title -> optional section (sub-location) -> bracket frame content -> address lines -> scan bar.
 - Inside bracket frame: the three-word code is vertically centered within the frame (with trailing `/`), and the city/territory prefix line (`\` prefix, 80% black `#333333`) sits above the code words, matching the style used in the label modal.
 - Optional title appears above optional section; when absent, the stack collapses upward without a blank gap.
-- City line (`city`) is left-aligned above the bracketed words.
+- The city and first word share a left edge. The opening backslash sits to the left of the city.
 - Three code words are the largest text and black, derived from the code string (last three dot-separated words).
 - Region and address use the same type family as the code text.
 - Faint slash-style marks are rendered immediately before city prefix (`\`) and after the code words (`/`).

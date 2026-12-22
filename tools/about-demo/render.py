@@ -4,6 +4,7 @@ python3 render.py /path/to/shorts
 Requires Python Playwright with Chromium and ffmpeg on PATH (or FFMPEG_PATH).
 """
 import os
+from navigation import render_navigation
 import subprocess
 import sys
 from pathlib import Path
@@ -24,29 +25,53 @@ with TemporaryDirectory() as work, sync_playwright() as pw:
     page.goto((shorts / 'src/index.html').as_uri())
     page.evaluate('window.ready')
     page.add_script_tag(path=str(here / 'opening.js'))
-    page.evaluate('''async url => {
-        const img = new Image();
-        img.src = url;
-        await img.decode();
+    page.evaluate('''async ([url, airport]) => {
+        for (const src of [url, airport]) {
+            const img = new Image();
+            img.src = src;
+            await img.decode();
+        }
         // Keep the full reference visible during the caller's spoken shorthand.
         const reply = replyBubble;
         replyBubble = t => reply(t).replace(codeWords(305,145,62,true),
             codeCity(48,105,53) + codeWords(305,181,62));
         window.draw = frame => {
-            if (frame < 456) opening(frame < 0 ? 7.5 : frame/30, url, frame < 0);
+            if (frame < 456) opening(frame < 0 ? 7.5 : frame/30, url, airport, frame < 0);
             else render((frame-414)/30);
         };
-    }''', garden)
+    }''', [garden, (here / 'airport.jpg').as_uri()])
     page.evaluate('draw(-1)')
-    page.screenshot(path=str(poster))
     if len(sys.argv) == 3:
         frames = Path(sys.argv[2])
         frames.mkdir(parents=True, exist_ok=True)
+        # Fit the existing CODE paths beneath the smoke-rendered Wolo lettering.
+        code = (media.parent / 'logo_code.svg').read_text()
+        page.evaluate("""svg => {
+            const stage = document.querySelector('#s');
+            stage.innerHTML = svg;
+            const mark = stage.querySelector('g');
+            const box = mark.getBBox();
+            stage.replaceChildren(mark);
+            stage.setAttribute('viewBox', [box.x-1, box.y-1, box.width+2, box.height+2].join(' '));
+            stage.setAttribute('width', 360);
+            stage.setAttribute('height', 112);
+            document.body.style.background = document.documentElement.style.background = 'transparent';
+        }""", code.replace('#69b7cf', '#22839d'))
+        page.locator('#s').screenshot(path=str(frames / 'code.png'), omit_background=True)
+        page.evaluate("""() => {
+            const stage = document.querySelector('#s');
+            stage.setAttribute('viewBox', '0 0 1080 1920');
+            stage.setAttribute('width', 1080);
+            stage.setAttribute('height', 1920);
+        }""")
         for frame in range(456):
             page.evaluate('draw', frame)
             page.screenshot(path=str(frames / f'{frame:04}.png'))
+        # Replace the navigation shot without moving the arrival or soundtrack.
+        render_navigation(page, shorts, frames, range(405, 675))
         browser.close()
         sys.exit(0)
+    page.screenshot(path=str(poster))
     # Render just the new opening and revised conversation. The remaining frames
     # are unchanged in the source reel, including the globe and arrival sequence.
     for frame in range(576):

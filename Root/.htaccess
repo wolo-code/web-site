@@ -39,7 +39,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(.+)\.ico$ Resource/$1.ico [END]
 
 RewriteCond %{DOCUMENT_ROOT}/Resource/About/$1 -f
-RewriteRule ^about/(wolo-core\.(?:mp4|vtt)|wolo-core-poster\.png)$ Resource/About/$1 [END]
+RewriteRule ^about/(wolo-core\.(?:mp4|vtt)|wolo-core-poster\.png|airport\.jpg|lalbagh-(?:garden|gates)\.jpg)$ Resource/About/$1 [END]
 
 RewriteCond %{DOCUMENT_ROOT}/Resource/$1/index.jpg -f
 RewriteRule ^(.*?)\.jpg$ Resource/$1/index.jpg [END]
@@ -69,6 +69,9 @@ RewriteRule ^(.+)$ File/$1 [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/Site%{REQUEST_URI} -f
 RewriteRule ^(.+)$ Site/$1 [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^about/[^/]+\.jpg$ - [R=404,L]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(.*?)\.json$ Framework/HTML/Component.php [L]
