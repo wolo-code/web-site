@@ -60,12 +60,13 @@ function opening(t, garden, airport, poster) {
 	}
 	const lift = (offset) => eo(seg(t,5.43+offset,5.80+offset));
 	const pick = eo(seg(t,.55,.95));
-	const pinDrop = eo(seg(t,11.75,12.20));
+	const marker = eo(seg(t,11.75,12.25));
+	const spacing = 341;
 	const shrink = 1-seg(t,11.6,11.95);
 	for (let i=0; i<3; i++) {
 		const highlight = i===1 && pick>0;
 		const height = (192 + (highlight ? 74 * pick : 0)) * lift(i*.07) * shrink;
-		art += G(0,offset,1,1,pillar(227+313*i, height*(1+.54*expand), highlight,
+		art += G(0,offset,1,1,pillar(540+spacing*(i-1), height*(1+.54*expand), highlight,
 			'', .16*(1-Math.cos(t*2*Math.PI/3.4))));
 	}
 	const measure = fade(5.55,8.26);
@@ -74,13 +75,25 @@ function opening(t, garden, airport, poster) {
 			line(16,'1 m',48,'#8d3019',0)
 			+ '<path d="M-115 -13v26m0-13h60m170-13v26m0-13h-60" fill="none" stroke="#8d3019" stroke-width="5"/>');
 	}
-	if (t>11.75) art += pin(540,1174+offset-(1-pinDrop)*440,2.2,pinDrop);
+	if (marker) {
+		// Lift the marker's eye four fifths of the way from the ground to the plaque.
+		const ground = 1174 + offset;
+		const rise = (ground - 1176) * .8 - 70 * 1.6;
+		art += G(540,ground,1,marker,`
+			<ellipse rx="28" ry="10" fill="#16313b" opacity=".2"/>
+			<circle r="10" fill="#006976" stroke="white" stroke-width="4"/>
+			<path d="M0 -18V${-rise*marker}" stroke="#124451" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
+			<g transform="translate(0 ${-rise*marker}) scale(1.6)">
+				<path d="M0 0C-10 -24 -36 -42 -36 -70A36 36 0 1 1 36 -70C36 -42 10 -24 0 0Z" fill="${BLUE}" stroke="white" stroke-width="4"/>
+				<circle cy="-70" r="14" fill="white"/>
+			</g>`);
+	}
 	if (poster) {
 		art += line(1440, 'Bengaluru', 73, '#097a8d') + line(1552, 'leopard lotus guitar', 90)
 			+ line(1760, 'Lalbagh Glass House', 54);
 	} else {
 		art += G(0,0,1,fade(1.8,5.23),line(1480, '“one-one”', 97)
-			+ G(0,0,1,seg(t,3.55,3.82),line(1620, 'Or “eleven”', 97, '#097a8d')));
+			+ G(0,0,1,seg(t,3.55,3.82),line(1620, 'or “eleven”', 97, '#097a8d')));
 		// Match the explorer's three dictionary indices and their word order.
 		const address = seg(t,11.65,12.05);
 		const serial = seg(t,5.53,5.8) * (1-address);
@@ -89,7 +102,7 @@ function opening(t, garden, airport, poster) {
 		const reveal = i => seg(t,8.58+i*.62,8.86+i*.62);
 		if (serial) {
 			for (const side of [-1, 1]) {
-				art += G(540+313*side,1128+offset+57,1,serial,
+				art += G(540+spacing*side,1128+offset+57,1,serial*(1-seg(t,8.32,8.62)),
 					'<g stroke="#fff7e8" stroke-width="4" paint-order="stroke">'
 					+ T(0,0,`474,499,${387+side}`,{size:34,weight:500,fill:DARK,anchor:'middle'})
 					+ '</g>');

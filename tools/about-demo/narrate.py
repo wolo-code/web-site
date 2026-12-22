@@ -10,18 +10,22 @@ if output.resolve() in (master.resolve(), walkthrough.resolve()):
     raise ValueError("Keep the original master separate")
 if any(not (frames / f"{i:04}.png").is_file() for i in range(456)):
     raise ValueError("Render all 456 opening frames first")
-if any(not (frames / f"nav-{i:04}.png").is_file() for i in range(405, 540)):
-    raise ValueError("Render all 135 navigation frames first")
+if any(not (frames / f"nav-{i:04}.png").is_file() for i in range(405, 675)):
+    raise ValueError("Render all 270 navigation and meeting frames first")
 inputs = ["-i", here / "logo-air.wav", "-i", here / "prelude.flac",
           "-i", sys.argv[5] if len(sys.argv) == 6 else here / "narrator.flac",
           "-i", here / "logo-portrait.mp4",
           "-i", here.parents[1] / "Root/Resource/About/wolo-core-poster.png",
-          "-i", walkthrough, "-framerate", "30", "-start_number", "405", "-i", frames / "nav-%04d.png"]
+          "-i", walkthrough, "-framerate", "30", "-start_number", "405", "-i", frames / "nav-%04d.png",
+          "-i", frames / "code.png"]
 filters = [
     # Smooth render noise and stair-stepped edges as the smoke clears.
     # Keep the text and illustrations in the rest of the film unfiltered.
     "[5:v]trim=end_frame=136,setpts=PTS-STARTPTS,setsar=1,"
-    "hqdn3d=2:1.5:3:2,gblur=sigma=0.65:steps=3[logo]",
+    "hqdn3d=2:1.5:3:2,gblur=sigma=0.65:steps=3,split[smoke][plain]",
+    "[9:v]format=rgba[code]",
+    "[smoke][code]overlay=(W-w)/2:1100[mark]",
+    "[plain][mark]blend=all_expr='A+(B-A)*clip((N-30)/49,0,1)',format=yuv420p[logo]",
     "[1:v]trim=end_frame=456,scale=out_color_matrix=bt709,format=yuv420p,setsar=1[opening]",
     "[0:v:0]trim=start_frame=478,setpts=PTS-STARTPTS,split=3[base][icons][blank]",
     # The closing icons span y=894..1244. Shift them up 110 px to center
@@ -33,8 +37,8 @@ filters = [
     # Walkthrough time starts at film frame 550. The body begins 42 frames later.
     "[body]split[before][after]",
     "[before]trim=end_frame=363,setpts=PTS-STARTPTS[call]",
-    "[8:v]trim=end_frame=135,scale=out_color_matrix=bt709,format=yuv420p,setsar=1[nav]",
-    "[after]trim=start_frame=498,setpts=PTS-STARTPTS[arrival]",
+    "[8:v]trim=end_frame=270,scale=out_color_matrix=bt709,format=yuv420p,setsar=1[nav]",
+    "[after]trim=start_frame=633,setpts=PTS-STARTPTS[arrival]",
     "[logo][opening][call][nav][arrival]concat=n=5:v=1:a=0,fps=30[film]",
     "[2:a]volume=-6dB,pan=stereo|c0=c0|c1=c0[air]",
     # Use the original 25-second mix directly. The older picture master

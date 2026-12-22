@@ -6,7 +6,9 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
-The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated airport and garden opening. The airport text reads “one-one” and Or “eleven”. The outer pillars carry smaller serials ending in 386 and 388. The current two-argument render also draws 135 navigation frames (405–539 in Wolo Shorts, 955–1089 in the film). The 51-frame zoom in `navigation.js` passes through a stylized city grid before the route appears. It rejoins the original arrival at 36.33 seconds, preserving the audio and caption timing.
+The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated airport and garden opening. The renderer takes the CODE paths from `Root/Resource/logo_code.svg` and fades them in beneath Wolo as the smoke clears. The airport text reads “one-one” followed by “or ‘eleven’”. The side serials clear the central ring and fade as the words appear. A dotted line connects the raised pin to the meeting spot.
+
+The two-argument render draws 270 navigation and meeting frames (405–674 in Wolo Shorts, 955–1224 in the film). The 69-frame zoom in `navigation.js` uses neutral land and keeps the green garden aligned with the map as the camera slows. Flower beds sit behind the two walkers. The edit returns to the master at 40.83 seconds, preserving audio and caption timing.
 
 The logo whoosh comes from `logo-air.wav`. The first 17.8 seconds use `prelude.flac`, a soft piano rendering of bars 1–4 of J. S. Bach’s Prelude in C major, BWV 846 (Bach-Gesellschaft, volume XIV, 1866), at 57 bpm. The original walkthrough mix fades in at 18.355 seconds. See [audio sources and licenses](AUDIO_SOURCES.md).
 

@@ -43,12 +43,41 @@ with TemporaryDirectory() as work, sync_playwright() as pw:
     if len(sys.argv) == 3:
         frames = Path(sys.argv[2])
         frames.mkdir(parents=True, exist_ok=True)
+        # Fit the existing CODE paths beneath the smoke-rendered Wolo lettering.
+        code = (media.parent / 'logo_code.svg').read_text()
+        page.evaluate("""svg => {
+            const stage = document.querySelector('#s');
+            stage.innerHTML = svg;
+            const mark = stage.querySelector('g');
+            const box = mark.getBBox();
+            stage.replaceChildren(mark);
+            stage.setAttribute('viewBox', [box.x-1, box.y-1, box.width+2, box.height+2].join(' '));
+            stage.setAttribute('width', 360);
+            stage.setAttribute('height', 112);
+            document.body.style.background = document.documentElement.style.background = 'transparent';
+        }""", code.replace('#69b7cf', '#22839d'))
+        page.locator('#s').screenshot(path=str(frames / 'code.png'), omit_background=True)
+        page.evaluate("""() => {
+            const stage = document.querySelector('#s');
+            stage.setAttribute('viewBox', '0 0 1080 1920');
+            stage.setAttribute('width', 1080);
+            stage.setAttribute('height', 1920);
+        }""")
         for frame in range(456):
             page.evaluate('draw', frame)
             page.screenshot(path=str(frames / f'{frame:04}.png'))
         # Replace the navigation shot without moving the arrival or soundtrack.
         page.add_script_tag(path=str(here / 'navigation.js'))
-        for frame in range(405, 540):
+        globe = (shorts / 'assets/navigation-globe.svg').read_text()
+        # Neutral land leaves green for the garden at the destination.
+        globe = globe.replace('#d5ebca', '#f3efe4').replace('#a8d2ab', '#ded6c3').replace('#88bfa4', '#b8ad94')
+        page.evaluate("""async svg => {
+            window.land = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+            const img = new Image();
+            img.src = window.land;
+            await img.decode();
+        }""", globe)
+        for frame in range(405, 675):
             page.evaluate('render', frame / 30)
             page.screenshot(path=str(frames / f'nav-{frame:04}.png'))
         browser.close()
