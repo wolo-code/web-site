@@ -6,7 +6,7 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
-The first 136 frames pan and zoom out from the southern gate toward the Glass House under the captioned question “Meet me at Lalbagh” followed by “But where exactly?” The marker breathes over 3.6 seconds with its tip anchored to the path. The same artwork supplies the poster and embedded cover. The airport starts at 4.533 seconds. The closing card starts at 40.833 seconds. The narrator says “Your exact spot” using “spot” from the earlier line “See the exact spot”.
+The first 136 frames zoom in from a wide garden view to the pin by the Glass House under the captioned question “Meet me at Lalbagh” followed by “Four gates. Where are you?” The marker breathes over 3.6 seconds with its tip anchored to the path. The same artwork supplies the poster and embedded cover. The airport starts at 4.533 seconds. The closing card starts at 40.833 seconds. The narrator says “Your exact spot” using “spot” from the earlier line “See the exact spot”.
 
 After rendering the narrated master below, run this final step from the site repository with Python Playwright, Chromium and FFmpeg. Keep the narrated master separate from the final film. Using the older master from `97f1832` would lose the alignment of Bengaluru above leopard.
 
