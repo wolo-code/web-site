@@ -6,6 +6,17 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
+The first 136 frames show the Lalbagh gates and the question “Meet me at Lalbagh. But where exactly?” The same artwork supplies the poster and embedded cover. The airport starts at 4.533 seconds. Audio and WebVTT timing are unchanged.
+
+After rendering the narrated master below, run this final step from the site repository with Python Playwright, Chromium and FFmpeg. To rebuild only the introduction, use the existing film or the master from commit `97f1832` as input.
+
+```sh
+cp Root/Resource/About/wolo-core.mp4 /tmp/narrated-master.mp4
+python3 tools/about-demo/lalbagh.py /tmp/narrated-master.mp4
+```
+
+## Narrated master before the Lalbagh introduction
+
 The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated airport and garden opening. The renderer takes the CODE paths from `Root/Resource/logo_code.svg` and fades them in beneath Wolo as the smoke clears. The airport text reads “one-one” followed by “or ‘eleven’”. The side serials clear the central ring and fade as the words appear. A dotted line connects the raised pin to the meeting spot.
 
 The two-argument render draws 270 navigation and meeting frames (405–674 in Wolo Shorts, 955–1224 in the film). The 69-frame zoom in `navigation.js` uses neutral land and keeps the green garden aligned with the map as the camera slows. Flower beds sit behind the two walkers. The edit returns to the master at 40.83 seconds, preserving audio and caption timing.
