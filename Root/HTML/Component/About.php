@@ -92,7 +92,7 @@ $woloExamples = [
 					</div>
 				</figcaption>
 			</figure>
-			<p class='about-sharing'>Share the city and those words. Your friend can open the same spot on the map.</p>
+			<p class='about-sharing'><strong>Share your city and three words.</strong> Your guest sees a pin on the very path where you&rsquo;re waiting</p>
 		</section>
 
 		<section id='how_wolo_works' class='about-section about-how' aria-labelledby='about-how-heading'>
@@ -107,8 +107,8 @@ $woloExamples = [
 					<p>Tap the map where you want to meet. Wolo shows the code for the nearest virtual pillar.</p>
 				</li>
 				<li class='about-step'>
-					<h3>Share the code or link</h3>
-					<p>Say &ldquo;Bengaluru, leopard lotus guitar&rdquo; or send the link. Away from a city, use the region and its number with the three words.</p>
+					<h3>Share the code, link or label</h3>
+					<p>Say &ldquo;Bengaluru, leopard lotus guitar&rdquo;, send the map link or share a Wolo Code label with the full address. Outside a city, use the region and its index with the three words</p>
 				</li>
 				<li class='about-step'>
 					<h3>Open and walk right there</h3>
