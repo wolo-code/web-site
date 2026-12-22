@@ -6,9 +6,9 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
-The 45.33-second film opens with a 196-frame zoom to the Glass House pin. Gero says “Meet me at Lalbagh” followed by “One address. Hundreds of meeting spots” and “Where exactly?” The poster uses frame 165. The airport starts at 6.533 seconds and the closing card starts at 42.833 seconds.
+The 48.33-second film opens with a 286-frame sequence from the Glass House pin to airport pillar 11. Gero says “Meet me at Lalbagh” followed by “One address. Hundreds of meeting spots” and “Where exactly?” The poster uses frame 165. The garden dissolves into the airport as Gero explains what a pillar number does. The original airport example begins at 9.533 seconds and the closing card starts at 45.833 seconds.
 
-From the site repository, use Python Playwright, Chromium and FFmpeg with the previous finished film as the source. It includes the final end card and audio edit. The script replaces the first 136 frames and delays the existing soundtrack by two seconds. It also redraws frames 951–1120 of the source using the sibling shorts checkout (animation revision 1f171aa).
+From the site repository, use Python Playwright, Chromium and FFmpeg with the previous finished film as the source. It includes the final end card and audio edit. The script replaces the first 136 frames and delays the existing soundtrack by five seconds. It also redraws frames 951–1120 of the source using the sibling shorts checkout (animation revision 1f171aa).
 
 ```sh
 git show 037277b:Root/Resource/About/wolo-core.mp4 > /tmp/gates-base.mp4
@@ -19,7 +19,7 @@ python3 tools/about-demo/lalbagh.py /tmp/gates-base.mp4 ../../../shorts
 
 The 43.33-second film uses the 136-frame portrait logo and a 456-frame narrated airport and garden opening. The renderer takes the CODE paths from `Root/Resource/logo_code.svg` and fades them in beneath Wolo as the smoke clears. The airport text reads “one-one” followed by “or ‘eleven’”. The side serials clear the central ring and fade as the words appear. A dotted line connects the raised pin to the meeting spot.
 
-The two-argument render draws 270 navigation and meeting frames (405–674 in Wolo Shorts, 955–1224 in the film). The 69-frame zoom in `navigation.js` uses blue oceans and sand-coloured land and keeps the green garden aligned with the map as the camera slows. Flower beds sit behind the two walkers. The edit returns to the master at 40.83 seconds, preserving audio and caption timing.
+The two-argument render draws 270 navigation and meeting frames (405–674 in Wolo Shorts, 955–1224 in the film). The 69-frame zoom in `navigation.js` uses blue oceans and green and sandy land bands and keeps the green garden aligned with the map as the camera slows. The city uses one camera and reveals progressively finer roads across the full viewport. Flower beds sit behind the two walkers. The edit returns to the master at 40.83 seconds, preserving audio and caption timing.
 
 The logo whoosh comes from `logo-air.wav`. The first 17.8 seconds use `prelude.flac`, a soft piano rendering of bars 1–4 of J. S. Bach’s Prelude in C major, BWV 846 (Bach-Gesellschaft, volume XIV, 1866), at 57 bpm. The original walkthrough mix fades in at 18.355 seconds. See [audio sources and licenses](AUDIO_SOURCES.md).
 

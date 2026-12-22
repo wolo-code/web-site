@@ -27,11 +27,13 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     logo = (media.parent / 'logo_full.svg').read_text().replace('-55 -18 228 100', '-165 -18 430 100')
     scene = (Path(__file__).with_name('lalbagh.html')).read_text()
     scene = scene.replace('<!--logo-->', logo).replace('lalbagh-gates.jpg', (media / 'lalbagh-gates.jpg').as_uri())
+    # Use the actual first airport frame so the moving crop settles without a cut.
+    encode('-ss', '4.534', '-i', master, '-frames:v', '1', work / 'airport.png')
     (work / 'scene.html').write_text(scene, encoding='utf-8')
     page.goto((work / 'scene.html').as_uri())
     page.evaluate('document.images[0].decode()')
     # Replace the 136-frame opening in the 43-second master.
-    for frame in range(196):
+    for frame in range(286):
         page.evaluate('draw', ['intro', frame])
         page.screenshot(path=str(work / f'intro-{frame:04}.jpg'), quality=98)
         if frame == 165:
@@ -56,10 +58,12 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     (work / 'list.txt').write_text('file intro.mp4\nfile body.mp4\nfile zoom.mp4\nfile arrival.mp4\n')
     encode('-f', 'concat', '-i', work / 'list.txt', '-i', master, '-i', work / 'cover.png',
            '-i', Path(__file__).parent / 'voice/lalbagh.flac',
+           '-i', Path(__file__).parent / 'voice/airport-bridge.flac',
            '-filter_complex',
-           '[1:a]adelay=2000:all=1[bed];'
+           "[1:a]volume='0.35+0.65*clip((t-1.2)/2,0,1)':eval=frame,adelay=5000:all=1[bed];"
            '[3:a]adelay=530:all=1,pan=stereo|c0=c0|c1=c0[voice];'
-           '[bed][voice]amix=inputs=2:duration=first:normalize=0,atrim=end=45.333[a]',
+           '[4:a]adelay=5980:all=1,pan=stereo|c0=c0|c1=c0[bridge];'
+           '[bed][voice][bridge]amix=inputs=3:duration=first:normalize=0,atrim=end=48.333[a]',
            '-map', '0:v', '-map', '[a]', '-map', '2:v', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '224k',
            '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', work / 'film.mp4')
     output.write_bytes((work / 'film.mp4').read_bytes())

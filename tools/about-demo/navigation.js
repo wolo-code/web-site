@@ -3,6 +3,27 @@
 const streetMap = svg => svg.replaceAll('#f1f5f3','#dbe7ee').replaceAll('#d9ecd6','#a4dfad')
     .replaceAll('#c6e4c1','#70bf8c').replaceAll('#cbe7c6','#86ce95')
     .replaceAll('#cde6f1','#62c4e1').replaceAll('#7da97d','#225f47').replaceAll('#a5b2b8','#536d82');
+// Drop the fixed-size backdrop. Every road and the park now share one camera.
+const gardenMap = streetMap(MAP).replace(/^<rect[^>]+>/, '');
+function cityStreets(scale) {
+    // Reveal smaller streets as their spacing becomes legible. Keep their
+    // positions fixed in world coordinates and fade to the local paths at arrival.
+    const layers = [[2240, 38, 0], [1120, 24, .065], [560, 16, .15], [280, 10, .33]];
+    const out = 1 - eio(seg(scale, .57, .96));
+    return layers.map(([size, width, start], i) => {
+        const opacity = out * (i ? eio(seg(scale, start, start*1.7)) : 1);
+        if (!opacity) return '';
+        const h = size*.72;
+        const stroke = Math.max(width, 1.6/scale);
+        return `<defs><pattern id="roads${i}" width="${size}" height="${h}"
+          patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+          <path d="M0 ${h/2}H${size} M${size/2} 0V${h}" fill="none"
+            stroke="${i ? '#fff' : '#fff0bb'}" stroke-width="${stroke}"/>
+          </pattern></defs>
+          <rect x="-12000" y="-20000" width="24000" height="40000"
+            opacity="${opacity}" fill="url(#roads${i})"/>`;
+    }).join('');
+}
 const originalNav = screenNav;
 const descentStart = 13.76;
 const descentEnd = 16.06;
@@ -29,14 +50,10 @@ screenNav = t => {
 		// Ease logarithmic magnification to a stop over the last 1.67 seconds.
 		const progress = seg(elapsed,.63,2.30);
 		const scale = .04**((1-progress)**1.65);
-		art += G(x,y,scale,city,
-			`<defs><pattern id="blocks" width="330" height="240" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-				<rect width="330" height="240" fill="#c5d7e4"/>
-				<path d="M0 0H330M0 0V240M0 120H330M165 0V240" stroke="white" stroke-width="14"/>
-			</pattern></defs>
-			<rect x="-10000" y="-20000" width="20000" height="40000" fill="url(#blocks)"/>
-			<path d="M-4200 2600 Q-900 -200 480 -300 T3700 -2500 M-1700 -4000 L-600 400 1700 3900" stroke="white" stroke-width="48" fill="none"/>`
-			+ G(-dx,-dy,1,1,streetMap(MAP))
+		art += G(x,y,scale,eio(city),
+			`<rect x="-12000" y="-20000" width="24000" height="40000" fill="#dbe7ee"/>`
+			+ cityStreets(scale)
+			+ G(-dx,-dy,1,1,gardenMap)
 			+ G(211-dx,940-dy,1,marker,`<circle r="30" fill="${BLUE}" opacity=".25"/>
 				<circle r="17" fill="${DBLUE}" stroke="white" stroke-width="7"/>`));
 	}

@@ -1,8 +1,8 @@
 # Wolo Code demo audio sources
 
-This record covers the 45.33-second [About video](../../Root/Resource/About/wolo-core.mp4). The [English captions](../../Root/Resource/About/wolo-core.vtt) and [opening script](captions.txt) are separate from the mix.
+This record covers the 48.33-second [About video](../../Root/Resource/About/wolo-core.mp4). The [English captions](../../Root/Resource/About/wolo-core.vtt) and [opening script](captions.txt) are separate from the mix.
 
-## Opening music · 0:02–0:19.800
+## Opening music · 0:05–0:22.800
 
 [prelude.flac](prelude.flac) is a local soft-piano synthesis of bars 1–4 of Johann Sebastian Bach’s Prelude in C major, BWV 846, from *The Well-Tempered Clavier*, Book I. The tempo is 57 bpm. The notes were synthesized from oscillators for this project without using a third-party performance, sample library or recording.
 
@@ -12,17 +12,21 @@ The composition and the historical edition are public domain. [IMSLP’s score l
 
 [The opening voice](voice/lalbagh.flac) uses Gero in Google AI Studio with Gemini 3.8 Flash TTS and the Friendly style, matching the airport sequence. The prompt spells Lalbagh as “Lahl Bahg”. The downloaded 24 kHz mono WAV is stored losslessly as FLAC.
 
-## Airport and pillar narration · 0:06.533–0:21.733
+## Airport transition · 0:05.980–0:09.310
+
+[The transition](voice/airport-bridge.flac) uses the same Gero voice, model and Friendly style. The line is “At the airport, a pillar number tells you exactly where.”
+
+## Airport and pillar narration · 0:09.533–0:24.733
 
 [narrator.flac](narrator.flac) contains the Gero voice generated in [Google AI Studio](https://aistudio.google.com/generate-speech) with Gemini 3.8 Flash TTS. The five lines were separated at pauses, aligned with the existing captions and reduced by 4 dB before mixing.
 
 ## Effects and walkthrough
 
 - The opening whoosh is the project’s [logo-air.wav](logo-air.wav), introduced in site commit 9697364. Its earlier provenance is undocumented.
-- At 0:20.355 the original 25-second Wolo Code walkthrough mix fades in under the end of the opening narration. It includes music, the host, guest, later narrator, keyboard clicks and meeting chime. The source is `Root/Resource/About/wolo-core.mp4` at site revision `66ca8755f4106c900731b57db56fdc1a6043f681`. Its SHA-256 is `62c14540ba4df8da17b22df41aaccf3695cc2f576f429f0a187822b287df0b9d`.
+- At 0:23.355 the original 25-second Wolo Code walkthrough mix fades in under the end of the opening narration. It includes music, the host, guest, later narrator, keyboard clicks and meeting chime. The source is `Root/Resource/About/wolo-core.mp4` at site revision `66ca8755f4106c900731b57db56fdc1a6043f681`. Its SHA-256 is `62c14540ba4df8da17b22df41aaccf3695cc2f576f429f0a187822b287df0b9d`.
 - The project owner confirmed the prior audio was public domain and requested web publication. The supplied mix does not identify the later speakers, voice models, composer or recording credits. Their identities and the prior audio’s public-domain status could not be independently verified.
 - [narrate.py](narrate.py) takes only the picture from the intermediate master at 2aecdee. This excludes the separate Pixabay lead-in from the earlier preview. The old Translate clips in `voice/` are also excluded.
 
 ## Release check
 
-The final MP4 SHA-256 is `1988ae99930bcd9c825fb1cfca6f169b07ce76caefe23b9867fd7467549cc7d2`. Recheck the sources and update this digest when replacing audio.
+The final MP4 SHA-256 is `68d6a2d7a0dc166d0c7e10382dc267b46b201425fc96b9916f55b8a3b07f3307`. Recheck the sources and update this digest when replacing audio.

@@ -25,6 +25,13 @@ footer p {top:462px}
 footer svg {margin-top:755px}
 #spot {top:1210px;font-size:100px}
 small {position:absolute;top:1580px;left:10%;width:80%;padding:25px 0;background:#187d96;border-radius:80px;color:white;font:600 48px system-ui;letter-spacing:-1px}
+#airport {position:absolute;inset:0;opacity:0;background:url(airport.png) center/cover}
+#terminal {position:absolute;top:468px;width:100%;height:820px;overflow:hidden}
+#terminal img {position:absolute;left:0;top:-468px;width:100%;transform-origin:50% 45%}
+#bridge {position:absolute;inset:180px 0 1460px;background:#f4fafb;color:#16303b;
+ display:grid;place-content:center;font-size:94px}
+#answer {position:absolute;top:1380px;width:100%;color:#16303b;font-size:78px}
+#answer strong {color:#097a8d;font-size:96px}
 </style>
 <div id="garden">
   <img src="lalbagh-gates.jpg" alt="">
@@ -48,6 +55,11 @@ small {position:absolute;top:1580px;left:10%;width:80%;padding:25px 0;background
   <small>Scan or enter at wolo.codes</small>
 </footer>
 <header><!--logo--></header>
+<div id="airport">
+  <div id="terminal"><img src="airport.png" alt=""></div>
+  <div id="bridge"><span>At the airport</span></div>
+  <div id="answer">A pillar number tells you<strong>exactly where</strong></div>
+</div>
 <script>
 function draw([shot, n]) {
   const ease = t => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, t)))) / 2;
@@ -67,6 +79,16 @@ function draw([shot, n]) {
     show('main p', 6);
     show('#scale', 53);
     show('#question', 134);
+    document.querySelector('#airport').style.opacity = ease((n-170)/23);
+    document.querySelector('#terminal img').style.transform =
+      'scale(' + (1 + .18*(1-ease((n-174)/105))) + ')';
+    show('#answer', 201);
+    // Keep only one heading readable at a time during each dissolve.
+    document.querySelector('main').style.opacity = 1-ease((n-166)/13);
+    document.querySelector('#bridge span').style.opacity = ease((n-181)/12)*(1-ease((n-261)/12));
+    const dissolve = 1-ease((n-273)/12);
+    document.querySelector('#bridge').style.opacity = dissolve;
+    document.querySelector('#answer').style.opacity *= dissolve;
   } else {
     document.querySelector('footer').style.display = 'block';
     document.querySelector('header').style.top = '220px';
