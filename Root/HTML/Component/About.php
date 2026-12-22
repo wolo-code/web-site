@@ -170,22 +170,29 @@ $woloExamples = [
 							<path d='M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'/>
 						</svg>
 					</a>
-					<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
-						<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
-						<span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
-						<span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
-					</code>
-					<button type='button' class='about-copy-btn' data-copy='<?= htmlspecialchars($copyValue, ENT_QUOTES, 'UTF-8') ?>' aria-label='Copy Wolo Code for <?= htmlspecialchars(strip_tags($example['title']), ENT_QUOTES, 'UTF-8') ?>'>
-						<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
-							<rect x='9' y='9' width='13' height='13' rx='2'/>
-							<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/>
-						</svg>
-						<svg class='about-copied' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M4 12l5 5L20 6'/></svg>
-					</button>
+					<div class='about-example-code'>
+						<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
+							<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
+							<span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
+							<span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
+						</code>
+						<button type='button' class='about-copy-btn' data-copy='<?= htmlspecialchars($copyValue, ENT_QUOTES, 'UTF-8') ?>' aria-label='Copy Wolo Code for <?= htmlspecialchars(strip_tags($example['title']), ENT_QUOTES, 'UTF-8') ?>'>
+							<svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
+								<rect x='9' y='9' width='13' height='13' rx='2'/>
+								<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/>
+							</svg>
+							<svg class='about-copied' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M4 12l5 5L20 6'/></svg>
+						</button>
+					</div>
 				</article>
 				<?php endforeach; ?>
 			</div>
 		</section>
+
+		<aside class='about-address-note' aria-label='Using Wolo Code with an address'>
+			Wolo Code complements your address. It pinpoints the exact spot.<br>
+			Use a <a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Wolo Code label</a> to share both the code and your full address.
+		</aside>
 
 		<div class='about-grid about-showcase-grid'>
 			<section id='location_qr' class='about-section about-card pagebreak'>
@@ -227,11 +234,6 @@ $woloExamples = [
 			</div>
 			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
 		</section>
-
-		<aside class='about-address-note' aria-label='Using Wolo Code with an address'>
-			Wolo Code complements your address. It provides a shortcut to a precise spot.
-			Wherever possible, use a <a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Wolo Code label</a> that includes both the code and the complete, properly formatted address.
-		</aside>
 
 		<section id='app_homepage_summary' class='about-section about-data-use pagebreak'>
 			<h2>Data use</h2>

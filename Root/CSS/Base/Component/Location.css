@@ -758,7 +758,7 @@ html.dark-mode #message > .about-page {
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.about-example-card:not(:hover, :focus-within) .about-copy-btn:not([data-copied='true']) {
+	.about-example-code:not(:hover) .about-copy-btn:not(:focus-visible) {
 		opacity: 0;
 	}
 }
@@ -1146,10 +1146,18 @@ html.dark-mode #message > .about-page {
 
 .about-example-card {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 64px minmax(15rem, .95fr) auto;
+	grid-template-columns: minmax(0, 1fr) 64px minmax(calc(15rem + 60px), .95fr);
 	gap: 12px 24px;
 	align-items: center;
 	padding: 18px 0;
+}
+
+.about-example-code {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: inherit;
+	align-items: center;
+	align-self: stretch;
 }
 
 .about-example-card + .about-example-card {
@@ -1287,7 +1295,7 @@ html.dark-mode #location_qr .about-media-frame img {
 	margin: 1.5rem auto;
 	color: var(--about-muted);
 	text-align: center;
-	text-wrap: pretty;
+	text-wrap: balance;
 }
 
 /* Data use */
@@ -1363,8 +1371,8 @@ html.dark-mode #message .about-page .about-data-use {
 		gap: 8px;
 	}
 
-	.about-example-card .about-wcode-lockup {
-		grid-column: 1;
+	.about-example-code {
+		grid-column: 1 / -1;
 	}
 }
 
