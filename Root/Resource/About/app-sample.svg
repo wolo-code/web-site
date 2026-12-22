@@ -9,7 +9,6 @@
       .route { stroke: #76d7ff }
       .destination { fill: #d7f7e9 }
       .panel { fill: #151e33 }
-      .corners { stroke: #69b7cf }
       .city { fill: #afc6da }
       .words { fill: #eef7fa }
       .frame { stroke: #4e6e8f }
@@ -79,18 +78,14 @@
     <circle cx="600" cy="116" r="22" fill="white"/>
     <rect x="260" y="249" width="680" height="186" rx="28" fill="#102638" opacity=".14"/>
     <rect x="260" y="241" width="680" height="186" rx="28" class="panel" fill="white"/>
-    <path class="corners" d="M320 268h-30v30m590-30h30v30M320 400h-30v-30m590 30h30v-30"
-          fill="none" stroke="#187e99" stroke-width="5" stroke-linecap="round"/>
-    <g text-anchor="middle">
-      <text x="600" y="310" font-size="38" class="city" fill="#536674">\ Bengaluru</text>
-      <text x="600" y="377" font-size="51" font-weight="600" class="words" fill="#16303b">leopard lotus guitar /</text>
-    </g>
+    <text x="322" y="310" font-size="38" class="city" fill="#536674">\ <tspan x="348">Bengaluru</tspan></text>
+    <text x="348" y="377" font-size="51" font-weight="600" class="words" fill="#16303b">leopard lotus guitar /</text>
     <rect x="102" y="455" width="996" height="149" class="panel" fill="white"/>
     <text x="142" y="517" class="destination" fill="#16303b" font-size="40" font-weight="650">Lalbagh Glass House</text>
     <text x="142" y="568" class="city" fill="#536674" font-size="32">Mavalli, Bengaluru, Karnataka 560004</text>
     <g transform="translate(1023 529)">
       <circle r="55" fill="#187e99"/>
-      <path d="M-32 2L32-32 0 33-6 9Z" fill="white"/>
+      <path transform="scale(.89)" d="M-32 2L32-32 0 33-6 9Z" fill="white"/>
     </g>
   </g>
   <rect x="102" y="28" width="996" height="576" rx="38" fill="none" class="frame" stroke="#cbdbe1" stroke-width="5"/>

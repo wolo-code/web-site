@@ -36,7 +36,7 @@ $woloExamples = [
 				<?php foreach (['glass' => ['leopard', 'lotus', 'guitar'], 'west' => ['leg', 'liquid', 'profit']] as $spot => $words) { ?>
 					<div class='about-spot about-spot-<?=$spot?>' aria-hidden='true' translate='no'>
 						<span class='about-spot-code'>
-							<span>\ Bengaluru</span>
+							<span><span class="about-spot-slash">\</span> Bengaluru</span>
 							<span><?=$words[0]?></span> <span><?=$words[1]?></span> <span><?=$words[2]?> /</span>
 						</span>
 						<svg viewBox='0 0 40 58' fill='#087b73' stroke='#fff9ed' stroke-width='2.5'>
@@ -127,7 +127,7 @@ $woloExamples = [
 				</li>
 				<li class='about-step'>
 					<h3>Open and walk right there</h3>
-					<p>Your guest can open the link, enter the code or scan a Wolo Code label in the app. Once the pin appears, tap <strong>Navigate</strong> for directions</p>
+					<p>Your guest can open the link, enter the code by typing or speaking, or scan a Wolo Code label in the app. Once the pin appears, tap <strong>Navigate</strong> for directions</p>
 				</li>
 			</ol>
 		</section>
