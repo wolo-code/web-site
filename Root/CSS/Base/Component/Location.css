@@ -1291,7 +1291,6 @@ html.dark-mode #location_qr .about-media-frame img {
 }
 
 .about-address-note {
-	max-width: 70ch;
 	margin: 1.5rem auto;
 	color: var(--about-muted);
 	text-align: center;
