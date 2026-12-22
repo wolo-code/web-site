@@ -119,10 +119,10 @@ function opening(t, garden, airport, poster) {
 			art += G(540,top,1,seg(t,8.26,8.46),
 				`<path d="M-412 0H412q28 0 28 28V${edge-28}q0 28-28 28H25l-25 30-25-30H-412q-28 0-28-28V28q0-28 28-28Z"
 					fill="#123742" stroke="white" stroke-width="5" stroke-linejoin="round"/>`
-				+ G(0,0,1,address,line(84,'Bengaluru',74,'#91e7ef',0))
-				+ G(0,94*address,1,1,line(87,OPEN_SLASH,74,'white',-392)
+				+ G(0,0,1,address,T(-346,84,'Bengaluru',{size:74,weight:650,fill:'#91e7ef'}))
+				+ G(0,94*address,1,1,line(87-97*address,OPEN_SLASH,74,'white',-392)
 					+ words.map((word,i) => G(0,0,1,reveal(i),
-						line(87,word,78,'white',[-229,27,247][i]))).join('')
+						T([-346,-48,153][i],87,word,{size:78,weight:650,fill:'white'}))).join('')
 					+ line(87,CLOSE_SLASH,74,'white',392)));
 		}
 	}

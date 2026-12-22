@@ -3,8 +3,14 @@
 <style>
 * {box-sizing:border-box}
 body {margin:0;overflow:hidden;text-align:center;color:white;background:#f4fafb;font:750 98px/1.08 system-ui;letter-spacing:-3px}
-img,main,footer,header {position:absolute;inset:0}
-img {left:-1380px;width:3840px;height:1920px;will-change:transform}
+#garden,main,footer,header {position:absolute;inset:0}
+#garden {left:-1380px;width:3840px;height:1920px;will-change:transform}
+#garden img {width:100%;height:100%}
+/* Hide the printed pin with adjacent foliage so the moving tip stays on the path. */
+#garden::after {content:"";position:absolute;inset:0;background:url("lalbagh-gates.jpg") center / cover;
+ transform:translateX(-5%);mask-image:radial-gradient(ellipse 3.3% 9% at 64.3% 41.5%,black 78%,transparent)}
+#pin {position:absolute;z-index:1;left:59.3%;bottom:52%;width:4%;transform-origin:50% 100%;
+ filter:drop-shadow(0 4px 6px #142f3670)}
 main {background:linear-gradient(#031e2be6,#032632a3 22%,transparent 41%,transparent 59%,#032632b5 76%,#021e2bf2)}
 header {top:82px;height:90px}
 header svg {width:380px;height:90px}
@@ -18,7 +24,13 @@ footer svg {margin-top:755px}
 #spot {top:1210px;font-size:100px}
 small {position:absolute;top:1580px;left:10%;width:80%;padding:25px 0;background:#187d96;border-radius:80px;color:white;font:600 48px system-ui;letter-spacing:-1px}
 </style>
-<img src="lalbagh-gates.jpg" alt="">
+<div id="garden">
+  <img src="lalbagh-gates.jpg" alt="">
+  <svg id="pin" viewBox="0 0 40 58" fill="#087b73" stroke="#fff9ed" stroke-width="2.5">
+    <path d="M20 56C16 46 2 31 2 20a18 18 0 1 1 36 0c0 11-14 26-18 36Z"/>
+    <circle cx="20" cy="20" r="7" fill="#fff9ed"/>
+  </svg>
+</div>
 <main>
   <p>“Meet me at<strong>Lalbagh.”</strong></p>
   <p id="question">But where<strong>exactly?</strong></p>
@@ -45,7 +57,9 @@ function draw([shot, n]) {
   if (shot === 'intro') {
     // Begin at the southern gate and move toward the Glass House pin.
     const t = ease(n / 135);
-    document.images[0].style.transform = 'translate(' + (-45 - 177*t) + 'px,' +
+    const breath = 1 + .065 * (1 - Math.cos(2 * Math.PI * n / 108)) / 2;
+    document.querySelector('#pin').style.transform = 'translateX(-50%) scale(' + breath + ')';
+    document.querySelector('#garden').style.transform = 'translate(' + (-45 - 177*t) + 'px,' +
       (-360 + 420*t) + 'px) scale(' + (1.40 - .32*t) + ')';
     show('main p', 6);
     show('#question', 51);

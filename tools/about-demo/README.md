@@ -6,12 +6,11 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
-The first 136 frames pan and zoom out from the southern gate toward the Glass House under the captioned question “Meet me at Lalbagh. But where exactly?” The same artwork supplies the poster and embedded cover. The airport starts at 4.533 seconds. The closing card starts at 40.833 seconds. The narrator says “Your exact spot” using “spot” from the earlier line “See the exact spot”.
+The first 136 frames pan and zoom out from the southern gate toward the Glass House under the captioned question “Meet me at Lalbagh. But where exactly?” The marker breathes over 3.6 seconds with its tip anchored to the path. The same artwork supplies the poster and embedded cover. The airport starts at 4.533 seconds. The closing card starts at 40.833 seconds. The narrator says “Your exact spot” using “spot” from the earlier line “See the exact spot”.
 
-After rendering the narrated master below, run this final step from the site repository with Python Playwright, Chromium and FFmpeg. For subsequent renders, use the master from commit `97f1832` to avoid repeated audio encoding.
+After rendering the narrated master below, run this final step from the site repository with Python Playwright, Chromium and FFmpeg. Keep the narrated master separate from the final film. Using the older master from `97f1832` would lose the alignment of Bengaluru above leopard.
 
 ```sh
-git show 97f1832:Root/Resource/About/wolo-core.mp4 > /tmp/narrated-master.mp4
 python3 tools/about-demo/lalbagh.py /tmp/narrated-master.mp4
 ```
 
@@ -37,7 +36,7 @@ git archive --format=zip -o "$env:TEMP/about-walkthrough.zip" 66ca875 $film
 Expand-Archive "$env:TEMP/about-walkthrough.zip" "$env:TEMP/about-walkthrough" -Force
 $frames = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
 python tools/about-demo/render.py ../../../Intro/wolo-shorts/project $frames
-python tools/about-demo/narrate.py "$env:TEMP/about-base/$film" $frames $film "$env:TEMP/about-walkthrough/$film"
+python tools/about-demo/narrate.py "$env:TEMP/about-base/$film" $frames "$env:TEMP/narrated-master.mp4" "$env:TEMP/about-walkthrough/$film"
 ```
 
 ## Previous edition without opening narration
