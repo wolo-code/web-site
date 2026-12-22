@@ -1093,6 +1093,14 @@ html.dark-mode #location_qr .about-media-frame img {
 	letter-spacing: .04em;
 }
 
+.about-address-note {
+	max-width: 70ch;
+	margin: 1.5rem auto;
+	color: var(--about-muted);
+	text-align: center;
+	text-wrap: pretty;
+}
+
 /* Data use */
 #message .about-page .about-data-use {
 	--about-link: #566a76;

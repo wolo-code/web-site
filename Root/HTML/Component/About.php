@@ -215,6 +215,11 @@ $woloExamples = [
 			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
 		</section>
 
+		<aside class='about-address-note' aria-label='Using Wolo Code with an address'>
+			Wolo Code complements your address. It provides a shortcut to a precise spot.
+			Wherever possible, use a <a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Wolo Code label</a> that includes both the code and the complete, properly formatted address.
+		</aside>
+
 		<section id='app_homepage_summary' class='about-section about-data-use pagebreak'>
 			<h2>Data use</h2>
 			<?php require __DIR__ . '/../Fragment/About_data_use.php'; ?>
