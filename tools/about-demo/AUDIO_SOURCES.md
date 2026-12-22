@@ -8,9 +8,9 @@ This record covers the 45.33-second [About video](../../Root/Resource/About/wolo
 
 The composition and the historical edition are public domain. [IMSLP’s score listing](https://imslp.org/wiki/Prelude_and_Fugue_in_C_major%2C_BWV_846_%28Bach%2C_Johann_Sebastian%29) identifies score #02206 as Franz Kroll’s edition in *Bach-Gesellschaft Ausgabe*, volume XIV, pages 1–5, Breitkopf & Härtel, Leipzig, 1866. The public-domain finding applies to the score. The project makes no separate public-domain dedication of the resulting audio or finished mix.
 
-## Lalbagh narration · 0:00.320–0:06.087
+## Lalbagh narration · 0:00.530–0:05.650
 
-[The opening voice](voice/lalbagh.flac) was synthesized with macOS Rishi at 156 words per minute, using “Laal Baag” for Lalbagh. Publication rights for this voice have not been verified.
+[The opening voice](voice/lalbagh.flac) uses Gero in Google AI Studio with Gemini 3.8 Flash TTS and the Friendly style, matching the airport sequence. The prompt spells Lalbagh as “Lahl Bahg”. The downloaded 24 kHz mono WAV is stored losslessly as FLAC.
 
 ## Airport and pillar narration · 0:06.533–0:21.733
 
@@ -25,4 +25,4 @@ The composition and the historical edition are public domain. [IMSLP’s score l
 
 ## Release check
 
-The final MP4 SHA-256 is `29f3014d98f2186f52d62504bd35e13782bb1ed9fb10977628247eb9353c03b7`. Recheck the sources and update this digest when replacing audio.
+The final MP4 SHA-256 is `1988ae99930bcd9c825fb1cfca6f169b07ce76caefe23b9867fd7467549cc7d2`. Recheck the sources and update this digest when replacing audio.

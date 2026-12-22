@@ -4,6 +4,7 @@ python3 render.py /path/to/shorts
 Requires Python Playwright with Chromium and ffmpeg on PATH (or FFMPEG_PATH).
 """
 import os
+from navigation import render_navigation
 import subprocess
 import sys
 from pathlib import Path
@@ -67,19 +68,7 @@ with TemporaryDirectory() as work, sync_playwright() as pw:
             page.evaluate('draw', frame)
             page.screenshot(path=str(frames / f'{frame:04}.png'))
         # Replace the navigation shot without moving the arrival or soundtrack.
-        page.add_script_tag(path=str(here / 'navigation.js'))
-        globe = (shorts / 'assets/navigation-globe.svg').read_text()
-        # Neutral land leaves green for the garden at the destination.
-        globe = globe.replace('#d5ebca', '#f3efe4').replace('#a8d2ab', '#ded6c3').replace('#88bfa4', '#b8ad94')
-        page.evaluate("""async svg => {
-            window.land = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-            const img = new Image();
-            img.src = window.land;
-            await img.decode();
-        }""", globe)
-        for frame in range(405, 675):
-            page.evaluate('render', frame / 30)
-            page.screenshot(path=str(frames / f'nav-{frame:04}.png'))
+        render_navigation(page, shorts, frames, range(405, 675))
         browser.close()
         sys.exit(0)
     page.screenshot(path=str(poster))
