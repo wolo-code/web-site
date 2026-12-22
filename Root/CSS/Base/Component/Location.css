@@ -1072,7 +1072,7 @@ html.dark-mode #message > .about-page {
 	border: 1px solid var(--about-border);
 	border-radius: 14px;
 	background: var(--about-panel);
-	color: #626f79;
+	color: #6a737a;
 	font-size: .84rem;
 	font-weight: 350;
 	line-height: 1.6;
@@ -1080,7 +1080,7 @@ html.dark-mode #message > .about-page {
 
 html.dark-mode #message .about-page .about-data-use {
 	--about-link: #a4b6c4;
-	color: #96a6b5;
+	color: #8999a8;
 }
 
 #message .about-page .about-data-use :is(p, em, small) {
@@ -1098,6 +1098,13 @@ html.dark-mode #message .about-page .about-data-use {
 }
 
 /* Responsive breakpoints */
+@media (min-width: 861px) {
+	/* Align the first visible letters with the airport photo, excluding line leading. */
+	#message .about-explorer > p {
+		text-box: trim-start cap alphabetic;
+	}
+}
+
 @media (max-width: 860px) {
 	.about-intro {
 		grid-template-columns: minmax(0, 1fr);
