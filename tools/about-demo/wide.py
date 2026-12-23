@@ -1,7 +1,7 @@
 """Render the standalone 16:9 About edition with Pillow and FFmpeg."""
 from pathlib import Path
 from subprocess import Popen, PIPE, check_output
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageChops
 from math import cos, pi
 import os, sys
 
@@ -11,17 +11,23 @@ out = Path(sys.argv[1])
 ff = [os.getenv('FFMPEG', 'ffmpeg'), '-loglevel', 'error']
 size = (1920,1080)
 garden = Image.open(assets / 'lalbagh-gates.jpg').convert('RGB')
-base = Image.new('RGB', size, '#06252e')
-draw = ImageDraw.Draw(base)
-for r in range(240,1200,90):
-    draw.ellipse((1400-r,540-r,1400+r,540+r), outline='#10343c', width=2)
+paper = (240, 242, 230)
+base = Image.new('RGB', size, paper)
 fonts = {s: ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf',s)
          for s in (38,52,78,90)}
 still = check_output(ff+['-ss','16','-i',str(source),'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])
 logo = Image.frombytes('RGB',(1080,1920),still).crop((362,68,718,155))
 mask = logo.getchannel('R').point(lambda v: max(0,min(255,(237-v)*2)))
-intro = base.copy()
-base.paste('#9debe7',(104,98,460,185),mask)
+base.paste('#147c8c',(98,907,454,994),mask)
+
+def reveal(frame):
+    # Key the original grey backdrop to paper while preserving smoke and ink.
+    shot = frame.crop((0,716,1080,1324))
+    grey = Image.new('RGB',shot.size,frame.getpixel((12,1600)))
+    r,g,b = ImageChops.difference(shot,grey).split()
+    delta = ImageChops.lighter(r,ImageChops.lighter(g,b))
+    matte = delta.point(lambda v: round(255*ease((v-3)/80)))
+    return Image.composite(shot,Image.new('RGB',shot.size,paper),matte).resize(size)
 
 def ease(x):
     return (1-cos(pi*min(1,max(0,x))))/2
@@ -50,15 +56,13 @@ beats = [
  (1468,'Three words.','Your exact spot.',''),
 ]
 def layout(f,n):
-    c = base.copy()
     if n < 96:
-        c = intro.copy()
-        panel(c,f.crop((0,350,1080,1430)),1000,1000,960,80)
-        return c
+        return reveal(f)
+    c = base.copy()
     start,title,accent,sub = next(b for b in reversed(beats) if n>=b[0])
     d = ImageDraw.Draw(c)
     y = 365 + round(22*(1-ease((n-start)/10)))
-    for label,s,color in [(title,78,'#fffaf0'),(accent,90,'#83e6dc'),(sub,38,'#daece9')]:
+    for label,s,color in [(title,78,'#102e39'),(accent,90,'#007889'),(sub,38,'#3c555d')]:
         for line in label.splitlines():
             font = fonts[s]
             while font.getlength(line)>715:
