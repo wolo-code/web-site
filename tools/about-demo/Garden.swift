@@ -15,10 +15,10 @@ func ease(_ progress: Double) -> Double {
     (1 - cos(.pi * min(1, max(0, progress)))) / 2
 }
 
-func line(_ text: String, size: CGFloat, top: CGFloat, opacity: CGFloat, color: NSColor = .white, tracking: CGFloat = -3.5) {
+func line(_ text: String, size: CGFloat, top: CGFloat, opacity: CGFloat, color: NSColor = .white, tracking: CGFloat = -3.5, weight: NSFont.Weight = .bold) {
     let style: [NSAttributedString.Key: Any] = [
-        .font: NSFont.systemFont(ofSize: size, weight: .bold),
-        .kern: tracking, .strokeWidth: -1.2, .foregroundColor: color.withAlphaComponent(opacity)
+        .font: NSFont.systemFont(ofSize: size, weight: weight),
+        .kern: tracking, .strokeWidth: weight == .bold ? -1.2 : 0, .foregroundColor: color.withAlphaComponent(opacity)
     ]
     let bounds = text.size(withAttributes: style)
     text.draw(at: NSPoint(x: (1080 - bounds.width) / 2,
@@ -74,10 +74,15 @@ for frame in 0...193 {
         line("“Meet me at", size: 98, top: 244, opacity: title)
         line("the park”", size: 132, top: 346, opacity: title, color: accent)
         let location = ease((n - 26) / 12) * (1 - ease((n - 99) / 24))
-        teal.withAlphaComponent(0.84 * location).setFill()
-        NSBezierPath(roundedRect: NSRect(x: 130, y: 1304, width: 820, height: 80),
-                     xRadius: 40, yRadius: 40).fill()
-        line("Lalbagh Botanical Garden, Bengaluru", size: 46, top: 551, opacity: location, tracking: -1)
+        NSGraphicsContext.saveGraphicsState()
+        let shadowText = NSShadow()
+        shadowText.shadowColor = NSColor.black.withAlphaComponent(0.8)
+        shadowText.shadowBlurRadius = 6
+        shadowText.shadowOffset = NSSize(width: 0, height: -2)
+        shadowText.set()
+        line("Lalbagh Botanical Garden, Bengaluru", size: 40, top: 551,
+             opacity: location, color: NSColor(white: 0.92, alpha: 1), tracking: 0, weight: .medium)
+        NSGraphicsContext.restoreGraphicsState()
         let scale = headings * ease((n - 53) / 12)
         line("One address.", size: 82, top: 1225, opacity: scale)
         line("Hundreds of", size: 82, top: 1314, opacity: scale)
