@@ -3,6 +3,7 @@ from pathlib import Path
 from subprocess import run, Popen, PIPE
 from tempfile import TemporaryDirectory
 import os, sys
+from app_heading import heading
 from PIL import Image, ImageFilter
 
 here = Path(__file__).resolve().parent
@@ -52,6 +53,8 @@ with TemporaryDirectory(dir=out.parent) as tmp:
             frame.crop((0,1340,1080,1640)).save(work/'blank.png')
     if reader.wait():
         raise RuntimeError('Airport frame extraction failed')
+    paper_frame = run(ff+['-ss','33','-i',master,'-frames:v','1','-pix_fmt','rgb24','-f','rawvideo','-'],stdout=PIPE,check=True)
+    heading(Image.frombytes('RGB',(1080,1920),paper_frame.stdout),work/'app.png')
     filters = (here/'brand-mix.txt').read_text().strip() + (
         ';[3:v]setpts=PTS+122/30/TB[label];[4:v]curves=r=0/0 1/.976:g=0/0 1/.965:b=0/0 1/.914,setpts=PTS+848/30/TB[reply];'
         '[0:v:0][label]overlay=154:534:eof_action=pass[g];'
@@ -60,7 +63,10 @@ with TemporaryDirectory(dir=out.parent) as tmp:
         '[r][head]overlay=0:182:eof_action=pass[p];'
         '[p][nav]overlay=eof_action=pass[base];'
         '[11:v]setpts=PTS+277/30/TB[top];[base][top]overlay=0:232:eof_action=pass[t];'
-        "[t][12:v]overlay=0:1340:enable='between(n,295,381)'[v]")
+        "[t][12:v]overlay=0:1340:enable='between(n,295,381)'[scene];"
+        "[16:v]loop=loop=140:size=1:start=0, setpts=N/25/TB,fps=30,format=rgba,split[bg][txt];"
+        "[bg]crop=520:12:0:0,scale=520:92[blank];[txt]fade=in:n=8:alpha=1,fade=out:s=126:n=8:alpha=1[fade];"
+        "[blank][fade]overlay,setpts=PTS+952/30/TB[title];[scene][title]overlay=280:118:enable='between(n,952,1085)'[v]")
     run(ff+['-i',master,'-i',here/'narrator.flac','-i',here/'voice/dialogue.flac',
             '-framerate','30','-i',work/'label%03d.png','-framerate','30','-start_number','848','-i',scenes/'call-%d.png',
             '-i',work/'cover.png',
@@ -69,7 +75,7 @@ with TemporaryDirectory(dir=out.parent) as tmp:
             '-i',here/'prelude.flac','-i',here/'logo-air.wav','-i',here/'voice/keyboard.flac',
             '-framerate','30','-start_number','277','-i',work/'top-%d.png','-i',work/'blank.png',
             '-i',here/'voice/number.flac','-i',here/'voice/instruction.flac','-i',here/'voice/lalbagh.flac',
-            '-filter_complex',filters,'-map','[v]','-map','[mix]','-map','5:v',
+            '-i',work/'app.png','-filter_complex',filters,'-map','[v]','-map','[mix]','-map','5:v',
             '-c:v:0','libx264','-preset','veryfast','-crf','16','-g','60','-pix_fmt:v:0','yuv420p',
             '-c:a','aac','-b:a','224k','-c:v:1','copy','-disposition:v:1','attached_pic',
             '-movflags','+faststart',work/'finished.mp4'],check=True)

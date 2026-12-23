@@ -57,7 +57,7 @@ beats = [
  (631,'One big number','Just three words',''),
  (731,'For example','Lalbagh\nGlass House',''),
  (838,'Meeting someone?','Ask for their\nWolo Code',''),
- (953,'Open Wolo Code','Type the words',''),
+ (953,'Open the app','Type the three words',''),
  (1110,'See the','exact spot',''),
  (1200,'Tap Navigate','Walk straight\nthere',''),
  (1362,'Right on the spot','Zero friction',''),
