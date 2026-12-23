@@ -1,9 +1,10 @@
 (function() {
-	if (window.__woloAboutDemoVersion === 6)
+	if (window.__woloAboutDemoVersion === 7)
 		return;
-	window.__woloAboutDemoVersion = 6;
+	window.__woloAboutDemoVersion = 7;
 
 	var currentDemo;
+	var demoLayout;
 	var viewportObserver;
 	var explorerObserver;
 	var revealObserver;
@@ -168,6 +169,10 @@
 
 	function bindDemo(content) {
 		var demo = content.querySelector('.about-demo');
+		if (demo !== currentDemo && demoLayout) {
+			demoLayout.onchange = null;
+			demoLayout = null;
+		}
 		if (demo !== currentDemo && revealObserver) {
 			revealObserver.disconnect();
 			revealObserver = null;
@@ -387,6 +392,26 @@
 				captionsEnabled = !captionsEnabled;
 				updateCaptions();
 			});
+		}
+
+		var wide = video.querySelector('source[media]');
+		var tall = video.querySelector('source:not([media])');
+		if (wide && tall && window.matchMedia) {
+			demoLayout = window.matchMedia(wide.media);
+			video.poster = (demoLayout.matches ? wide : tall).dataset.poster;
+			demoLayout.onchange = function(event) {
+				var position = video.currentTime;
+				var resume = !video.paused && !video.ended;
+				++playRequest;
+				clearStartTimer();
+				reloadOnPlay = false;
+				video.poster = (event.matches ? wide : tall).dataset.poster;
+				video.load();
+				if (position > 0)
+					video.currentTime = position;
+				if (resume)
+					startPlayback();
+			};
 		}
 
 		video.addEventListener('play', updatePlayState);

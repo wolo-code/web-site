@@ -958,6 +958,7 @@ html.dark-mode #message > .about-page {
 
 .about-demo-video {
 	display: block;
+	aspect-ratio: 9 / 16;
 	width: 100%;
 	height: auto;
 	cursor: pointer;
@@ -1114,16 +1115,14 @@ html.dark-mode #message > .about-page {
 /* The walkthrough pairs the same meeting place with the phone demonstration. */
 .about-how {
 	display: grid;
-	grid-template-columns: 300px minmax(0, 1fr);
-	grid-template-rows: auto auto;
-	gap: 1.5rem clamp(2rem, 6vw, 6rem);
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
 	align-content: center;
 	padding-inline: 5%;
 }
 
 .about-how .about-demo {
-	grid-area: 1 / 1 / 3 / 2;
-	align-self: center;
+	margin-block: 0;
 }
 
 .about-how .about-section-head {
@@ -1368,6 +1367,27 @@ html.dark-mode #message .about-page .about-data-use {
 
 /* Responsive breakpoints */
 @media (min-width: 861px) {
+	.about-how .about-demo {
+		width: 100%;
+	}
+
+	.about-demo-video {
+		aspect-ratio: 16 / 9;
+	}
+
+	#message .about-steps {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	#message .about-step {
+		padding-left: 0;
+	}
+
+	.about-step::before {
+		position: static;
+		margin-bottom: .6rem;
+	}
+
 	/* Align the first visible letters with the airport photo, excluding line leading. */
 	#message .about-explorer > p {
 		text-box: trim-start cap alphabetic;
@@ -1383,12 +1403,11 @@ html.dark-mode #message .about-page .about-data-use {
 		margin-top: 18px;
 	}
 
-	.about-explorer, .about-how .about-demo {
+	.about-explorer {
 		grid-area: auto;
 	}
 
 	.about-how {
-		grid-template-columns: minmax(0, 1fr);
 		padding-inline: 0;
 	}
 

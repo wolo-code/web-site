@@ -39,7 +39,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(.+)\.ico$ Resource/$1.ico [END]
 
 RewriteCond %{DOCUMENT_ROOT}/Resource/About/$1 -f
-RewriteRule ^about/(wolo-core\.(?:mp4|vtt)|wolo-core-poster\.png|airport\.jpg|lalbagh-(?:garden|gates)\.jpg)$ Resource/About/$1 [END]
+RewriteRule ^about/(wolo-core\.(?:mp4|vtt)|wolo-core-wide\.(?:mp4|jpg)|wolo-core-poster\.png|airport\.jpg|lalbagh-(?:garden|gates)\.jpg)$ Resource/About/$1 [END]
 
 RewriteCond %{DOCUMENT_ROOT}/Resource/$1/index.jpg -f
 RewriteRule ^(.*?)\.jpg$ Resource/$1/index.jpg [END]

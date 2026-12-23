@@ -1,4 +1,4 @@
-"""Render the standalone 16:9 About edition with Pillow and FFmpeg."""
+"""Render the 16:9 About edition with Pillow and FFmpeg."""
 from pathlib import Path
 from subprocess import Popen, PIPE, check_output
 from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageFilter
@@ -28,45 +28,14 @@ def brand(canvas, lift=14):
 
 brand(base)
 
-# The smoke comes from the camera master, before the portrait release's
-# compression passes. Resolve the lettering from 2x vector masks.
-mark = Image.open(Path(sys.argv[2])/'reveal.png').convert('RGBA')
-alpha = mark.getchannel('A')
-ink_mask = ImageChops.multiply(alpha,mark.getchannel('R').point(lambda v: 255 if v<180 else 0))
-gradient = Image.new('RGB',(1,2160))
-gradient.putdata([(round(95-74*min(1,y/1350)),round(176-49*min(1,y/1350)),
-                   round(202-54*min(1,y/1350))) for y in range(2160)])
-lockup = Image.new('RGB',mark.size,paper)
-lockup.paste('#96aeb0',(0,0,*mark.size),alpha)
-lockup.paste(gradient.resize(mark.size),(0,0,*mark.size),ink_mask)
-lockup = lockup.resize(size,Image.Resampling.LANCZOS)
-# Only the top 800 rows contain clean smoke. Keep the camera's baked
-# lettering outside the crop, and move the plume above the vector artwork.
-outline = alpha.resize(size,Image.Resampling.LANCZOS)
-smoke = Popen(ff+['-i',str(Path(__file__).with_name('logo-portrait.mp4')),
-    '-vf','crop=1080:800:0:0,scale=1920:1422:flags=lanczos',
-    '-frames:v','65','-pix_fmt','rgb24','-f','rawvideo','-'],stdout=PIPE)
-
-def reveal(n):
-    if n >= 65:
-        return lockup
-    shot = Image.frombytes('RGB',(1920,1422),smoke.stdout.read(1920*1422*3))
-    if n == 64 and smoke.wait():
-        raise RuntimeError('Smoke footage could not be decoded')
-    # Key out the neutral studio backdrop before compositing the single mark.
-    delta = ImageChops.difference(shot,Image.new('RGB',shot.size,(184,191,193)))
-    r,g,b = delta.split()
-    matte = ImageChops.lighter(r,ImageChops.lighter(g,b)).point(lambda v: round(255*ease((v-5)/48)))
-    strength = 1-ease((n-42)/22)
-    edge = Image.new('L',(1,1422))
-    edge.putdata([round(255*strength*(1-ease((y-1120)/300))) for y in range(1422)])
-    y = -round(270+1140*ease((n-13)/53))
-    canvas = Image.new('RGB',size,paper)
-    canvas.paste(shot,(0,y),ImageChops.multiply(matte,edge.resize(shot.size)))
-    # Both lines emerge together. Never crossfade two different letter shapes.
-    opacity = ease((n-33)/12)
-    canvas.paste(lockup,(0,0),outline.point(lambda v: round(v*opacity)))
-    return canvas
+def reveal(frame):
+    # Key the original grey backdrop to paper while preserving smoke and ink.
+    shot = frame.crop((0,716,1080,1324))
+    grey = Image.new('RGB',shot.size,frame.getpixel((12,1600)))
+    r,g,b = ImageChops.difference(shot,grey).split()
+    delta = ImageChops.lighter(r,ImageChops.lighter(g,b))
+    matte = delta.point(lambda v: round(255*ease((v-3)/80)))
+    return Image.composite(shot,Image.new('RGB',shot.size,paper),matte).resize(size)
 
 def ease(x):
     return (1-cos(pi*min(1,max(0,x))))/2
@@ -183,7 +152,7 @@ def closing(f,n):
 
 def layout(f,n):
     if n < 96:
-        return reveal(n)
+        return reveal(f)
     c = base.copy()
     start,title,accent,sub = next(b for b in reversed(beats) if n>=b[0])
     if n < 538:
