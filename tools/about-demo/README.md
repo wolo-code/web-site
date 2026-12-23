@@ -10,7 +10,13 @@ The scene cuts and crops match the 1,627-frame portrait master. Check them again
 
 Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the timed captions shown by the CC button. Caption edits do not require an MP4 render. The separate `tools/about-demo/captions.txt` contains the airport and pillar narration script.
 
-## Current edition
+## Speech and highlight pass
+
+Run `python3 tools/about-demo/finish_portrait.py` with Pillow and FFmpeg before rendering the wide edition. It uses the portrait master at 74cf8fd so repeated runs never stack the glow or voice edits. It refreshes the portrait MP4 and poster. Both scripts accept the `FFMPEG` executable path.
+
+The mix reuses “Code” from the original host dialogue (01-guest.wav, 0.707–1.077 seconds), stored in voice/code.flac. The first edit moves the opening word earlier using the isolated narrator track. The second places “Code” in the pause before the typing instruction. Word highlights follow the guest recording at 30.13, 30.70 and 31.23 seconds.
+
+## Original portrait edition
 
 Run `python3 tools/about-demo/release.py` from the site repository on macOS with Swift and FFmpeg. The script reads the logo and its audio from 97f1832 and the Lalbagh master from 5f5e2f2. Both revisions must be available locally. The four-gate zoom in `Garden.swift` opens with “Meet me at the park” over piano. Frame 165 supplies the poster and embedded cover. The original narration resumes at “One address”. The script warms the highlights, adds stationary grain after the garden, dissolves into the call and renders the store badges from the site SVGs. The final film runs 54.2 seconds. The checked-in WebVTT cues include the lead.
 

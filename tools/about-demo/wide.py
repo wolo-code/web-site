@@ -22,9 +22,9 @@ plate = Image.new('L',(412,142))
 ImageDraw.Draw(plate).rounded_rectangle((6,6,405,135),radius=34,fill=115)
 plate = plate.filter(ImageFilter.GaussianBlur(2))
 
-def brand(canvas):
-    canvas.paste('white',(70,880,482,1022),plate)
-    canvas.paste('#086e7c',(98,907,454,994),mask)
+def brand(canvas, lift=0):
+    canvas.paste('white',(70,880-lift,482,1022-lift),plate)
+    canvas.paste('#086e7c',(98,907-lift,454,994-lift),mask)
 
 brand(base)
 
@@ -101,7 +101,7 @@ def landscape(n, start, title, accent, sub):
     else:
         pic = airport
     c = Image.composite(ink,pic,shade)
-    brand(c)
+    brand(c, 14 if n < 282 else 0)
     d = ImageDraw.Draw(c)
     y = 68 + round(20*(1-ease((n-start)/10)))
     if start == 282:
@@ -116,7 +116,9 @@ def landscape(n, start, title, accent, sub):
         ImageDraw.Draw(label).text((949,45),beats[0][3].replace('\n',', '),
             font=fonts[38],fill='white',anchor='rm',stroke_width=2,stroke_fill=(0,25,32,110))
         opacity = ease((235-n)/15)
-        c.paste(label,(890,906),label.getchannel('A').point(lambda v: round(v*opacity)))
+        halo = label.getchannel('A').filter(ImageFilter.GaussianBlur(6))
+        c.paste('#e2ffff',(890,892,1850,982),halo.point(lambda v: round(v*.35*opacity)))
+        c.paste(label,(890,892),label.getchannel('A').point(lambda v: round(v*opacity)))
     return c
 
 def closing(f,n):
@@ -196,5 +198,4 @@ writer.stdin.close()
 if reader.wait() or writer.wait() or n!=1627:
     raise RuntimeError(f'Check render and source duration ({n} frames)')
 captions = source.with_suffix('.vtt').read_text()
-captions = captions.replace('Wolo turns', 'Wolo Code turns').replace('Open Wolo and', 'Open Wolo Code and')
 out.with_suffix('.vtt').write_text(captions)

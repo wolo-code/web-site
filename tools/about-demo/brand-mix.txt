@@ -1,0 +1,7 @@
+[1:a]aresample=48000,atrim=start=8.30:end=8.847,asetpts=PTS-STARTPTS,afade=out:st=0.528:d=0.018,pan=stereo|c0=c0|c1=c0,asplit[old][new];
+[old]volume=-0.985,adelay=21033:all=1[remove];
+[new]adelay=20716:all=1[move];
+[2:a]aresample=48000,pan=stereo|c0=c0|c1=c0,asplit[a][b];
+[a]volume=1.72,adelay=21226:all=1[first];
+[b]atempo=1.18,volume=1.58,adelay=33002:all=1[second];
+[0:a][remove][move][first][second]amix=inputs=5:duration=first:normalize=0[mix]
