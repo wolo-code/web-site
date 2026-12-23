@@ -53,7 +53,7 @@ beats = [
  (282,'At the airport','A pillar number','tells you exactly where'),
  (378,'“Meet me at','pillar #11”',''),
  (441,'“one-one”','or “eleven”',''),
- (538,'Imagine','invisible pillars','Each with a 1 m radius'),
+ (538,'Imagine','invisible pillars','Each with a radius of 1 m'),
  (631,'One big number','Just three words',''),
  (731,'For example','Lalbagh\nGlass House',''),
  (838,'Meeting someone?','Ask for their\nWolo Code',''),

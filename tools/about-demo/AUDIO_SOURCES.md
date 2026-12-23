@@ -2,9 +2,13 @@
 
 ## Current 54.2-second wide and portrait editions
 
+Both editions use the continuous piano opening from 5450cb8 and the original walkthrough music in 74cf8fd. The mix uses the isolated narrator and dialogue recordings to replace the two spoken brand cues. Both use the complete phrase from the host in voice/dialogue.flac, with a slight pitch adjustment on the first cue. The isolated keyboard stem reduces typing volume under the second cue. The historical recording credits below still apply.
+
+## Archived Meeting Point edition
+
 “Meeting Point” was generated with OpenAI Sound specifically for the Wolo Code demo. The prompt described a gentle instrumental at 89 bpm with felt piano, guitar, bass and brushed percussion. No existing recording, artist or song was supplied as a musical reference. The exported score repeats a passage with a 640 ms crossfade and preserves the final chord. The WAV and MP3 are in the workspace exports directory. Generation does not establish exclusivity or guarantee clearance.
 
-The audio mix in `brand-mix.txt` uses the new score exclusively. It draws on the existing voice and logo recordings described below, plus the sibling shorts project’s isolated dialogue, keyboard and meeting stems saved under `voice/` as FLAC. The last word of the closing line comes from “See the exact spot”. The mix leaves a pause after “Wolo Code”, compresses speech gently, lowers keyboard sounds and ducks music under the voices. The previous music tracks are absent from this mix. This record does not confirm independent clearance of the pre-existing speech and sound effects.
+The mix at a446ba4 used this score exclusively. It draws on the existing voice and logo recordings described below, plus the sibling shorts project’s isolated dialogue, keyboard and meeting stems saved under `voice/` as FLAC. The last word of the closing line comes from “See the exact spot”. The mix leaves a pause after “Wolo Code”, compresses speech gently, lowers keyboard sounds and ducks music under the voices. The previous music tracks are absent from this mix. This record does not confirm independent clearance of the pre-existing speech and sound effects.
 
 ## Earlier edition
 

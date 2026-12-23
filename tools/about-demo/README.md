@@ -17,12 +17,12 @@ From the site repository, run these commands with Playwright Chromium, Pillow, F
 ```sh
 frames=$(mktemp -d)
 python3 tools/about-demo/refresh_scenes.py ../../../shorts "$frames"
-python3 tools/about-demo/finish_portrait.py "$frames" ../../exports/meeting-point.wav
+python3 tools/about-demo/finish_portrait.py "$frames"
 ```
 
-The portrait pass overlays the revised radius heading and map descent. The mix uses the complete Meeting Point instrumental and separate speech and effects tracks. See [audio sources](AUDIO_SOURCES.md). It uses the portrait master at 74cf8fd so repeated runs never stack the animation or voice edits. It refreshes the portrait MP4 and poster. Both scripts accept the `FFMPEG` executable path.
+The portrait pass uses the master at 74cf8fd for the original picture and walkthrough music. It applies the garden caption, pillar heading, SVG chat bubbles and map descent. The wide render takes the finished soundtrack directly from the portrait MP4.
 
-The mix reuses “Code” from the original host dialogue (01-guest.wav, 0.707–1.077 seconds), stored in voice/code.flac. The first edit moves the opening word earlier using the isolated narrator track. The second places “Code” in the pause before the typing instruction. Word enlargements follow the guest recording at 30.13, 30.70 and 31.20 seconds.
+The mix uses the piano lead from the earlier release and one continuous “Wolo Code” from the host at 2.352–3.045 seconds in voice/dialogue.flac. The timing and gain differ between the two lines. The word pulses in call.js use fixed positions for the three words and closing slash. Run refresh_scenes.py after changing the animation.
 
 ## Original portrait edition
 
