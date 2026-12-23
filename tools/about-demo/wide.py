@@ -1,0 +1,118 @@
+"""Render the standalone 16:9 About edition with Pillow and FFmpeg."""
+from pathlib import Path
+from subprocess import Popen, PIPE, check_output
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+from math import cos, pi
+import os, sys
+
+assets = Path(__file__).resolve().parents[2] / 'Root/Resource/About'
+source = assets / 'wolo-core.mp4'
+out = Path(sys.argv[1])
+ff = [os.getenv('FFMPEG', 'ffmpeg'), '-loglevel', 'error']
+size = (1920,1080)
+garden = Image.open(assets / 'lalbagh-gates.jpg').convert('RGB')
+base = Image.new('RGB', size, '#06252e')
+draw = ImageDraw.Draw(base)
+for r in range(240,1200,90):
+    draw.ellipse((1400-r,540-r,1400+r,540+r), outline='#10343c', width=2)
+fonts = {s: ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf',s)
+         for s in (38,52,78,90)}
+still = check_output(ff+['-ss','16','-i',str(source),'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])
+logo = Image.frombytes('RGB',(1080,1920),still).crop((362,68,718,155))
+mask = logo.getchannel('R').point(lambda v: max(0,min(255,(237-v)*2)))
+intro = base.copy()
+base.paste('#9debe7',(104,98,460,185),mask)
+
+def ease(x):
+    return (1-cos(pi*min(1,max(0,x))))/2
+
+def panel(canvas, image, w, h, cx=1370, radius=42):
+    shape = Image.new('L',(w,h))
+    ImageDraw.Draw(shape).rounded_rectangle((0,0,w-1,h-1),radius,255)
+    canvas.paste(image.resize((w,h),Image.Resampling.BILINEAR),(cx-w//2,540-h//2),shape)
+
+# Frame, title, accent, supporting copy.
+beats = [
+ (96,'“Meet me at','the park”','Lalbagh Botanical Garden\nBengaluru'),
+ (155,'One address.','Hundreds of\nmeeting spots',''),
+ (235,'But where','exactly?',''),
+ (282,'At the airport','A pillar number','tells you exactly where'),
+ (378,'“Meet me at','pillar #11”',''),
+ (441,'“one-one”','or “eleven”',''),
+ (538,'Imagine','invisible pillars','Each covering a metre'),
+ (631,'One big number','Just three words',''),
+ (731,'For example','Lalbagh\nGlass House',''),
+ (838,'Meeting someone?','Ask for their\nWolo Code',''),
+ (953,'Open Wolo Code','Type the words',''),
+ (1110,'See the','exact spot',''),
+ (1200,'Tap Navigate','Walk straight\nthere',''),
+ (1362,'Right on the spot','Zero friction',''),
+ (1468,'Three words.','Your exact spot.',''),
+]
+def layout(f,n):
+    c = base.copy()
+    if n < 96:
+        c = intro.copy()
+        panel(c,f.crop((0,350,1080,1430)),1000,1000,960,80)
+        return c
+    start,title,accent,sub = next(b for b in reversed(beats) if n>=b[0])
+    d = ImageDraw.Draw(c)
+    y = 365 + round(22*(1-ease((n-start)/10)))
+    for label,s,color in [(title,78,'#fffaf0'),(accent,90,'#83e6dc'),(sub,38,'#daece9')]:
+        for line in label.splitlines():
+            font = fonts[s]
+            while font.getlength(line)>715:
+                font = font.font_variant(size=font.size-2)
+            d.text((108,y),line,font=font,fill=color,anchor='lt')
+            y += font.size+14
+        y += 18
+    if n<282:
+        z = ease((n-135)/120)
+        w = 1774/(4**z)
+        h = w*(.5+.34*z)
+        x,y = 887+165*z,443-17*z
+        pic = garden.transform((1040,round(1040*h/w)),Image.Transform.EXTENT,
+            (x-w/2,y-h/2,x+w/2,y+h/2),Image.Resampling.BICUBIC)
+        panel(c,pic,*pic.size)
+    elif n<538:
+        panel(c,f.crop((0,470,1080,1286)),1040,786)
+    elif n<838:
+        panel(c,f.crop((0,470,1080,1918)),756,1014)
+    elif n<953:
+        panel(c,f.crop((0,403,1080,1530)),930,970)
+    elif n<1362:
+        panel(c,f.crop((180,287,900,1680)),524,1014,radius=57)
+    elif n<1468:
+        panel(c,f.crop((0,310,1080,1600)),840,1004)
+    else:
+        panel(c,f.crop((0,640,1080,1920)),810,960)
+    return c
+
+raw = ['-f','rawvideo','-pix_fmt','rgb24']
+reader = Popen(ff+['-i',str(source),'-map','0:v:0',*raw,'-'],stdout=PIPE)
+writer = Popen(ff+['-y',*raw,'-s','1920x1080','-r','30','-i','-','-i',str(source),
+    '-map','0:v','-map','1:a','-c:a','copy','-c:v','libx264','-preset','veryfast',
+    '-crf','16','-g','60','-pix_fmt','yuv420p','-movflags','+faststart',str(out)],stdin=PIPE)
+n = 0
+while data := reader.stdout.read(1080*1920*3):
+    # Hold the last clean crop while the portrait master changes layout.
+    if 532 <= n < 538 or 945 <= n < 953 or 1340 <= n < 1362:
+        writer.stdin.write(previous.tobytes())
+        n += 1
+        continue
+    frame = layout(Image.frombytes('RGB',(1080,1920),data),n)
+    if n in (96,282,538,838,953,1362,1468):
+        prior,cut = previous,n
+    if n>=96 and n<cut+10:
+        frame = Image.blend(prior,frame,ease((n-cut+1)/10))
+    if n==125:
+        frame.save(out.with_suffix('.jpg'),quality=95)
+    writer.stdin.write(frame.tobytes())
+    previous = frame
+    n += 1
+writer.stdin.close()
+if reader.wait() or writer.wait() or n!=1627:
+    raise RuntimeError(f'Check render and source duration ({n} frames)')
+captions = source.with_suffix('.vtt').read_text()
+captions = captions.replace('Wolo turns', 'Wolo Code turns').replace('Open Wolo and', 'Open Wolo Code and')
+out.with_suffix('.vtt').write_text(captions)

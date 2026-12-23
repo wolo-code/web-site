@@ -1,5 +1,11 @@
 # About video
 
+## Standalone wide edition
+
+Run `python3 tools/about-demo/wide.py /tmp/wolo-core-wide.mp4` on macOS with Pillow and FFmpeg. Set `FFMPEG` to the executable path if needed. The output directory must exist. The renderer produces a 1920 × 1080 MP4, a JPEG poster and a matching external WebVTT file. It leaves the About player unchanged.
+
+The scene cuts and crops match the 1,627-frame portrait master. Check them again when replacing that master. The wide edition uses the four-gate illustration for the opening zoom and copies the stereo track directly.
+
 ## Captions
 
 Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the timed captions shown by the CC button. Caption edits do not require an MP4 render. The separate `tools/about-demo/captions.txt` contains the airport and pillar narration script.
