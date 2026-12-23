@@ -1114,6 +1114,7 @@ html.dark-mode #message > .about-page {
 
 /* The walkthrough pairs the same meeting place with the phone demonstration. */
 .about-how {
+	counter-reset: step;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 1.5rem;
@@ -1141,7 +1142,7 @@ html.dark-mode #message > .about-page {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	counter-reset: step;
+	counter-reset: step 1;
 }
 
 #message .about-step {
@@ -1376,14 +1377,14 @@ html.dark-mode #message .about-page .about-data-use {
 	}
 
 	#message .about-steps {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	#message .about-step {
+	#message .about-steps .about-step {
 		padding-left: 0;
 	}
 
-	.about-step::before {
+	.about-steps .about-step::before {
 		position: static;
 		margin-bottom: .6rem;
 	}

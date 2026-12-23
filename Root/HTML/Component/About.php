@@ -114,14 +114,13 @@ $woloExamples = [
 		<section id='how_wolo_works' class='about-section about-how' aria-labelledby='about-how-heading'>
 			<div class='about-section-head'>
 				<h2 id='about-how-heading'>Where should we meet?</h2>
-				<p>&ldquo;I&rsquo;m at Lalbagh&rdquo; could leave your guest at the park gate while you wait by the Glass House. Here&rsquo;s how to meet at the same spot.</p>
+			</div>
+			<div class='about-step'>
+				<h3>Pick any spot</h3>
+				<p>Tap the spot on the map where you want to meet, or let the app pick up your location. Wolo Code shows the code for the nearest virtual pillar, always within a meter</p>
 			</div>
 			<?php require __DIR__ . '/../Fragment/About_demo.php'; ?>
-			<ol class='about-steps'>
-				<li class='about-step'>
-					<h3>Pick any spot</h3>
-					<p>Tap the map where you want to meet. Wolo shows the code for the nearest virtual pillar.</p>
-				</li>
+			<ol class='about-steps' start='2'>
 				<li class='about-step'>
 					<h3>Share the code, link or label</h3>
 					<p>Say &ldquo;Bengaluru, leopard lotus guitar&rdquo;, send the map link or share a Wolo Code label with the full address. Outside a city, use the region and its index with the three words</p>
