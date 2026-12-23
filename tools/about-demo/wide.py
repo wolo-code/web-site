@@ -1,7 +1,7 @@
 """Render the standalone 16:9 About edition with Pillow and FFmpeg."""
 from pathlib import Path
 from subprocess import Popen, PIPE, check_output
-from PIL import Image, ImageDraw, ImageFont, ImageChops
+from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageFilter
 from math import cos, pi
 import os, sys
 
@@ -18,7 +18,15 @@ fonts = {s: ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.tt
 still = check_output(ff+['-ss','16','-i',str(source),'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])
 logo = Image.frombytes('RGB',(1080,1920),still).crop((362,68,718,155))
 mask = logo.getchannel('R').point(lambda v: max(0,min(255,(237-v)*2)))
-base.paste('#147c8c',(98,907,454,994),mask)
+plate = Image.new('L',(412,142))
+ImageDraw.Draw(plate).rounded_rectangle((6,6,405,135),radius=34,fill=208)
+plate = plate.filter(ImageFilter.GaussianBlur(2))
+
+def brand(canvas):
+    canvas.paste('white',(70,880,482,1022),plate)
+    canvas.paste('#086e7c',(98,907,454,994),mask)
+
+brand(base)
 
 def reveal(frame):
     # Key the original grey backdrop to paper while preserving smoke and ink.
@@ -53,14 +61,33 @@ beats = [
  (1110,'See the','exact spot',''),
  (1200,'Tap Navigate','Walk straight\nthere',''),
  (1362,'Right on the spot','Zero friction',''),
- (1468,'Three words.','Your exact spot.',''),
 ]
 # Keep the gates and pillar clear of the upper title band.
-airport = Image.open(assets / 'airport.jpg').convert('RGB').crop((0,96,1080,704)).resize(size)
+airport = Image.open(Path(__file__).with_name('airport-wide.png')).convert('RGB').resize(size)
 shade = Image.new('L',(1,1080))
 shade.putdata([round(213*(1-ease(y/390)) + 158*ease((y-790)/290)) for y in range(1080)])
 shade = shade.resize(size)
 ink = Image.new('RGB',size,'#031e27')
+
+# Scale only the printed pin about its tip in the garden artwork.
+pin_mask = Image.new('L',garden.size)
+pen = ImageDraw.Draw(pin_mask)
+pen.ellipse((1015,319,1088,393),255)
+pen.polygon([(1019,373),(1051,426),(1084,373)],255)
+pin_mask = pin_mask.filter(ImageFilter.GaussianBlur(0.7))
+
+def breathe(pic,n,left,top,scale):
+    pulse = 1 + .038*(1-cos(2*pi*(n-96)/82))
+    k = scale/pulse
+    transform = (k,0,1051+(left-1051)/pulse,0,k,426+(top-426)/pulse)
+    # Restrict resampling to the moving marker's bounding box.
+    x = int((1051-left)/scale)-140
+    y = int((426-top)/scale)-355
+    a,b,c,d,e,f = transform
+    local = (a,b,c+x*k,d,e,f+y*k)
+    def patch(source):
+        return source.transform((280,364),Image.Transform.AFFINE,local,Image.Resampling.BICUBIC)
+    pic.paste(patch(garden),(x,y),patch(pin_mask))
 
 def landscape(n, start, title, accent, sub):
     if n < 282:
@@ -70,10 +97,11 @@ def landscape(n, start, title, accent, sub):
         x,y = 887+165*z,443-120*z
         pic = garden.transform(size,Image.Transform.EXTENT,
             (x-w/2,y-h/2,x+w/2,y+h/2),Image.Resampling.BICUBIC)
+        breathe(pic,n,x-w/2,y-h/2,w/1920)
     else:
         pic = airport
     c = Image.composite(ink,pic,shade)
-    c.paste('#ffffff',(98,907,454,994),mask)
+    brand(c)
     d = ImageDraw.Draw(c)
     y = 68 + round(20*(1-ease((n-start)/10)))
     if start == 282:
@@ -83,8 +111,12 @@ def landscape(n, start, title, accent, sub):
     while font.getlength(headline)>1720:
         font = font.font_variant(size=font.size-2)
     d.text((960,y),headline,font=font,fill='white',anchor='mt')
-    if sub:
-        d.text((960,y+118),sub.replace('\n',', '),font=fonts[38],fill='white',anchor='mt')
+    if n < 235:
+        label = Image.new('RGBA',(960,90))
+        ImageDraw.Draw(label).text((949,45),beats[0][3].replace('\n',', '),
+            font=fonts[38],fill='white',anchor='rm',stroke_width=2,stroke_fill=(0,25,32,110))
+        opacity = ease((235-n)/15)
+        c.paste(label,(890,906),label.getchannel('A').point(lambda v: round(v*opacity)))
     return c
 
 def closing(f,n):
@@ -97,7 +129,7 @@ def closing(f,n):
     pen.polygon([(40,302),(200,498),(360,302)],255)
     pen.ellipse((117,113,283,279),0)
     c.paste('#168da2',(860,100,1060,350),pin.resize((200,250)))
-    phrase = 'Three words. Your exact spot.'
+    phrase = 'Three words — Your exact spot'
     d.text((960,423),phrase,font=fonts[90],fill='#007889',anchor='mt')
     if n>=1503:
         # Keep the original link, animated glints and store artwork together.
