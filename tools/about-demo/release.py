@@ -18,6 +18,8 @@ with tempfile.TemporaryDirectory() as directory:
     extract('5f5e2f2', work / 'master.mp4')
     subprocess.run(['swift', here / 'EndCard.swift', work], check=True)
     subprocess.run(['swift', here / 'Garden.swift', work], check=True)
+    subprocess.run([ffmpeg, '-v', 'error', '-i', work / 'garden-165.jpg',
+                    work / 'cover.png'], check=True)
     # Extend the last garden frame across the start of the call at frame 742.
     # Both dissolves preserve the master audio timeline after the 96-frame lead.
     filters = (
@@ -37,17 +39,22 @@ with tempfile.TemporaryDirectory() as directory:
         "b='0/0 .70/.70 1/.922':enable='gte(t,9.5)',format=yuv420p,"
         "noise=c0s=3:c0f=u:enable='gte(t,9.5)'[video];"
         '[0:a]atrim=end=3.2,afade=out:st=2.7:d=0.5[lead];'
-        '[1:a]afade=in:d=0.12[main];'
+        # Let the viewer read the invitation before the narrator enters at "One address".
+        '[4:a]atrim=end=2.08,afade=in:d=0.12,volume=0.45[piano];'
+        '[1:a]atrim=start=1.82,asetpts=PTS-STARTPTS[narration];'
+        '[piano][narration]acrossfade=d=0.26[main];'
         '[lead][main]concat=n=2:v=0:a=1,apad=whole_dur=54.2[audio]'
     )
     subprocess.run([
         ffmpeg, '-v', 'error', '-i', work / 'logo.mp4', '-i', work / 'master.mp4',
         '-framerate', '30', '-i', work / '%03d.png',
-        '-framerate', '30', '-i', work / 'garden-%03d.jpg', '-filter_complex', filters,
-        '-map', '[video]', '-map', '[audio]', '-map', '1:v:1',
+        '-framerate', '30', '-i', work / 'garden-%03d.jpg',
+        '-i', here / 'prelude.flac', '-i', work / 'cover.png', '-filter_complex', filters,
+        '-map', '[video]', '-map', '[audio]', '-map', '5:v:0',
         '-c:v:0', 'libx264', '-preset', 'fast', '-crf', '19', '-g', '60',
         '-colorspace:v:0', 'bt709', '-color_primaries:v:0', 'bt709', '-color_trc:v:0', 'bt709',
         '-c:a', 'aac', '-b:a', '224k', '-c:v:1', 'copy', '-disposition:v:1', 'attached_pic',
         '-movflags', '+faststart', work / 'finished.mp4'
     ], check=True)
+    (here.parents[1] / film).with_name('wolo-core-poster.png').write_bytes((work / 'cover.png').read_bytes())
     (here.parents[1] / film).write_bytes((work / 'finished.mp4').read_bytes())

@@ -15,10 +15,10 @@ func ease(_ progress: Double) -> Double {
     (1 - cos(.pi * min(1, max(0, progress)))) / 2
 }
 
-func line(_ text: String, size: CGFloat, top: CGFloat, opacity: CGFloat, color: NSColor = .white) {
+func line(_ text: String, size: CGFloat, top: CGFloat, opacity: CGFloat, color: NSColor = .white, tracking: CGFloat = -3.5) {
     let style: [NSAttributedString.Key: Any] = [
         .font: NSFont.systemFont(ofSize: size, weight: .bold),
-        .kern: -3.5, .strokeWidth: -1.2, .foregroundColor: color.withAlphaComponent(opacity)
+        .kern: tracking, .strokeWidth: -1.2, .foregroundColor: color.withAlphaComponent(opacity)
     ]
     let bounds = text.size(withAttributes: style)
     text.draw(at: NSPoint(x: (1080 - bounds.width) / 2,
@@ -72,12 +72,17 @@ for frame in 0...193 {
         let headings = 1 - ease((n - 166) / 13)
         let title = headings * ease((n - 6) / 12)
         line("“Meet me at", size: 98, top: 244, opacity: title)
-        line("Lalbagh”", size: 132, top: 346, opacity: title, color: accent)
+        line("the park”", size: 132, top: 346, opacity: title, color: accent)
+        let location = headings * ease((n - 26) / 12)
+        teal.withAlphaComponent(0.84 * location).setFill()
+        NSBezierPath(roundedRect: NSRect(x: 130, y: 1304, width: 820, height: 80),
+                     xRadius: 40, yRadius: 40).fill()
+        line("Lalbagh Botanical Garden, Bengaluru", size: 46, top: 551, opacity: location, tracking: -1)
         let scale = headings * ease((n - 53) / 12)
         line("One address.", size: 82, top: 1225, opacity: scale)
         line("Hundreds of", size: 82, top: 1314, opacity: scale)
         line("meeting spots", size: 82, top: 1403, opacity: scale)
-        line("Where exactly?", size: 114, top: 1545, opacity: headings * ease((n - 134) / 12), color: accent)
+        line("But where exactly?", size: 98, top: 1545, opacity: headings * ease((n - 134) / 12), color: accent)
         NSGraphicsContext.current = nil
         try bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.98])!
             .write(to: output.appendingPathComponent(String(format: "garden-%03d.jpg", frame)))

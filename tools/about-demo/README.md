@@ -6,7 +6,7 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
-Run `python3 tools/about-demo/release.py` from the site repository on macOS with Swift and FFmpeg. The script reads the logo and its audio from 97f1832 and the Lalbagh master from 5f5e2f2. Both revisions must be available locally. It keeps the poster, adds a 3.2-second lead, renders the four-gate zoom with `Garden.swift`, warms the highlights and adds stationary grain after the garden, dissolves into the call and renders the store badges from the site SVGs. The final film runs 54.2 seconds. The checked-in WebVTT cues include the lead.
+Run `python3 tools/about-demo/release.py` from the site repository on macOS with Swift and FFmpeg. The script reads the logo and its audio from 97f1832 and the Lalbagh master from 5f5e2f2. Both revisions must be available locally. The four-gate zoom in `Garden.swift` opens with “Meet me at the park” over piano. Frame 165 supplies the poster and embedded cover. The original narration resumes at “One address”. The script warms the highlights, adds stationary grain after the garden, dissolves into the call and renders the store badges from the site SVGs. The final film runs 54.2 seconds. The checked-in WebVTT cues include the lead.
 
 ## Lalbagh master
 

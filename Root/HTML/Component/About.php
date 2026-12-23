@@ -47,7 +47,8 @@ $woloExamples = [
 				<?php } ?>
 			</div>
 			<figcaption>
-				<strong>&ldquo;Meet me at Lalbagh&rdquo; &mdash; but <span class="about-question">where exactly</span>?</strong>
+				<strong>&ldquo;Meet me at the park&rdquo; &mdash; but <span class="about-question">where exactly</span>?</strong>
+				Lalbagh Botanical Garden, Bengaluru<br>
 				One address covers the whole garden. Share your city and three words to show exactly where you&rsquo;re waiting.
 			</figcaption>
 		</figure>
