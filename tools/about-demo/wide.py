@@ -19,7 +19,7 @@ still = check_output(ff+['-ss','16','-i',str(source),'-frames:v','1','-f','rawvi
 logo = Image.frombytes('RGB',(1080,1920),still).crop((362,68,718,155))
 mask = logo.getchannel('R').point(lambda v: max(0,min(255,(237-v)*2)))
 plate = Image.new('L',(412,142))
-ImageDraw.Draw(plate).rounded_rectangle((6,6,405,135),radius=34,fill=208)
+ImageDraw.Draw(plate).rounded_rectangle((6,6,405,135),radius=34,fill=115)
 plate = plate.filter(ImageFilter.GaussianBlur(2))
 
 def brand(canvas):
