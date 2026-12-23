@@ -1,5 +1,13 @@
 # Wolo Code demo audio sources
 
+## Current 54.2-second wide and portrait editions
+
+“Meeting Point” was generated with OpenAI Sound specifically for the Wolo Code demo. The prompt described a gentle instrumental at 89 bpm with felt piano, guitar, bass and brushed percussion. No existing recording, artist or song was supplied as a musical reference. The exported score repeats a passage with a 640 ms crossfade and preserves the final chord. The WAV and MP3 are in the workspace exports directory. Generation does not establish exclusivity or guarantee clearance.
+
+The audio mix in `brand-mix.txt` uses the new score exclusively. It draws on the existing voice and logo recordings described below, plus the sibling shorts project’s isolated dialogue, keyboard and meeting stems saved under `voice/` as FLAC. The last word of the closing line comes from “See the exact spot”. The mix leaves a pause after “Wolo Code”, compresses speech gently, lowers keyboard sounds and ducks music under the voices. The previous music tracks are absent from this mix. This record does not confirm independent clearance of the pre-existing speech and sound effects.
+
+## Earlier edition
+
 This record covers the 48.33-second [About video](../../Root/Resource/About/wolo-core.mp4). The [English captions](../../Root/Resource/About/wolo-core.vtt) and [opening script](captions.txt) are separate from the mix.
 
 ## Opening music · 0:05–0:22.800

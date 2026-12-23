@@ -34,27 +34,21 @@ def accent_frame(frame,n):
     for i,(start,end) in enumerate([(904,921),(921,936),(936,945)]):
         if not start <= n < end:
             continue
-        lo,hi = groups[i]
-        scale = 1 + .19*sin(pi*(n-start)/(end-start))**2
-        word = row.crop((lo-2,0,hi+3,92))
-        width = round(word.width*scale)
-        height = round(word.height*scale)
-        extra = width-word.width
-        # Share the extra width among the following spaces and the right margin.
-        # Sample the fading bubble above the lettering, including the
-        # changing backdrop near the end of the call.
+        # Reserve the full gap even at the peak of the animation. Keep the
+        # start of the first word under the city, then lay out the row in order.
+        pulse = sin(pi*(n-start)/(end-start))**2
         canvas = row.crop((0,0,575,8)).resize((575,120))
+        x = groups[0][0]-2
         for j,(left,right) in enumerate(groups):
             glyph = row.crop((left-2,0,right+3,92))
-            shift = 0
-            if j==i:
-                glyph = glyph.resize((width,height),Image.Resampling.BICUBIC)
-                shift = -min(extra//2,10) if i else 0
-            elif j>i:
-                shift = max(0,extra-(0 if i==0 else min(extra//2,10))-8*(j-i))
+            if j < 3:
+                scale = .90 + (.18*pulse if j==i else 0)
+                glyph = glyph.resize((round(glyph.width*scale),round(glyph.height*scale)),
+                                     Image.Resampling.LANCZOS)
             paper = row.getpixel((left,4))[0]
             alpha = glyph.getchannel('R').point(lambda v: min(255,max(0,(paper-v-4)*24)))
-            canvas.paste(glyph,(left-2+shift,(120-glyph.height)//2),alpha)
+            canvas.paste(glyph,(x,(120-glyph.height)//2),alpha)
+            x += glyph.width + (29 if j<2 else 13)
         frame.paste(canvas,(350,1216-lift))
 
 scenes = Path(sys.argv[1])
@@ -87,7 +81,10 @@ with TemporaryDirectory(dir=out.parent) as tmp:
             '-i',work/'cover.png',
             '-framerate','30','-start_number','539','-i',scenes/'radius-%d.png',
             '-framerate','30','-start_number','427','-i',scenes/'nav-%04d.png',
-            '-i',here/'prelude.flac','-i',here/'logo-air.wav',
+            '-i',Path(sys.argv[2]),'-i',here/'logo-air.wav',
+            '-i',here/'voice/lalbagh.flac','-i',here/'voice/airport-bridge.flac',
+            '-i',here/'voice/dialogue.flac','-i',here/'voice/keyboard.flac',
+            '-i',here/'voice/meeting.flac',
             '-filter_complex',filters,'-map','[v]','-map','[mix]','-map','5:v',
             '-c:v:0','libx264','-preset','veryfast','-crf','16','-g','60','-pix_fmt:v:0','yuv420p',
             '-c:a','aac','-b:a','224k','-c:v:1','copy','-disposition:v:1','attached_pic',

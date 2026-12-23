@@ -110,7 +110,14 @@ def landscape(n, start, title, accent, sub):
     font = fonts[90]
     while font.getlength(headline)>1720:
         font = font.font_variant(size=font.size-2)
-    d.text((960,y),headline,font=font,fill='white',anchor='mt')
+    if start == 441:
+        # A light band keeps both portrait title colours legible on the roof.
+        d.rounded_rectangle((435,y-28,1485,y+108),radius=38,fill=paper)
+        x = (1920-font.getlength(headline))/2
+        d.text((x,y),title,font=font,fill='#102e39',anchor='lt')
+        d.text((x+font.getlength(title+' '),y),accent,font=font,fill='#007889',anchor='lt')
+    else:
+        d.text((960,y),headline,font=font,fill='white',anchor='mt')
     if n < 235:
         label = Image.new('RGBA',(960,90))
         ImageDraw.Draw(label).text((949,45),beats[0][3].replace('\n',', '),
