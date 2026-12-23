@@ -23,4 +23,24 @@ with sync_playwright() as pw:
         page.evaluate('t => opening(t,"","",false)',(n-382)/30)
         page.screenshot(path=str(work/f'radius-{n}.png'),clip=dict(x=0,y=182,width=1080,height=268))
     render_navigation(page,shorts,work,range(427,484))
+    # Rasterize the original vector paths above delivery resolution.
+    page = browser.new_page(viewport={'width':1920,'height':1080},device_scale_factor=2)
+    page.set_content('<style>body{margin:0}svg{display:block}</style><svg id="logo"></svg>')
+    marks = [(here.parents[1]/'Root/Resource'/name).read_text()
+             for name in ('logo_wolo.svg','logo_code.svg')]
+    page.evaluate('''marks => {
+        const logo = document.querySelector('#logo');
+        logo.setAttribute('width',1920);
+        logo.setAttribute('height',1080);
+        marks.forEach((mark,i) => {
+            const svg = new DOMParser().parseFromString(mark,'image/svg+xml').documentElement;
+            const [x,y,w,h] = i ? [670,701,580,145] : [135,215,1650,438];
+            logo.appendChild(svg);
+            const b=svg.getBBox();
+            svg.setAttribute('viewBox',[b.x,b.y,b.width,b.height].join(' '));
+            svg.setAttribute('preserveAspectRatio','none');
+            for(const [k,v] of Object.entries({x,y,width:w,height:h})) svg.setAttribute(k,v);
+        });
+    }''',marks)
+    page.screenshot(path=str(work/'reveal.png'),omit_background=True)
     browser.close()

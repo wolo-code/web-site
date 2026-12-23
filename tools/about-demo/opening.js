@@ -48,7 +48,7 @@ function opening(t, garden, airport, poster) {
 		art += title('How can three words', 'point to a place?', 1);
 	} else {
 		art += title('“Meet me at', 'pillar #11”', 1-seg(t,4.98,5.23));
-		art += title('Imagine invisible pillars', 'each with a radius of 1 m', fade(5.23,8.31));
+		art += title('Imagine invisible pillars', 'each with a radius of 1m', fade(5.23,8.31));
 		art += title('One big number', 'Just three words', fade(8.31,11.65));
 		art += title('For example', 'Lalbagh Glass House', seg(t,11.65,11.95));
 	}

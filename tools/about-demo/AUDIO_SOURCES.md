@@ -2,7 +2,7 @@
 
 ## Current 54.2-second wide and portrait editions
 
-Both editions use the continuous piano opening from 5450cb8 and the original walkthrough music in 74cf8fd. The mix uses the isolated narrator and dialogue recordings to replace the two spoken brand cues. Both use the complete phrase from the host in voice/dialogue.flac, with a slight pitch adjustment on the first cue. The isolated keyboard stem reduces typing volume under the second cue. The historical recording credits below still apply.
+Both editions use the continuous piano opening from 5450cb8 and the original walkthrough music in 74cf8fd. The mix subtracts the old lines using the isolated narrator and dialogue tracks. Google AI Studio generated two complete 24 kHz takes with Gemini 3.8 Flash TTS, Gero and the Friendly style. The script uses “Woh-loh” for pronunciation. [Number explanation](voice/number.flac) begins at 20.730 seconds and [app instruction](voice/instruction.flac) at 32.133 seconds. Both are lossless copies of the generated WAV files with no internal edits. The isolated keyboard stem reduces typing volume under the second cue. The historical recording credits below still apply.
 
 ## Archived Meeting Point edition
 

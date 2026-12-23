@@ -28,14 +28,45 @@ def brand(canvas, lift=14):
 
 brand(base)
 
-def reveal(frame):
-    # Key the original grey backdrop to paper while preserving smoke and ink.
-    shot = frame.crop((0,716,1080,1324))
-    grey = Image.new('RGB',shot.size,frame.getpixel((12,1600)))
+# The smoke comes from the camera master, before the portrait release's
+# compression passes. Resolve the lettering from 2x vector masks.
+mark = Image.open(Path(sys.argv[2])/'reveal.png').convert('RGBA')
+alpha = mark.getchannel('A')
+ink_mask = ImageChops.multiply(alpha,mark.getchannel('R').point(lambda v: 255 if v<180 else 0))
+gradient = Image.new('RGB',(1,2160))
+gradient.putdata([(round(95-74*min(1,y/1350)),round(176-49*min(1,y/1350)),
+                   round(202-54*min(1,y/1350))) for y in range(2160)])
+lockup = Image.new('RGB',mark.size,paper)
+lockup.paste('#96aeb0',(0,0,*mark.size),alpha)
+lockup.paste(gradient.resize(mark.size),(0,0,*mark.size),ink_mask)
+lockup = lockup.resize(size,Image.Resampling.LANCZOS)
+smoke = Popen(ff+['-i',str(Path(__file__).with_name('logo-portrait.mp4')),
+    '-vf','crop=1080:608:0:716,hqdn3d=2:1.5:3:2,scale=1920:1080:flags=lanczos',
+    '-frames:v','96','-pix_fmt','rgb24','-f','rawvideo','-'],stdout=PIPE)
+
+def reveal(n):
+    shot = Image.frombytes('RGB',size,smoke.stdout.read(1920*1080*3))
+    if n == 95 and smoke.wait():
+        raise RuntimeError('Smoke footage could not be decoded')
+    grey = Image.new('RGB',size,(184,191,193))
     r,g,b = ImageChops.difference(shot,grey).split()
     delta = ImageChops.lighter(r,ImageChops.lighter(g,b))
     matte = delta.point(lambda v: round(255*ease((v-3)/80)))
-    return Image.composite(shot,Image.new('RGB',shot.size,paper),matte).resize(size)
+    clean = Image.composite(shot,Image.new('RGB',size,paper),matte)
+    # Use only one set of contours as the smoke clears. Suppress the
+    # original cyan ink in the smoke matte to avoid doubled outlines.
+    if n >= 65:
+        return lockup
+    if n < 21:
+        return clean
+    red,green,blue = shot.split()
+    chroma = ImageChops.subtract(blue,red)
+    neutral = chroma.point(lambda v: round(255*(1-ease((v-12)/27))))
+    density = green.point(lambda v: round(255*ease((183-v)/75)))
+    fog = ImageChops.multiply(neutral,density).filter(ImageFilter.GaussianBlur(5))
+    resolved = Image.blend(Image.new('RGB',size,paper),lockup,ease((n-24)/37))
+    resolved.paste(shot.filter(ImageFilter.GaussianBlur(2)),(0,0),fog)
+    return Image.blend(clean,resolved,ease((n-21)/14))
 
 def ease(x):
     return (1-cos(pi*min(1,max(0,x))))/2
@@ -50,10 +81,10 @@ beats = [
  (96,'“Meet me at','the park”','Lalbagh Botanical Garden\nBengaluru'),
  (155,'One address.','Hundreds of\nmeeting spots',''),
  (235,'But where','exactly?',''),
- (282,'At the airport','A pillar number','tells you exactly where'),
+ (282,'','',''),
  (378,'“Meet me at','pillar #11”',''),
  (441,'“one-one”','or “eleven”',''),
- (538,'Imagine','invisible pillars','Each with a radius of 1 m'),
+ (538,'Imagine','invisible pillars','Each with a radius of 1m'),
  (631,'One big number','Just three words',''),
  (731,'For example','Lalbagh\nGlass House',''),
  (838,'Meeting someone?','Ask for their\nWolo Code',''),
@@ -105,7 +136,7 @@ def landscape(n, start, title, accent, sub):
     d = ImageDraw.Draw(c)
     y = 68 + round(20*(1-ease((n-start)/10)))
     if start == 282:
-        title,accent,sub = 'At the airport, a pillar number','tells you exactly where',''
+        return c
     headline = (title+' '+accent).replace('\n',' ')
     font = fonts[90]
     while font.getlength(headline)>1720:
@@ -152,7 +183,7 @@ def closing(f,n):
 
 def layout(f,n):
     if n < 96:
-        return reveal(f)
+        return reveal(n)
     c = base.copy()
     start,title,accent,sub = next(b for b in reversed(beats) if n>=b[0])
     if n < 538:

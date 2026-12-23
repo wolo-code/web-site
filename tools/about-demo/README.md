@@ -2,7 +2,7 @@
 
 ## Standalone wide edition
 
-Run `python3 tools/about-demo/wide.py /tmp/wolo-core-wide.mp4` on macOS with Pillow and FFmpeg. Set `FFMPEG` to the executable path if needed. The output directory must exist. The renderer produces a 1920 × 1080 MP4, a JPEG poster and a matching external WebVTT file. It leaves the About player unchanged.
+After the scene and portrait commands below, run `python3 tools/about-demo/wide.py /tmp/wolo-core-wide.mp4 "$frames"` on macOS with Pillow and FFmpeg. Set `FFMPEG` to the executable path if needed. The output directory must exist. The renderer produces a 1920 × 1080 MP4, a JPEG poster and a matching external WebVTT file. It leaves the About player unchanged.
 
 The scene cuts and crops match the 1,627-frame portrait master. Check them again when replacing that master. The wide edition uses the four-gate illustration for the opening zoom and copies the stereo track directly.
 
@@ -22,7 +22,7 @@ python3 tools/about-demo/finish_portrait.py "$frames"
 
 The portrait pass uses the master at 74cf8fd for the original picture and walkthrough music. It applies the garden caption, pillar heading, SVG chat bubbles and map descent. The wide render takes the finished soundtrack directly from the portrait MP4.
 
-The mix uses the piano lead from the earlier release and one continuous “Wolo Code” from the host at 2.352–3.045 seconds in voice/dialogue.flac. The timing and gain differ between the two lines. The word pulses in call.js use fixed positions for the three words and closing slash. Run refresh_scenes.py after changing the animation.
+The mix keeps the earlier piano lead and uses complete Gero takes from voice/number.flac and voice/instruction.flac. The wide reveal uses the original camera footage and a 3840 × 2160 transparent render of the two logo SVGs produced by refresh_scenes.py. The word pulses in call.js use fixed positions for the three words and closing slash. Run refresh_scenes.py after changing the animation.
 
 ## Original portrait edition
 
