@@ -115,12 +115,11 @@ $woloExamples = [
 			<div class='about-section-head'>
 				<h2 id='about-how-heading'>Where should we meet?</h2>
 			</div>
-			<div class='about-step'>
-				<h3>Pick any spot</h3>
-				<p>Tap the spot on the map where you want to meet, or let the app pick up your location. Wolo Code shows the code for the nearest virtual pillar, always within a meter</p>
-			</div>
-			<?php require __DIR__ . '/../Fragment/About_demo.php'; ?>
-			<ol class='about-steps' start='2'>
+			<ol class='about-steps'>
+				<li class='about-step'>
+					<h3>Pick any spot</h3>
+					<p>Tap the spot on the map where you want to meet, or let the app pick up your location. Wolo Code shows the code for the nearest virtual pillar, always within a meter</p>
+				</li>
 				<li class='about-step'>
 					<h3>Share the code, link or label</h3>
 					<p>Say &ldquo;Bengaluru, leopard lotus guitar&rdquo;, send the map link or share a Wolo Code label with the full address. Outside a city, use the region and its index with the three words</p>
@@ -130,6 +129,7 @@ $woloExamples = [
 					<p>Your guest can open the link, enter the code by typing or speaking, or scan a Wolo Code label in the app. Once the pin appears, tap <strong>Navigate</strong> for directions</p>
 				</li>
 			</ol>
+			<?php require __DIR__ . '/../Fragment/About_demo.php'; ?>
 		</section>
 
 		<?php
