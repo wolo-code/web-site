@@ -32,7 +32,14 @@ screenNav = t => {
 	if (t < NAVIGATION_START) return '';
 	if (t >= descentEnd) {
 		// Rejoin the original arrival without moving the handshake or chime.
-		return streetMap(originalNav(lerp(14.8,18,seg(t,descentEnd,18.23))));
+		const nav = streetMap(originalNav(lerp(14.8,18,seg(t,descentEnd,18.23))));
+        // Right-align each digit in the same three slots as the metres count down.
+        return nav.replace(/>(\d+) m · (\d+) min walk<\/text>/, (_, distance, minutes) => {
+            const slots = [158,178,198].slice(-distance.length).join(' ');
+            return '><tspan x="' + slots + '">' + distance + '</tspan>' +
+                '<tspan x="225">m · </tspan><tspan x="273">' + minutes +
+                '</tspan><tspan x="300">min walk</tspan></text>';
+        });
 	}
 	const elapsed = t - descentStart;
 	const fade = eio(seg(t,NAVIGATION_START,descentStart));

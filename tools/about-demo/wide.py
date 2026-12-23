@@ -40,33 +40,33 @@ lockup = Image.new('RGB',mark.size,paper)
 lockup.paste('#96aeb0',(0,0,*mark.size),alpha)
 lockup.paste(gradient.resize(mark.size),(0,0,*mark.size),ink_mask)
 lockup = lockup.resize(size,Image.Resampling.LANCZOS)
+# Only the top 800 rows contain clean smoke. Keep the camera's baked
+# lettering outside the crop, and move the plume above the vector artwork.
+outline = alpha.resize(size,Image.Resampling.LANCZOS)
 smoke = Popen(ff+['-i',str(Path(__file__).with_name('logo-portrait.mp4')),
-    '-vf','crop=1080:608:0:716,hqdn3d=2:1.5:3:2,scale=1920:1080:flags=lanczos',
-    '-frames:v','96','-pix_fmt','rgb24','-f','rawvideo','-'],stdout=PIPE)
+    '-vf','crop=1080:800:0:0,scale=1920:1422:flags=lanczos',
+    '-frames:v','65','-pix_fmt','rgb24','-f','rawvideo','-'],stdout=PIPE)
 
 def reveal(n):
-    shot = Image.frombytes('RGB',size,smoke.stdout.read(1920*1080*3))
-    if n == 95 and smoke.wait():
-        raise RuntimeError('Smoke footage could not be decoded')
-    grey = Image.new('RGB',size,(184,191,193))
-    r,g,b = ImageChops.difference(shot,grey).split()
-    delta = ImageChops.lighter(r,ImageChops.lighter(g,b))
-    matte = delta.point(lambda v: round(255*ease((v-3)/80)))
-    clean = Image.composite(shot,Image.new('RGB',size,paper),matte)
-    # Use only one set of contours as the smoke clears. Suppress the
-    # original cyan ink in the smoke matte to avoid doubled outlines.
     if n >= 65:
         return lockup
-    if n < 21:
-        return clean
-    red,green,blue = shot.split()
-    chroma = ImageChops.subtract(blue,red)
-    neutral = chroma.point(lambda v: round(255*(1-ease((v-12)/27))))
-    density = green.point(lambda v: round(255*ease((183-v)/75)))
-    fog = ImageChops.multiply(neutral,density).filter(ImageFilter.GaussianBlur(5))
-    resolved = Image.blend(Image.new('RGB',size,paper),lockup,ease((n-24)/37))
-    resolved.paste(shot.filter(ImageFilter.GaussianBlur(2)),(0,0),fog)
-    return Image.blend(clean,resolved,ease((n-21)/14))
+    shot = Image.frombytes('RGB',(1920,1422),smoke.stdout.read(1920*1422*3))
+    if n == 64 and smoke.wait():
+        raise RuntimeError('Smoke footage could not be decoded')
+    # Key out the neutral studio backdrop before compositing the single mark.
+    delta = ImageChops.difference(shot,Image.new('RGB',shot.size,(184,191,193)))
+    r,g,b = delta.split()
+    matte = ImageChops.lighter(r,ImageChops.lighter(g,b)).point(lambda v: round(255*ease((v-5)/48)))
+    strength = 1-ease((n-42)/22)
+    edge = Image.new('L',(1,1422))
+    edge.putdata([round(255*strength*(1-ease((y-1120)/300))) for y in range(1422)])
+    y = -round(270+1140*ease((n-13)/53))
+    canvas = Image.new('RGB',size,paper)
+    canvas.paste(shot,(0,y),ImageChops.multiply(matte,edge.resize(shot.size)))
+    # Both lines emerge together. Never crossfade two different letter shapes.
+    opacity = ease((n-33)/12)
+    canvas.paste(lockup,(0,0),outline.point(lambda v: round(v*opacity)))
+    return canvas
 
 def ease(x):
     return (1-cos(pi*min(1,max(0,x))))/2

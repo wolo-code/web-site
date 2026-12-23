@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     for n in range(539,632):
         page.evaluate('t => opening(t,"","",false)',(n-382)/30)
         page.screenshot(path=str(work/f'radius-{n}.png'),clip=dict(x=0,y=182,width=1080,height=268))
-    render_navigation(page,shorts,work,range(427,484))
+    render_navigation(page,shorts,work,range(427,550))
     # Rasterize the original vector paths above delivery resolution.
     page = browser.new_page(viewport={'width':1920,'height':1080},device_scale_factor=2)
     page.set_content('<style>body{margin:0}svg{display:block}</style><svg id="logo"></svg>')

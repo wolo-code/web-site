@@ -1,9 +1,10 @@
-[8:a]aresample=48000,atempo=1.02696,atrim=end=8.2,volume='1-.65*clip((t-2.65)/2.35,0,1)':eval=frame,afade=out:st=8.10:d=0.1[piano];
+[8:a]aresample=48000,atempo=1.02696,atrim=end=8.2,volume='1-.65*clip((t-2.65)/4.0,0,1)':eval=frame,afade=out:st=8.10:d=0.1[piano];
 [9:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=-6dB[air];
-[0:a]afade=in:st=5.02:d=0.10[body];
+[15:a]aresample=48000,atrim=start=1.34:end=4.47,asetpts=PTS-STARTPTS,pan=stereo|c0=c0|c1=c0,afade=out:st=3.03:d=0.10,adelay=5070:all=1[garden];
+[0:a]afade=in:st=8.10:d=0.10[body];
 [1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,atrim=start=8.30:end=10.6,asetpts=PTS-STARTPTS,volume=-0.99,adelay=21033:all=1[remove];
 [2:a]atrim=start=5.70:end=8.65,asetpts=PTS-STARTPTS,volume=-0.98,adelay=1548224S:all=1[removeCall];
 [10:a]volume=-0.76,adelay=1274624S:all=1[softkeys];
 [13:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=-1.5dB,adelay=20730:all=1[number];
 [14:a]aresample=48000,pan=stereo|c0=c0|c1=c0,adelay=32133:all=1[instruction];
-[body][softkeys][air][piano][remove][removeCall][number][instruction]amix=inputs=8:duration=first:normalize=0,alimiter=limit=0.91:level=0:latency=1[mix]
+[body][garden][softkeys][air][piano][remove][removeCall][number][instruction]amix=inputs=9:duration=first:normalize=0,alimiter=limit=0.91:level=0:latency=1[mix]

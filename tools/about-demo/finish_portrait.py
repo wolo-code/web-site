@@ -68,7 +68,7 @@ with TemporaryDirectory(dir=out.parent) as tmp:
             '-framerate','30','-start_number','427','-i',scenes/'nav-%04d.png',
             '-i',here/'prelude.flac','-i',here/'logo-air.wav','-i',here/'voice/keyboard.flac',
             '-framerate','30','-start_number','277','-i',work/'top-%d.png','-i',work/'blank.png',
-            '-i',here/'voice/number.flac','-i',here/'voice/instruction.flac',
+            '-i',here/'voice/number.flac','-i',here/'voice/instruction.flac','-i',here/'voice/lalbagh.flac',
             '-filter_complex',filters,'-map','[v]','-map','[mix]','-map','5:v',
             '-c:v:0','libx264','-preset','veryfast','-crf','16','-g','60','-pix_fmt:v:0','yuv420p',
             '-c:a','aac','-b:a','224k','-c:v:1','copy','-disposition:v:1','attached_pic',
