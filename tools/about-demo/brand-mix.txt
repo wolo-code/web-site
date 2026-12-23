@@ -4,4 +4,7 @@
 [2:a]aresample=48000,pan=stereo|c0=c0|c1=c0,asplit[a][b];
 [a]volume=1.72,adelay=21226:all=1[first];
 [b]atempo=1.18,volume=1.58,adelay=33002:all=1[second];
-[0:a][remove][move][first][second]amix=inputs=5:duration=first:normalize=0[mix]
+[8:a]aresample=48000,atempo=1.02696,atrim=end=8.2,volume='1-.65*clip((t-2.65)/2.35,0,1)':eval=frame,afade=out:st=8.10:d=0.1[piano];
+[9:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=-6dB[air];
+[0:a]afade=in:st=5.02:d=0.10[body];
+[body][air][piano][remove][move][first][second]amix=inputs=7:duration=first:normalize=0[mix]

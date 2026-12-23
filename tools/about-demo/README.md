@@ -10,11 +10,19 @@ The scene cuts and crops match the 1,627-frame portrait master. Check them again
 
 Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the timed captions shown by the CC button. Caption edits do not require an MP4 render. The separate `tools/about-demo/captions.txt` contains the airport and pillar narration script.
 
-## Speech and highlight pass
+## Speech and animation pass
 
-Run `python3 tools/about-demo/finish_portrait.py` with Pillow and FFmpeg before rendering the wide edition. It uses the portrait master at 74cf8fd so repeated runs never stack the glow or voice edits. It refreshes the portrait MP4 and poster. Both scripts accept the `FFMPEG` executable path.
+From the site repository, run these commands with Playwright Chromium, Pillow, FFmpeg and the sibling shorts checkout (1f171aa) before rendering the wide edition.
 
-The mix reuses “Code” from the original host dialogue (01-guest.wav, 0.707–1.077 seconds), stored in voice/code.flac. The first edit moves the opening word earlier using the isolated narrator track. The second places “Code” in the pause before the typing instruction. Word highlights follow the guest recording at 30.13, 30.70 and 31.23 seconds.
+```sh
+frames=$(mktemp -d)
+python3 tools/about-demo/refresh_scenes.py ../../../shorts "$frames"
+python3 tools/about-demo/finish_portrait.py "$frames"
+```
+
+The portrait pass overlays the revised radius heading and map descent. The opening uses two uninterrupted piano bars timed to meet the existing music at 8.2 seconds. It uses the portrait master at 74cf8fd so repeated runs never stack the animation or voice edits. It refreshes the portrait MP4 and poster. Both scripts accept the `FFMPEG` executable path.
+
+The mix reuses “Code” from the original host dialogue (01-guest.wav, 0.707–1.077 seconds), stored in voice/code.flac. The first edit moves the opening word earlier using the isolated narrator track. The second places “Code” in the pause before the typing instruction. Word enlargements follow the guest recording at 30.13, 30.70 and 31.20 seconds.
 
 ## Original portrait edition
 

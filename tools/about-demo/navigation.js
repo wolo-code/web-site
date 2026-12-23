@@ -3,8 +3,9 @@
 const streetMap = svg => svg.replaceAll('#f1f5f3','#dbe7ee').replaceAll('#d9ecd6','#a4dfad')
     .replaceAll('#c6e4c1','#70bf8c').replaceAll('#cbe7c6','#86ce95')
     .replaceAll('#cde6f1','#62c4e1').replaceAll('#7da97d','#225f47').replaceAll('#a5b2b8','#536d82');
-// Drop the fixed-size backdrop. Every road and the park now share one camera.
-const gardenMap = streetMap(MAP).replace(/^<rect[^>]+>/, '');
+// The local map's opaque ground masks the wider city grid underneath.
+const gardenMap = streetMap(MAP) +
+    '<rect x="-400" y="-500" width="1500" height="2400" fill="none" stroke="#fff" stroke-width="18"/>';
 function cityStreets(scale) {
     // Reveal smaller streets as their spacing becomes legible. Keep their
     // positions fixed in world coordinates and fade to the local paths at arrival.
@@ -16,7 +17,7 @@ function cityStreets(scale) {
         const h = size*.72;
         const stroke = Math.max(width, 1.6/scale);
         return `<defs><pattern id="roads${i}" width="${size}" height="${h}"
-          patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+          patternUnits="userSpaceOnUse" patternTransform="rotate(-3)">
           <path d="M0 ${h/2}H${size} M${size/2} 0V${h}" fill="none"
             stroke="${i ? '#fff' : '#fff0bb'}" stroke-width="${stroke}"/>
           </pattern></defs>

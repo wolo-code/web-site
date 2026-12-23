@@ -22,7 +22,7 @@ plate = Image.new('L',(412,142))
 ImageDraw.Draw(plate).rounded_rectangle((6,6,405,135),radius=34,fill=115)
 plate = plate.filter(ImageFilter.GaussianBlur(2))
 
-def brand(canvas, lift=0):
+def brand(canvas, lift=14):
     canvas.paste('white',(70,880-lift,482,1022-lift),plate)
     canvas.paste('#086e7c',(98,907-lift,454,994-lift),mask)
 
@@ -53,7 +53,7 @@ beats = [
  (282,'At the airport','A pillar number','tells you exactly where'),
  (378,'“Meet me at','pillar #11”',''),
  (441,'“one-one”','or “eleven”',''),
- (538,'Imagine','invisible pillars','Each covering a metre'),
+ (538,'Imagine','invisible pillars','Each with a 1 m radius'),
  (631,'One big number','Just three words',''),
  (731,'For example','Lalbagh\nGlass House',''),
  (838,'Meeting someone?','Ask for their\nWolo Code',''),
@@ -101,7 +101,7 @@ def landscape(n, start, title, accent, sub):
     else:
         pic = airport
     c = Image.composite(ink,pic,shade)
-    brand(c, 14 if n < 282 else 0)
+    brand(c)
     d = ImageDraw.Draw(c)
     y = 68 + round(20*(1-ease((n-start)/10)))
     if start == 282:
