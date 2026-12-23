@@ -6,6 +6,10 @@ Edit `Root/Resource/About/wolo-core.vtt` in the site repository to change the ti
 
 ## Current edition
 
+Run `python3 tools/about-demo/release.py` from the site repository on macOS with Swift and FFmpeg. The script reads the logo and its audio from 97f1832 and the Lalbagh master from 5f5e2f2. Both revisions must be available locally. It keeps the poster, adds a 3.2-second lead, dissolves into the call and renders the store badges from the site SVGs. The final film runs 54.2 seconds. The checked-in WebVTT cues include the lead.
+
+## Lalbagh master
+
 The 48.33-second film opens with a 286-frame sequence from the Glass House pin to airport pillar 11. Gero says “Meet me at Lalbagh” followed by “One address. Hundreds of meeting spots” and “Where exactly?” The poster uses frame 165. The garden dissolves into the airport as Gero explains what a pillar number does. The original airport example begins at 9.533 seconds and the closing card starts at 45.833 seconds.
 
 From the site repository, use Python Playwright, Chromium and FFmpeg with the previous finished film as the source. It includes the final end card and audio edit. The script replaces the first 136 frames and delays the existing soundtrack by five seconds. It also redraws frames 951–1120 of the source using the sibling shorts checkout (animation revision 1f171aa).
