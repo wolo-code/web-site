@@ -33,6 +33,7 @@ $woloExamples = [
 				<img src='/about/lalbagh-gates.jpg' width='1774' height='887' fetchpriority='high'
 					alt='Lalbagh Botanical Garden in Bengaluru has four gates. Glass House path: leopard lotus guitar. West Gate: leg liquid profit.'>
 				<input type='checkbox' class='about-garden-pause' aria-label='Pause Lalbagh animation'>
+				<span class="about-garden-location" aria-hidden="true">Lalbagh Botanical Garden, Bengaluru</span>
 				<?php foreach (['glass' => ['leopard', 'lotus', 'guitar'], 'west' => ['leg', 'liquid', 'profit']] as $spot => $words) { ?>
 					<div class='about-spot about-spot-<?=$spot?>' aria-hidden='true' translate='no'>
 						<span class='about-spot-code'>
@@ -48,7 +49,6 @@ $woloExamples = [
 			</div>
 			<figcaption>
 				<strong>&ldquo;Meet me at the park&rdquo; &mdash; but <span class="about-question">where exactly</span>?</strong>
-				Lalbagh Botanical Garden, Bengaluru<br>
 				One address covers the whole garden. Share your city and three words to show exactly where you&rsquo;re waiting.
 			</figcaption>
 		</figure>

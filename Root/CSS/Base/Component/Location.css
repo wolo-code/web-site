@@ -122,6 +122,25 @@ html.dark-mode #message > .about-page {
 	border-radius: 1rem;
 }
 
+.about-garden-location {
+	position: absolute;
+	left: 8px;
+	bottom: 8px;
+	max-width: calc(100% - 60px);
+	box-sizing: border-box;
+	padding: .5em .85em;
+	border-radius: 1em;
+	background: #12353be6;
+	color: white;
+	font-size: clamp(.6875rem, 2.6cqw, .9375rem);
+	line-height: 1.3;
+	pointer-events: none;
+}
+
+@keyframes garden-location-fade {
+	to { opacity: 0; }
+}
+
 /* Cover the printed pin with adjacent foliage, keeping the demo artwork intact. */
 .about-garden::before {
 	content: "";
@@ -245,6 +264,11 @@ html.dark-mode #message > .about-page {
 		outline-offset: 2px;
 	}
 
+	.about-garden-location {
+		animation: garden-location-fade .8s ease-in-out 3s forwards;
+	}
+
+	.about-garden-pause:checked ~ .about-garden-location,
 	.about-garden-pause:checked ~ .about-spot,
 	.about-garden-pause:checked ~ .about-spot * {
 		animation-play-state: paused;

@@ -73,7 +73,7 @@ for frame in 0...193 {
         let title = headings * ease((n - 6) / 12)
         line("“Meet me at", size: 98, top: 244, opacity: title)
         line("the park”", size: 132, top: 346, opacity: title, color: accent)
-        let location = headings * ease((n - 26) / 12)
+        let location = ease((n - 26) / 12) * (1 - ease((n - 99) / 24))
         teal.withAlphaComponent(0.84 * location).setFill()
         NSBezierPath(roundedRect: NSRect(x: 130, y: 1304, width: 820, height: 80),
                      xRadius: 40, yRadius: 40).fill()
