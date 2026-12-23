@@ -55,11 +55,69 @@ beats = [
  (1362,'Right on the spot','Zero friction',''),
  (1468,'Three words.','Your exact spot.',''),
 ]
+# Keep the gates and pillar clear of the upper title band.
+airport = Image.open(assets / 'airport.jpg').convert('RGB').crop((0,96,1080,704)).resize(size)
+shade = Image.new('L',(1,1080))
+shade.putdata([round(213*(1-ease(y/390)) + 158*ease((y-790)/290)) for y in range(1080)])
+shade = shade.resize(size)
+ink = Image.new('RGB',size,'#031e27')
+
+def landscape(n, start, title, accent, sub):
+    if n < 282:
+        z = ease((n-135)/120)
+        w = garden.width/(1.125+1.55*z)
+        h = w*9/16
+        x,y = 887+165*z,443-120*z
+        pic = garden.transform(size,Image.Transform.EXTENT,
+            (x-w/2,y-h/2,x+w/2,y+h/2),Image.Resampling.BICUBIC)
+    else:
+        pic = airport
+    c = Image.composite(ink,pic,shade)
+    c.paste('#ffffff',(98,907,454,994),mask)
+    d = ImageDraw.Draw(c)
+    y = 68 + round(20*(1-ease((n-start)/10)))
+    if start == 282:
+        title,accent,sub = 'At the airport, a pillar number','tells you exactly where',''
+    headline = (title+' '+accent).replace('\n',' ')
+    font = fonts[90]
+    while font.getlength(headline)>1720:
+        font = font.font_variant(size=font.size-2)
+    d.text((960,y),headline,font=font,fill='white',anchor='mt')
+    if sub:
+        d.text((960,y+118),sub.replace('\n',', '),font=fonts[38],fill='white',anchor='mt')
+    return c
+
+def closing(f,n):
+    c = base.copy()
+    d = ImageDraw.Draw(c)
+    # Draw the pin at double resolution for smooth edges.
+    pin = Image.new('L',(400,500))
+    pen = ImageDraw.Draw(pin)
+    pen.ellipse((8,4,392,388),255)
+    pen.polygon([(40,302),(200,498),(360,302)],255)
+    pen.ellipse((117,113,283,279),0)
+    c.paste('#168da2',(860,100,1060,350),pin.resize((200,250)))
+    phrase = 'Three words. Your exact spot.'
+    d.text((960,423),phrase,font=fonts[90],fill='#007889',anchor='mt')
+    if n>=1503:
+        # Keep the original link, animated glints and store artwork together.
+        badges = f.crop((40,1430,1040,1900))
+        r,g,b = ImageChops.difference(badges,Image.new('RGB',badges.size,paper)).split()
+        fade = ease((n-1503)/12)
+        alpha = ImageChops.lighter(r,ImageChops.lighter(g,b)).point(
+            lambda v: round(255*fade*ease((v-12)/15)))
+        c.paste(badges,(460,570),alpha)
+    return c
+
 def layout(f,n):
     if n < 96:
         return reveal(f)
     c = base.copy()
     start,title,accent,sub = next(b for b in reversed(beats) if n>=b[0])
+    if n < 538:
+        return landscape(n,start,title,accent,sub)
+    if n >= 1468:
+        return closing(f,n)
     d = ImageDraw.Draw(c)
     y = 365 + round(22*(1-ease((n-start)/10)))
     for label,s,color in [(title,78,'#102e39'),(accent,90,'#007889'),(sub,38,'#3c555d')]:
@@ -70,26 +128,14 @@ def layout(f,n):
             d.text((108,y),line,font=font,fill=color,anchor='lt')
             y += font.size+14
         y += 18
-    if n<282:
-        z = ease((n-135)/120)
-        w = 1774/(4**z)
-        h = w*(.5+.34*z)
-        x,y = 887+165*z,443-17*z
-        pic = garden.transform((1040,round(1040*h/w)),Image.Transform.EXTENT,
-            (x-w/2,y-h/2,x+w/2,y+h/2),Image.Resampling.BICUBIC)
-        panel(c,pic,*pic.size)
-    elif n<538:
-        panel(c,f.crop((0,470,1080,1286)),1040,786)
-    elif n<838:
+    if n<838:
         panel(c,f.crop((0,470,1080,1918)),756,1014)
     elif n<953:
         panel(c,f.crop((0,403,1080,1530)),930,970)
     elif n<1362:
         panel(c,f.crop((180,287,900,1680)),524,1014,radius=57)
-    elif n<1468:
-        panel(c,f.crop((0,310,1080,1600)),840,1004)
     else:
-        panel(c,f.crop((0,640,1080,1920)),810,960)
+        panel(c,f.crop((0,310,1080,1600)),840,1004)
     return c
 
 raw = ['-f','rawvideo','-pix_fmt','rgb24']
