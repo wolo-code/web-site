@@ -1,6 +1,12 @@
 # About video
 
-## Wide edition
+## Creator Introduction
+
+The current 30 fps masters contain 1,801 frames. The commands below recreate earlier editions and will overwrite the introduction if used directly. For subsequent walkthrough edits, keep frames 0–280 and the matching audio from the current masters. The original garden resumes at frame 281 (frame 107 of revision 94f7f55). Later captions move forward by 5.8 seconds.
+
+Frames 0–95 show the Wolo Code Logo Reveal. Frames 96–280 show Ujjwal with a shortened blink. The recording starts at 0.867 seconds of the original take and continues in voiceover over the garden. Keep the invitation in the audio mix and external captions. Both formats share the same soundtrack and WebVTT file.
+
+## Wide edition before the introduction
 
 After the scene and portrait commands below, run `python3 tools/about-demo/wide.py ../../exports/wolo-core-wide.mp4` on macOS with Pillow and FFmpeg. Set `FFMPEG` to the executable path if needed. The output directory must exist. The renderer produces a 1920 × 1080 MP4, a JPEG poster and a matching external WebVTT file. Copy the MP4 and JPEG into `Root/Resource/About/`. The About player uses them at 861px and above. Both formats share the portrait WebVTT file.
 
