@@ -23,7 +23,7 @@ function opening(t, garden, airport, poster) {
 	const fade = (start, end) => seg(t, start, start+.25) * (1-seg(t, end-.25, end));
 	const title = (a, b, opacity) => G(540, 283+30*(1-opacity), 1, opacity,
 		T(0, 0, a, {size: a.length > 24 ? 76 : 83, weight: 700, anchor: 'middle', fill: DARK}) +
-		T(0, 106, b, {size: b.length > 19 ? 87 : 96, weight: 700, anchor: 'middle', fill: '#097a8d'}));
+		T(0, 106, b, {size: b.length > 24 ? 79 : b.length > 19 ? 87 : 96, weight: 700, anchor: 'middle', fill: '#097a8d'}));
 	const line = (y, str, size, fill=DARK, x=540) => T(x, y, str, {size, fill, weight: 650, anchor: 'middle'});
 
 	let art = `<defs>
@@ -48,7 +48,7 @@ function opening(t, garden, airport, poster) {
 		art += title('How can three words', 'point to a place?', 1);
 	} else {
 		art += title('“Meet me at', 'pillar #11”', 1-seg(t,4.98,5.23));
-		art += title('Imagine invisible pillars', 'each with a radius of 1m', fade(5.23,8.31));
+		art += title('Imagine invisible pillars', 'each covering a 1 m radius', fade(5.23,8.31));
 		art += title('One big number', 'Just three words', fade(8.31,11.65));
 		art += title('For example', 'Lalbagh Glass House', seg(t,11.65,11.95));
 	}
@@ -76,14 +76,18 @@ function opening(t, garden, airport, poster) {
 			+ '<path d="M-115 -13v26m0-13h60m170-13v26m0-13h-60" fill="none" stroke="#8d3019" stroke-width="5"/>');
 	}
 	if (marker) {
-		// Lift the marker's eye four fifths of the way from the ground to the plaque.
+		// Accelerate toward the spot, then settle after a small rebound.
 		const ground = 1174 + offset;
-		const rise = (ground - 1176) * .8 - 70 * 1.6;
+		const fall = seg(t, 13.1, 13.95);
+		const bounce = seg(t, 13.95, 14.16);
+		const rise = ((ground - 1176) * .8 - 70 * 1.6) * (1 - fall * fall)
+			+ 32 * bounce * (1 - bounce);
 		art += G(540,ground,1,marker,`
-			<ellipse rx="28" ry="10" fill="#16313b" opacity=".2"/>
+			<g opacity="${seg(rise, 0, 28)}">
 			<circle r="10" fill="#006976" stroke="white" stroke-width="4"/>
-			<path d="M0 -18V${-rise*marker}" stroke="#124451" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
-			<g transform="translate(0 ${-rise*marker}) scale(1.6)">
+			<path d="M0 -18V${-Math.max(18,rise)}" stroke="#124451" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
+			</g>
+			<g transform="translate(0 ${-rise}) scale(1.6)">
 				<path d="M0 0C-10 -24 -36 -42 -36 -70A36 36 0 1 1 36 -70C36 -42 10 -24 0 0Z" fill="${BLUE}" stroke="white" stroke-width="4"/>
 				<circle cy="-70" r="14" fill="white"/>
 			</g>`);
