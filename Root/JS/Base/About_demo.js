@@ -1,7 +1,7 @@
 (function() {
-	if (window.__woloAboutDemoVersion === 7)
+	if (window.__woloAboutDemoVersion === 8)
 		return;
-	window.__woloAboutDemoVersion = 7;
+	window.__woloAboutDemoVersion = 8;
 
 	var currentDemo;
 	var demoLayout;
@@ -204,6 +204,8 @@
 
 		var video = demo.querySelector('.about-demo-video');
 		var controls = demo.querySelector('.about-demo-controls');
+		var frame = demo.querySelector('.about-demo-frame');
+		var fullscreenBtn = demo.querySelector('.about-demo-fullscreen');
 		var playBtn = demo.querySelector('.about-demo-play');
 		var overlayPlay = demo.querySelector('.about-demo-play-overlay');
 		var seek = demo.querySelector('.about-demo-seek');
@@ -307,6 +309,7 @@
 				if (!isScrubbing)
 					seek.value = String(video.currentTime || 0);
 			}
+			seek.style.setProperty('--demo-progress', (duration ? Number(seek.value) / duration * 100 : 0) + '%');
 			if (timeEl) {
 				var total = Math.round(duration);
 				var elapsed = video.ended ? total : video.currentTime;
@@ -392,6 +395,43 @@
 				captionsEnabled = !captionsEnabled;
 				updateCaptions();
 			});
+		}
+
+		if (fullscreenBtn && frame) {
+			var canFullscreen = document.fullscreenEnabled && typeof frame.requestFullscreen === 'function';
+			var canNativeFullscreen = typeof video.webkitEnterFullscreen === 'function';
+			fullscreenBtn.hidden = !canFullscreen && !canNativeFullscreen;
+
+			function updateFullscreen() {
+				var active = document.fullscreenElement === frame || !!video.webkitDisplayingFullscreen;
+				var label = active ? 'Exit fullscreen' : 'Enter fullscreen';
+				fullscreenBtn.setAttribute('aria-pressed', String(active));
+				fullscreenBtn.setAttribute('aria-label', label);
+				fullscreenBtn.title = label;
+			}
+
+			frame.addEventListener('fullscreenchange', updateFullscreen);
+			video.addEventListener('webkitbeginfullscreen', updateFullscreen);
+			video.addEventListener('webkitendfullscreen', updateFullscreen);
+			fullscreenBtn.addEventListener('click', function() {
+				if (document.fullscreenElement === frame)
+					document.exitFullscreen().catch(updateFullscreen);
+				else if (video.webkitDisplayingFullscreen)
+					video.webkitExitFullscreen();
+				else if (canFullscreen)
+					frame.requestFullscreen().catch(updateFullscreen);
+				else if (canNativeFullscreen) {
+					var track = getTrack();
+					if (track)
+						track.mode = captionsEnabled ? 'showing' : 'hidden';
+					try {
+						video.webkitEnterFullscreen();
+					} catch (error) {
+						syncTrackMode();
+					}
+				}
+			});
+			video.addEventListener('webkitendfullscreen', syncTrackMode);
 		}
 
 		var wide = video.querySelector('source[media]');

@@ -33,6 +33,14 @@
 					<path class='about-demo-sound-waves' d='M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12'/>
 				</svg>
 			</button>
+			<button class='about-demo-btn about-demo-fullscreen' type='button' aria-label='Enter fullscreen' title='Enter fullscreen' aria-pressed='false' hidden>
+				<svg class='about-demo-fullscreen-enter' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
+					<path d='M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5'/>
+				</svg>
+				<svg class='about-demo-fullscreen-exit' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
+					<path d='M9 4v5H4m16 0h-5V4m0 16v-5h5m-16 0h5v5'/>
+				</svg>
+			</button>
 		</div>
 	</div>
 </div>
