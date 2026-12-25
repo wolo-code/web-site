@@ -53,8 +53,8 @@ for frame in 0..<135 {
         apple.draw(in: NSRect(x: 558, y: 128, width: 432, height: 128),
                    from: .zero, operation: .sourceOver, fraction: 0.56)
         label("iOS coming soon", 38, 774, 64, teal)
-        for (start, x, y) in [(10,166,442), (28,914,306), (46,120,256),
-                              (62,493,128), (78,959,256), (96,210,306), (112,900,442)] {
+        for (start, x, y) in [(10,166,442), (28,914,306),
+                              (78,959,256), (96,210,306), (112,900,442)] {
             let phase = CGFloat(frame - start) / 18
             if phase > 0 && phase < 1 {
                 sparkle(CGFloat(x), CGFloat(y), 44 * sin(.pi * phase))

@@ -76,10 +76,10 @@ function opening(t, garden, airport, poster) {
 			+ '<path d="M-115 -13v26m0-13h60m170-13v26m0-13h-60" fill="none" stroke="#8d3019" stroke-width="5"/>');
 	}
 	if (marker) {
-		// Land on master frame 976, one second before the transition at 1006.
+		// Finish rising on master frame 976, one second before the transition at 1006.
 		const ground = 1174 + offset;
-		const fall = seg(t, 386 / 30, 420 / 30);
-		const rise = ((ground - 1176) * .8 - 70 * 1.6) * (1 - fall * fall * (3 - 2 * fall));
+		const progress = seg(t, 386 / 30, 420 / 30);
+		const rise = ((ground - 1176) * .8 - 70 * 1.6) * progress * progress * (3 - 2 * progress);
 		art += G(540,ground,1,marker,`
 			<g opacity="${seg(rise, 0, 28)}">
 			<circle r="10" fill="#006976" stroke="white" stroke-width="4"/>
