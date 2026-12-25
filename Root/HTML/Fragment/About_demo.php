@@ -1,10 +1,16 @@
-<?php $demoVideoBase = ($_GET['mode'] ?? '') === 'prod' ? 'https://wolo-codes.web.app/about/' : '/about/'; ?>
+<?php
+$demoVideoUrl = function ($name) {
+	if (($_GET['mode'] ?? '') !== 'prod') return '/about/' . $name;
+	$revision = hash_file('sha256', __DIR__ . '/../../Resource/About/' . $name);
+	return 'https://media.wolo.codes/' . $name . '?v=' . $revision;
+};
+?>
 <div class='about-demo'>
 	<div class='about-demo-frame'>
 		<div class='about-demo-stage'>
 			<video class='about-demo-video' aria-label='Wolo Code demo' width='1080' height='1920' controls playsinline muted preload='metadata' poster='/about/wolo-core-poster.png'>
-				<source media='(min-width: 861px)' src='<?= $demoVideoBase ?>wolo-core-wide.mp4' type='video/mp4' data-poster='/about/wolo-core-wide.jpg'>
-				<source src='<?= $demoVideoBase ?>wolo-core.mp4' type='video/mp4' data-poster='/about/wolo-core-poster.png'>
+				<source media='(min-width: 861px)' src='<?= $demoVideoUrl('wolo-core-wide.mp4') ?>' type='video/mp4' data-poster='/about/wolo-core-wide.jpg'>
+				<source src='<?= $demoVideoUrl('wolo-core.mp4') ?>' type='video/mp4' data-poster='/about/wolo-core-poster.png'>
 				<track kind='captions' src='/about/wolo-core.vtt' srclang='en' label='English'>
 			</video>
 			<button class='about-demo-play-overlay' type='button' aria-label='Play demo video' hidden>
