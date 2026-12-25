@@ -48,7 +48,7 @@ function opening(t, garden, airport, poster) {
 		art += title('How can three words', 'point to a place?', 1);
 	} else {
 		art += title('“Meet me at', 'pillar #11”', 1-seg(t,4.98,5.23));
-		art += title('Imagine invisible pillars', 'each covering a 1 m radius', fade(5.23,8.31));
+		art += title('Imagine invisible pillars', 'each covering a 1m radius', fade(5.23,8.31));
 		art += title('One big number', 'Just three words', fade(8.31,11.65));
 		art += title('For example', 'Lalbagh Glass House', seg(t,11.65,11.95));
 	}
@@ -72,23 +72,18 @@ function opening(t, garden, airport, poster) {
 	const measure = fade(5.55,8.26);
 	if (!poster && measure > 0) {
 		art += G(919,1730,1,measure,
-			line(16,'1 m',48,'#8d3019',0)
+			line(16,'1m',48,'#8d3019',0)
 			+ '<path d="M-115 -13v26m0-13h60m170-13v26m0-13h-60" fill="none" stroke="#8d3019" stroke-width="5"/>');
 	}
 	if (marker) {
-		// Finish rising on master frame 976, one second before the transition at 1006.
+		// Finish growing on master frame 976, one second before the transition at 1006.
 		const ground = 1174 + offset;
 		const progress = seg(t, 386 / 30, 420 / 30);
-		const rise = ((ground - 1176) * .8 - 70 * 1.6) * progress * progress * (3 - 2 * progress);
-		art += G(540,ground,1,marker,`
-			<g opacity="${seg(rise, 0, 28)}">
-			<circle r="10" fill="#006976" stroke="white" stroke-width="4"/>
-			<path d="M0 -18V${-Math.max(18,rise)}" stroke="#124451" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
-			</g>
-			<g transform="translate(0 ${-rise}) scale(1.6)">
+		const scale = 1.6 * (1 + .55 * progress * progress * (3 - 2 * progress));
+		art += G(540,ground,scale,marker,`
 				<path d="M0 0C-10 -24 -36 -42 -36 -70A36 36 0 1 1 36 -70C36 -42 10 -24 0 0Z" fill="${BLUE}" stroke="white" stroke-width="4"/>
 				<circle cy="-70" r="14" fill="white"/>
-			</g>`);
+			`);
 	}
 	if (poster) {
 		art += line(1440, 'Bengaluru', 73, '#097a8d') + line(1552, 'leopard lotus guitar', 90)
