@@ -4,7 +4,7 @@
 
 The current 30 fps masters contain 1,801 frames. The commands below recreate earlier editions and will overwrite the introduction if used directly. For subsequent walkthrough edits, keep frames 0–280 and the matching audio from the current masters. The original garden resumes at frame 281 (frame 107 of revision 94f7f55). Later captions move forward by 5.8 seconds.
 
-Frames 0–95 show the Wolo Code Logo Reveal. Frames 96–280 show Ujjwal with a shortened blink. The recording starts at 0.867 seconds of the original take and continues in voiceover over the garden. Keep the invitation in the audio mix and external captions. Both formats share the same soundtrack and WebVTT file.
+Frames 0–95 show the Wolo Code Logo Reveal. The portrait shot starts wide and eases into a gentle zoom and pan, keeping the illuminated Wolo Code sign visible throughout. Frames 96–280 show Ujjwal with a shortened blink. The recording starts at 0.867 seconds of the original take and continues in voiceover over the garden. Keep the invitation in the audio mix and external captions. Both formats share the same soundtrack and WebVTT file.
 
 ## Wide edition before the introduction
 
