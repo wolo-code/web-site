@@ -89,6 +89,11 @@ def breathe(pic,n,left,top,scale):
         return source.transform((280,364),Image.Transform.AFFINE,local,Image.Resampling.BICUBIC)
     pic.paste(patch(garden),(x,y),patch(pin_mask))
 
+def headline_font(size):
+    font = ImageFont.truetype('/System/Library/Fonts/SFNS.ttf', size)
+    font.set_variation_by_name('Bold')
+    return font
+
 def landscape(n, start, title, accent, sub):
     if n < 282:
         z = ease((n-135)/120)
@@ -107,9 +112,9 @@ def landscape(n, start, title, accent, sub):
     if start == 282:
         return c
     headline = (title+' '+accent).replace('\n',' ')
-    font = fonts[90]
-    while font.getlength(headline)>1720:
-        font = font.font_variant(size=font.size-2)
+    font = headline_font(90)
+    while font.getlength(headline) > (990 if start == 441 else 1720):
+        font = headline_font(font.size-2)
     if start == 441:
         # A light band keeps both portrait title colours legible on the roof.
         d.rounded_rectangle((435,y-28,1485,y+108),radius=38,fill=paper)
