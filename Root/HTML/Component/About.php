@@ -49,11 +49,10 @@ $woloExamples = [
 			</div>
 			<figcaption>
 				<strong>&ldquo;Meet me at the park&rdquo; &mdash; but <span class="about-question">where exactly</span>?</strong>
-				One address covers the whole garden. Share your city and three words to show exactly where you&rsquo;re waiting.
+				One address covers the whole garden. Share your city and three words to show exactly where you&rsquo;re waiting
 			</figcaption>
 		</figure>
 		<figure class='about-comparison'>
-			<figcaption>One spot, two ways to share it</figcaption>
 			<strong class='about-address-heading'>Street address</strong>
 			<div class='about-address'>
 				Near the Glass House,<br>
@@ -78,11 +77,11 @@ $woloExamples = [
 			<div class='about-intro-copy'>
 				<img class='about-airport' src='/about/airport.jpg' width='1080' height='810' loading='lazy'
 					alt='Travellers with luggage beside pillar 11 at the airport taxi drop-off'>
-				<p>At a busy airport drop-off, a pillar number tells you exactly where to meet. What if every spot in your city had a number like that?</p>
+				<p>At a busy airport pick-up, a pillar number tells you exactly where to meet. What if every spot in your city had a number like that?</p>
 			</div>
 
 			<figure class='about-explorer'>
-				<p>Imagine invisible pillars about two metres apart. Each has a long number. Wolo turns it into <strong>three everyday words</strong>.</p>
+				<p>Imagine invisible pillars each covering a radius of one metre and each having a serial number. Wolo Code turns that serial number into <strong>three everyday words</strong></p>
 				<div class='about-scene' role='group' aria-label='Virtual pillars at Lalbagh Glass House'>
 					<img src='/about/lalbagh-garden.jpg' alt='Illustration of the plaza outside Lalbagh Glass House in Bengaluru' width='1280' height='853'>
 					<span class='about-distance' aria-hidden='true'>1 m</span>
@@ -122,77 +121,71 @@ $woloExamples = [
 				</li>
 				<li class='about-step'>
 					<h3>Share the code, link or label</h3>
-					<p>Say &ldquo;Bengaluru, leopard lotus guitar&rdquo;, send the map link or share a Wolo Code label with the full address. Outside a city, use the region and its index with the three words</p>
+					<p>Say the code e.g. &ldquo; Bengaluru leopard lotus guitar &rdquo;, send the map link or share a Wolo Code label with the full address. Outside a city, use the region and its index with the three words</p>
 				</li>
 				<li class='about-step'>
 					<h3>Open and walk right there</h3>
-					<p>Your guest can open the link, enter the code by typing or speaking, or scan a Wolo Code label in the app. Once the pin appears, tap <strong>Navigate</strong> for directions</p>
+					<p>Your guest can enter the code by typing or speaking, scan a Wolo Code label in the app or open the link. Once the pin appears, tap <strong>Navigate</strong> for directions</p>
 				</li>
 			</ol>
 			<?php require __DIR__ . '/../Fragment/About_demo.php'; ?>
 		</section>
 
-		<?php
-		$appLinksLabel = 'Ways to use Wolo Code';
-		require __DIR__ . '/../Fragment/About_app_links.php';
-		unset($appLinksLabel);
-		?>
-
 		<section id='why_wolo' class='about-pillars' aria-label='Key highlights'>
+            <div class='about-pillar'>
+                <strong>Easy to share by voice</strong>
+                <span>Three familiar words are easy to say and hear, so you’re less likely to be misheard or have to repeat yourself</span>
+            </div>
 			<div class='about-pillar'>
 				<strong>Meter-level accuracy</strong>
-				<span>Two nearby doors can have different codes. Phone GPS accuracy varies.</span>
+				<span>Two nearby spots, like two parked cars, can have different codes. Phone GPS accuracy varies</span>
 			</div>
 			<div class='about-pillar'>
 				<strong>Works offline</strong>
-				<span>After a first visit, you can use saved city data offline. New map areas need a connection.</span>
-			</div>
-			<div class='about-pillar'>
-				<strong>Easy to share by phone</strong>
-				<span>Three familiar words are easy to say and hear, so you’re less likely to be misheard or have to repeat yourself.</span>
+				<span>An algorithm connects words to spots. After a first visit, saved city data works offline. New map areas need a connection</span>
 			</div>
 		</section>
 
-		<section id='real_world_examples' class='about-section about-examples' aria-labelledby='about-examples-heading'>
-			<div class='about-section-head'>
-				<h2 id='about-examples-heading'>Real Wolo Code examples</h2>
-			</div>
-			<div class='about-examples-grid'>
-				<?php foreach ($woloExamples as $example): ?>
-				<?php $copyValue = '\\ ' . $example['ref'] . ' ' . $example['words'] . ' /'; ?>
-				<article class='about-example-card'>
-					<div class='about-example-place'>
-						<h3><?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?></h3>
-						<span><?= htmlspecialchars($example['place'], ENT_QUOTES, 'UTF-8') ?></span>
-					</div>
-					<a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.' aria-label='Open <?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?> on map'>
-						<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-							<path d='M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'/>
-						</svg>
-					</a>
-					<div class='about-example-code'>
-						<code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
-							<span class='about-wcode-slash-open' aria-hidden='true'>\</span>
-							<span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
-							<span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
-						</code>
-						<button type='button' class='about-copy-btn' data-copy='<?= htmlspecialchars($copyValue, ENT_QUOTES, 'UTF-8') ?>' aria-label='Copy Wolo Code for <?= htmlspecialchars(strip_tags($example['title']), ENT_QUOTES, 'UTF-8') ?>'>
-							<svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
-								<rect x='9' y='9' width='13' height='13' rx='2'/>
-								<path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/>
-							</svg>
-							<svg class='about-copied' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M4 12l5 5L20 6'/></svg>
-						</button>
-					</div>
-				</article>
-				<?php endforeach; ?>
-			</div>
-		</section>
+        <section id='real_world_examples' class='about-section about-examples' aria-labelledby='about-examples-heading'>
+            <div class='about-section-head'>
+                <h2 id='about-examples-heading'>Real Wolo Code examples</h2>
+            </div>
+            <div class='about-examples-grid'>
+                <?php foreach ($woloExamples as $example): ?>
+                <?php $copyValue = '\\ ' . $example['ref'] . ' ' . $example['words'] . ' /'; ?>
+                <article class='about-example-card'>
+                    <div class='about-example-place'>
+                        <h3><?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                        <span><?= htmlspecialchars($example['place'], ENT_QUOTES, 'UTF-8') ?></span>
+                    </div>
+                    <a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.' aria-label='Open <?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?> on map'>
+                        <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+                            <path d='M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'/>
+                        </svg>
+                    </a>
+                    <div class='about-example-code'>
+                        <code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
+                            <span class='about-wcode-slash-open' aria-hidden='true'>\</span>
+                            <span class='about-wcode-ref'><?= htmlspecialchars($example['ref'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class='about-wcode-words'><?= htmlspecialchars($example['words'], ENT_QUOTES, 'UTF-8') ?> <span class='about-wcode-slash-close' aria-hidden='true'>/</span></span>
+                        </code>
+                        <button type='button' class='about-copy-btn' data-copy='<?= htmlspecialchars($copyValue, ENT_QUOTES, 'UTF-8') ?>' aria-label='Copy Wolo Code for <?= htmlspecialchars(strip_tags($example['title']), ENT_QUOTES, 'UTF-8') ?>'>
+                            <svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
+                                <rect x='9' y='9' width='13' height='13' rx='2'/>
+                                <path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/>
+                            </svg>
+                            <svg class='about-copied' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M4 12l5 5L20 6'/></svg>
+                        </button>
+                    </div>
+                </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
 
-		<aside class='about-address-note' aria-label='Using Wolo Code with an address'>
-			Wolo Code complements your address. It pinpoints the exact spot.<br>
-			Use a <a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Wolo Code label</a> to share both the code and your full address.
-		</aside>
+        <aside class='about-address-note' aria-label='Using Wolo Code with an address'>
+            Wolo Code complements your address. It pinpoints the exact spot.
+            Wherever possible, use a <a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Wolo Code label</a> that includes both the Wolo Code and the complete, properly formatted address
+        </aside>
 
 		<div class='about-grid about-showcase-grid'>
 			<section id='location_qr' class='about-section about-card pagebreak'>
