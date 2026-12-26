@@ -39,7 +39,7 @@
 				preview.setAttribute('aria-hidden', String(!show));
 				if (show) {
 					card.querySelector('.label-variant').textContent = preview.dataset.variant;
-					card.querySelector('.label-previews').setAttribute('aria-label', preview.querySelector('figcaption').textContent);
+					card.querySelector('.label-previews').setAttribute('aria-label', preview.querySelector('img').alt);
 				}
 			}
 			return;
@@ -47,15 +47,25 @@
 
 		if (button.matches('.label-show-urls')) {
 			const urls = card.querySelector('.label-urls');
-			const show = urls.hidden;
-			urls.hidden = !show;
-			card.querySelector('.label-summary').hidden = show;
+			const show = urls.getAttribute('aria-hidden') === 'true';
+			urls.setAttribute('aria-hidden', String(!show));
+			card.querySelector('.label-summary').setAttribute('aria-hidden', String(show));
 			card.querySelector('.label-details-heading h3').textContent = show ? 'Dynamic URLs' : 'Label Details';
 			button.setAttribute('aria-pressed', String(show));
 			button.title = show ? 'Show Label Details' : 'Dynamic URLs';
 			return;
 		}
 
+		const text = button.matches('.label-copy-code') ? button.dataset.code : labelDetails(card);
+		try {
+			await navigator.clipboard.writeText(text);
+			status.textContent = 'Copied';
+		} catch {
+			status.textContent = 'Could not copy';
+		}
+	});
+
+	function labelDetails(card) {
 		const rows = Array.from(card.querySelectorAll('.label-meta dt'), function(term) {
 			return term.textContent + ': ' + term.nextElementSibling.textContent;
 		});
@@ -63,11 +73,6 @@
 			return link.textContent + ': ' + link.href;
 		});
 		const title = card.querySelector('.label-header h2').textContent;
-		try {
-			await navigator.clipboard.writeText([title, ...rows, ...links].join('\n'));
-			status.textContent = 'Copied';
-		} catch {
-			status.textContent = 'Could not copy';
-		}
-	});
+		return [title, ...rows, ...links].join('\n');
+	}
 })();

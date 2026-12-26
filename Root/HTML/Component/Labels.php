@@ -102,14 +102,15 @@ function label_code_words($label) {
 						<img class='label-image' src='/labels/<?php echo $asset_stem ?>.png'
 							alt='Wolo Code label for <?php echo ($title ?: 'untitled sample') ?>: <?php echo $code ?> at <?php echo $address2 ?>'
 							loading='lazy'>
-						<figcaption><?php echo ucfirst($variant) ?> label</figcaption>
 					</figure>
 					<?php if($has_code_variant): ?>
 					<figure data-variant='code' aria-hidden='true'>
 						<img class='label-image label-image-code' src='/labels/<?php echo $code_asset_stem ?>.png'
 							alt='Code-only Wolo Code label for <?php echo ($title ?: 'sample') ?>'
 							loading='lazy'>
-						<figcaption>Code-only label</figcaption>
+						<button type='button' class='label-action label-copy-code' data-code='<?php echo $code ?>' aria-label='Copy Wolo Code' title='Copy Wolo Code'>
+							<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='8' y='8' width='13' height='13' rx='2'/><path d='M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1'/></svg>
+						</button>
 					</figure>
 						<button type='button' class='label-action label-cycle' aria-label='Next Label Style' title='Next Label Style'>
 							<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg>
@@ -148,7 +149,7 @@ function label_code_words($label) {
 							<?php endif; ?>
 						</ul>
 					</div>
-					<div class='label-urls' id='label-urls-<?php echo $slug ?>' hidden>
+					<div class='label-urls' id='label-urls-<?php echo $slug ?>' aria-hidden='true'>
 						<dl>
 							<dt>Dynamic label URL</dt>
 							<dd><a class='content-link' href='<?php echo $live_label_url ?>'><?php echo $live_label_url ?></a></dd>

@@ -139,8 +139,7 @@ html.dark-mode #message.labels-gallery {
 	color: var(--label-accent);
 }
 
-#message .label-permalink,
-#message .label-previews figcaption {
+#message .label-permalink {
 	font-size: .875rem;
 }
 
@@ -164,13 +163,31 @@ html.dark-mode #message.labels-gallery {
 	text-align: center;
 }
 
-#message .label-previews figure[aria-hidden="true"] {
+#message .label-information {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+}
+
+#message .label-summary,
+#message .label-urls {
+	grid-area: 2 / 1;
+}
+
+#message .label-previews figure[aria-hidden="true"],
+#message .label-information > [aria-hidden="true"] {
 	visibility: hidden;
 }
 
-#message .label-previews figcaption {
-	margin-top: 5px;
-	color: var(--label-muted);
+#message .label-copy-code {
+	margin: 4px auto 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	#message .label-card:not(:hover) .label-cycle:not(:focus-visible) {
+		opacity: 0;
+	}
 }
 
 #message .label-image {
