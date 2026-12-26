@@ -331,8 +331,8 @@ if(!function_exists('label_dynamic_url')) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	border: 1px solid #b8dbe8;
-	background: #ffffff;
+	border: 1px solid transparent;
+	background: transparent;
 	color: #69b7cf;
 	cursor: pointer;
 	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
@@ -361,11 +361,6 @@ if(!function_exists('label_dynamic_url')) {
 	opacity: 0.6;
 	cursor: not-allowed;
 	transform: none;
-}
-html.dark-mode .label-btn-icon {
-	background: #1c2035;
-	border-color: #384860;
-	color: #69b7cf;
 }
 html.dark-mode .label-btn-icon .btn-icon {
 	color: #69b7cf;
