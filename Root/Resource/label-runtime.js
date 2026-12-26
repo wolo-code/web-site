@@ -995,6 +995,7 @@ function renderLabel(label) {
 
 	try {
 		getInlineLogoDataUri().finally(() => {
+			if(label !== currentLabel) return;
 			const layout = createLabelLayout(label, measureFactory(), label.variant);
 			const svg = buildLabelSvg(label, layout, logoDataUri);
 			preview.replaceChildren(svg);
@@ -1006,7 +1007,21 @@ function renderLabel(label) {
 	}
 }
 
+function switchLabelStyle() {
+	const codeOnly = currentLabel.variant !== "code" && !(currentLabel.omitHeader && currentLabel.omitFooter);
+	const params = queryParams();
+	for(const key of ["frame", "stripped", "omit_header", "omit_footer"]) {
+		params.delete(key);
+	}
+	params.set("variant", codeOnly ? "code" : "minimalist");
+	window.history.replaceState(window.history.state, "", window.location.pathname + "?" + params + window.location.hash);
+	renderLabel(readLabelFromQuery());
+}
+
 function initEventListeners() {
+	document.querySelectorAll(".label-style-switch").forEach(button => {
+		button.addEventListener("click", switchLabelStyle);
+	});
 	const downloadBtn = document.getElementById("label-download-png");
 	if(downloadBtn) {
 		downloadBtn.addEventListener("click", downloadLabelPng);

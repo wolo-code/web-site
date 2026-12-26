@@ -74,9 +74,15 @@ if(!function_exists('label_dynamic_url')) {
 <div id='message'>
 	<div class='label-live'>
 		<div class='label-live-card'>
+			<button type='button' class='label-btn-icon label-style-switch' aria-label='Previous Label Style' title='Previous Label Style' aria-controls='label-preview'>
+				<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg>
+			</button>
 			<div id='label-capture'>
 				<div id='label-preview' aria-live='polite'></div>
 			</div>
+			<button type='button' class='label-btn-icon label-style-switch' aria-label='Next Label Style' title='Next Label Style' aria-controls='label-preview'>
+				<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg>
+			</button>
 			<div id='label-modal-overlay' class='label-modal-overlay hide' aria-hidden='true' role='dialog' aria-modal='true' aria-labelledby='label-modal-title'>
 				<div class='label-modal message_dialog'>
 					<div class='label-modal-header'>
@@ -279,7 +285,24 @@ if(!function_exists('label_dynamic_url')) {
 	border-radius: 8px;
 	overflow: hidden;
 }
+.label-live-card .label-style-switch {
+	flex: 0 0 42px;
+	margin: 4px;
+	color: #146a82;
+}
+@media (max-width: 600px) {
+	#message .label-live-card {
+		flex-wrap: wrap;
+		align-content: center;
+	}
+	#message .label-style-switch {
+		order: 1;
+		margin: 12px 8px 4px;
+	}
+	#label-capture { flex-basis: 100%; }
+}
 #label-capture {
+	min-width: 0;
 	display: inline-block;
 	padding: 18px;
 	background: #ffffff;
