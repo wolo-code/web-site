@@ -1,4 +1,9 @@
 <?php
+$aboutInternalIcon = <<<'SVG'
+<svg class="about-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<path d="M5 19 19 5M6 5h13v13"/>
+</svg>
+SVG;
 $aboutLinkIcon = <<<'SVG'
 <svg class="about-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 	<path d="M14 4h6v6m0-6L10 14M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/>
@@ -164,9 +169,7 @@ $woloExamples = [
                         <span><?= htmlspecialchars($example['place'], ENT_QUOTES, 'UTF-8') ?></span>
                     </div>
                     <a class='about-example-open' href='/<?= htmlspecialchars($example['slug'], ENT_QUOTES, 'UTF-8') ?>.' aria-label='Open <?= htmlspecialchars($example['title'], ENT_QUOTES, 'UTF-8') ?> on map'>
-                        <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-                            <path d='M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5'/>
-                        </svg>
+                        <?= $aboutInternalIcon ?>
                     </a>
                     <div class='about-example-code'>
                         <code class='about-wcode-lockup about-wcode-lockup-compact' translate='no'>
@@ -200,8 +203,8 @@ $woloExamples = [
 				</div>
 				<p>Print a label for your door or gate. Visitors can scan it with the app or type the code at wolo.codes.</p>
 				<div class='about-card-links'>
-					<a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Browse sample labels&nbsp;<?= $aboutLinkIcon ?></a>
-					<a class='content-link' href='/label'>Create a label&nbsp;<?= $aboutLinkIcon ?></a>
+					<a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Browse sample labels&nbsp;<?= $aboutInternalIcon ?></a>
+					<a class='content-link' href='/label'>Create a label&nbsp;<?= $aboutInternalIcon ?></a>
 				</div>
 			</section>
 			<section id='location_app_intro' class='about-section about-card pagebreak'>
@@ -211,8 +214,8 @@ $woloExamples = [
 				</div>
 				<p>Tap the map or enter a Wolo Code, DIGIPIN or Plus Code to find a spot and get directions.</p>
 				<div class='about-card-links'>
-					<a class='content-link' href='/'>Open web app&nbsp;<?= $aboutLinkIcon ?></a>
-					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore all features&nbsp;<?= $aboutLinkIcon ?></a>
+					<a class='content-link' href='/'>Open web app&nbsp;<?= $aboutInternalIcon ?></a>
+					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore all features&nbsp;<?= $aboutInternalIcon ?></a>
 				</div>
 			</section>
 		</div>

@@ -1328,11 +1328,6 @@ html.dark-mode #message > .about-page {
 	color-scheme: light;
 }
 
-#location_app_intro .about-media-frame {
-	background: #fff;
-	border-color: #cde2ea;
-}
-
 html.dark-mode #location_qr .about-media-frame {
 	color-scheme: dark;
 }
@@ -1411,7 +1406,7 @@ html.dark-mode #location_qr .about-media-frame img {
 
 .about-calendar {
 	position: absolute;
-	right: 0;
+	right: -4px;
 	bottom: 0;
 	box-sizing: border-box;
 	padding: 3px;
@@ -1426,6 +1421,7 @@ html.dark-mode #location_qr .about-media-frame img {
 }
 
 #message .about-meeting-link {
+	margin-top: .75rem;
 	padding: .95rem 2rem;
 	border: 1px solid rgba(141, 230, 248, .58);
 	border-radius: 1rem;
