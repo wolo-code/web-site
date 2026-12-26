@@ -40,7 +40,7 @@ $woloExamples = [
 							<span><span class="about-spot-slash">\</span> Bengaluru</span>
 							<span><?=$words[0]?></span> <span><?=$words[1]?></span> <span><?=$words[2]?> /</span>
 						</span>
-						<svg viewBox='0 0 40 58' fill='#087b73' stroke='#fff9ed' stroke-width='1.5'>
+						<svg viewBox='0 0 40 58' fill='#de3631' stroke='#fff9ed' stroke-width='1.5'>
 							<path d='M20 56C16 46 2 31 2 20a18 18 0 1 1 36 0c0 11-14 26-18 36Z'/>
 							<circle cx='20' cy='20' r='7' fill='#fff9ed'/>
 						</svg>
@@ -84,7 +84,7 @@ $woloExamples = [
 				<p>Imagine invisible pillars each covering a radius of one metre and each having a serial number. Wolo Code turns that serial number into <strong>three everyday words</strong></p>
 				<div class='about-scene' role='group' aria-label='Virtual pillars at Lalbagh Glass House'>
 					<img src='/about/lalbagh-garden.jpg' alt='Illustration of the plaza outside Lalbagh Glass House in Bengaluru' width='1280' height='853'>
-					<span class='about-distance' aria-hidden='true'>1 m</span>
+					<span class='about-distance' aria-hidden='true'>1m</span>
 					<?php
 					// Read the three 10-bit dictionary indices as one number for the analogy.
 					// These adjacent east-west points share leopard (474) and lotus (499).

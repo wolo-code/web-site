@@ -81,7 +81,7 @@ function opening(t, garden, airport, poster) {
 		const progress = seg(t, 386 / 30, 420 / 30);
 		const scale = 1.6 * (1 + .55 * progress * progress * (3 - 2 * progress));
 		art += G(540,ground,scale,marker,`
-				<path d="M0 0C-10 -24 -36 -42 -36 -70A36 36 0 1 1 36 -70C36 -42 10 -24 0 0Z" fill="${BLUE}" stroke="white" stroke-width="4"/>
+				<path d="M0 0C-10 -24 -36 -42 -36 -70A36 36 0 1 1 36 -70C36 -42 10 -24 0 0Z" fill="#de3631" stroke="white" stroke-width="4"/>
 				<circle cy="-70" r="14" fill="white"/>
 			`);
 	}
