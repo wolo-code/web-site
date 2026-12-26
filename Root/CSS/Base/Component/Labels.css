@@ -75,8 +75,7 @@ html.dark-mode #message.labels-gallery {
 	content: '−';
 }
 
-#message .label-toggle-all,
-#message .label-copy {
+#message .label-toggle-all {
 	border: 1px solid var(--label-line);
 	border-radius: 6px;
 	padding: 5px 9px;
@@ -97,14 +96,13 @@ html.dark-mode #message.labels-gallery {
 
 #message .label-details-heading {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 4px 10px;
+	align-items: center;
+	gap: 4px;
 	margin-bottom: 8px;
 }
 
-#message .label-details-heading h3 {
-	margin: 0;
+#message .label-information .label-details-heading h3 {
+	margin: 0 auto 0 0;
 }
 
 #message .label-copy-status {
@@ -112,15 +110,22 @@ html.dark-mode #message.labels-gallery {
 	font-size: .875rem;
 }
 
-@media (hover: hover) and (pointer: fine) {
-	#message .label-copy {
-		opacity: 0;
-	}
+#message .label-action {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--label-accent);
+	cursor: pointer;
+}
 
-	#message .label-information:hover .label-copy,
-	#message .label-information:focus-within .label-copy {
-		opacity: 1;
-	}
+#message .label-action:is(:hover, :focus-visible, [aria-pressed="true"]) {
+	background: var(--label-line);
 }
 
 #message .label-header h2 {
@@ -146,13 +151,21 @@ html.dark-mode #message.labels-gallery {
 	padding-top: 18px;
 }
 
+#message .label-previews {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	align-self: start;
+}
+
 #message .label-previews figure {
+	grid-area: 1 / 2;
 	margin: 0;
 	text-align: center;
 }
 
-#message .label-previews figure + figure {
-	margin-top: 14px;
+#message .label-previews figure[aria-hidden="true"] {
+	visibility: hidden;
 }
 
 #message .label-previews figcaption {
@@ -216,14 +229,8 @@ html.dark-mode #message.labels-gallery {
 }
 
 #message .label-urls {
-	border-top: 1px solid var(--label-line);
-	padding-top: 10px;
 	font-size: .875rem;
-}
-
-#message .label-urls summary {
-	cursor: pointer;
-	color: var(--label-accent);
+	overflow-wrap: anywhere;
 }
 
 #message .label-urls dl {

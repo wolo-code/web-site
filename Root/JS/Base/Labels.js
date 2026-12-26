@@ -16,7 +16,7 @@
 	}, true);
 
 	document.addEventListener('click', async function(event) {
-		const button = event.target.closest('.label-toggle-all, .label-copy');
+		const button = event.target.closest('.label-toggle-all, .label-action');
 		if (!button) return;
 
 		if (button.matches('.label-toggle-all')) {
@@ -30,6 +30,32 @@
 		}
 
 		const card = button.closest('.label-card');
+		const status = card.querySelector('.label-copy-status');
+		status.textContent = '';
+		if (button.matches('.label-cycle')) {
+			const previews = card.querySelectorAll('.label-previews figure');
+			for (const preview of previews) {
+				const show = preview.getAttribute('aria-hidden') === 'true';
+				preview.setAttribute('aria-hidden', String(!show));
+				if (show) {
+					card.querySelector('.label-variant').textContent = preview.dataset.variant;
+					card.querySelector('.label-previews').setAttribute('aria-label', preview.querySelector('figcaption').textContent);
+				}
+			}
+			return;
+		}
+
+		if (button.matches('.label-show-urls')) {
+			const urls = card.querySelector('.label-urls');
+			const show = urls.hidden;
+			urls.hidden = !show;
+			card.querySelector('.label-summary').hidden = show;
+			card.querySelector('.label-details-heading h3').textContent = show ? 'Dynamic URLs' : 'Label Details';
+			button.setAttribute('aria-pressed', String(show));
+			button.title = show ? 'Show Label Details' : 'Dynamic URLs';
+			return;
+		}
+
 		const rows = Array.from(card.querySelectorAll('.label-meta dt'), function(term) {
 			return term.textContent + ': ' + term.nextElementSibling.textContent;
 		});
@@ -37,7 +63,6 @@
 			return link.textContent + ': ' + link.href;
 		});
 		const title = card.querySelector('.label-header h2').textContent;
-		const status = card.querySelector('.label-copy-status');
 		try {
 			await navigator.clipboard.writeText([title, ...rows, ...links].join('\n'));
 			status.textContent = 'Copied';

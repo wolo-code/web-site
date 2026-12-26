@@ -93,48 +93,62 @@ function label_code_words($label) {
 			</summary>
 			<div class='label-card-body'>
 				<div class='label-previews' aria-label='Label Previews' role='group'>
-					<figure>
+					<?php if($has_code_variant): ?>
+						<button type='button' class='label-action label-cycle' aria-label='Previous Label Style' title='Previous Label Style'>
+							<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg>
+						</button>
+					<?php endif; ?>
+					<figure data-variant='<?php echo $variant ?>'>
 						<img class='label-image' src='/labels/<?php echo $asset_stem ?>.png'
 							alt='Wolo Code label for <?php echo ($title ?: 'untitled sample') ?>: <?php echo $code ?> at <?php echo $address2 ?>'
 							loading='lazy'>
 						<figcaption><?php echo ucfirst($variant) ?> label</figcaption>
 					</figure>
 					<?php if($has_code_variant): ?>
-					<figure>
+					<figure data-variant='code' aria-hidden='true'>
 						<img class='label-image label-image-code' src='/labels/<?php echo $code_asset_stem ?>.png'
 							alt='Code-only Wolo Code label for <?php echo ($title ?: 'sample') ?>'
 							loading='lazy'>
 						<figcaption>Code-only label</figcaption>
 					</figure>
+						<button type='button' class='label-action label-cycle' aria-label='Next Label Style' title='Next Label Style'>
+							<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg>
+						</button>
 					<?php endif; ?>
 				</div>
 				<div class='label-information'>
 					<div class='label-details-heading'>
 						<h3>Label Details</h3>
-						<button type='button' class='label-copy'>Copy details</button>
 						<span class='label-copy-status' role='status'></span>
+						<button type='button' class='label-action label-copy' aria-label='Copy Label Details' title='Copy Label Details'>
+							<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='8' y='8' width='13' height='13' rx='2'/><path d='M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1'/></svg>
+						</button>
+						<button type='button' class='label-action label-show-urls' aria-label='Dynamic URLs' title='Dynamic URLs' aria-pressed='false' aria-controls='label-urls-<?php echo $slug ?>'>
+							<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/></svg>
+						</button>
 					</div>
-					<dl class='label-meta'>
-						<dt>Variant</dt><dd><?php echo $variant ?></dd>
-						<?php if($section !== ''): ?>
-						<dt>Section</dt><dd><?php echo $section ?></dd>
-						<?php endif; ?>
-						<dt>City / Territory</dt><dd><?php echo $city ?></dd>
-						<dt>Wolo Code words</dt><dd><?php echo $code_words ?></dd>
-						<dt>Address line 1</dt><dd><?php echo $address1 ?></dd>
-						<dt>Address line 2</dt><dd><?php echo $address2 ?></dd>
-					</dl>
-					<h3>Label Links</h3>
-					<ul class='label-links'>
-						<li><a class='content-link label-permalink' href='#<?php echo $slug ?>'>#<?php echo $slug ?></a></li>
-						<li><a class='content-link' href='<?php echo $url ?>' title='<?php echo $url ?>'>Open location</a></li>
-						<li><a class='content-link' href='<?php echo $live_label_url ?>'>Open dynamic label</a></li>
-						<?php if($has_code_variant): ?>
-						<li><a class='content-link' href='<?php echo $live_code_url ?>'>Open code-only variant</a></li>
-						<?php endif; ?>
-					</ul>
-					<details class='label-urls'>
-						<summary>Dynamic URLs</summary>
+					<div class='label-summary'>
+						<dl class='label-meta'>
+							<dt>Variant</dt><dd class='label-variant'><?php echo $variant ?></dd>
+							<?php if($section !== ''): ?>
+							<dt>Section</dt><dd><?php echo $section ?></dd>
+							<?php endif; ?>
+							<dt>City / Territory</dt><dd><?php echo $city ?></dd>
+							<dt>Wolo Code words</dt><dd><?php echo $code_words ?></dd>
+							<dt>Address line 1</dt><dd><?php echo $address1 ?></dd>
+							<dt>Address line 2</dt><dd><?php echo $address2 ?></dd>
+						</dl>
+						<h3>Label Links</h3>
+						<ul class='label-links'>
+							<li><a class='content-link label-permalink' href='#<?php echo $slug ?>'>#<?php echo $slug ?></a></li>
+							<li><a class='content-link' href='<?php echo $url ?>' title='<?php echo $url ?>'>Open location</a></li>
+							<li><a class='content-link' href='<?php echo $live_label_url ?>'>Open dynamic label</a></li>
+							<?php if($has_code_variant): ?>
+							<li><a class='content-link' href='<?php echo $live_code_url ?>'>Open code-only variant</a></li>
+							<?php endif; ?>
+						</ul>
+					</div>
+					<div class='label-urls' id='label-urls-<?php echo $slug ?>' hidden>
 						<dl>
 							<dt>Dynamic label URL</dt>
 							<dd><a class='content-link' href='<?php echo $live_label_url ?>'><?php echo $live_label_url ?></a></dd>
@@ -143,7 +157,7 @@ function label_code_words($label) {
 							<dd><a class='content-link' href='<?php echo $live_code_url ?>'><?php echo $live_code_url ?></a></dd>
 							<?php endif; ?>
 						</dl>
-					</details>
+					</div>
 				</div>
 			</div>
 		</details>
