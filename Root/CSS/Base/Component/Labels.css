@@ -87,6 +87,14 @@ html.dark-mode #message.labels-gallery {
 	cursor: pointer;
 }
 
+#message .label-toggle-all {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+}
+
 #message .label-details-heading {
 	display: flex;
 	flex-wrap: wrap;

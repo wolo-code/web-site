@@ -1,7 +1,12 @@
 (function() {
 	function updateToggleAll(gallery) {
 		const hasOpenCard = gallery.querySelector('.label-disclosure[open]');
-		gallery.querySelector('.label-toggle-all').textContent = hasOpenCard ? 'Collapse All' : 'Expand All';
+		const button = gallery.querySelector('.label-toggle-all');
+		button.title = hasOpenCard ? 'Collapse All' : 'Expand All';
+		button.setAttribute('aria-label', button.title);
+		button.querySelector('path').setAttribute('d', hasOpenCard
+			? 'M6 4l6 5 6-5M6 20l6-5 6 5'
+			: 'M6 9l6-5 6 5M6 15l6 5 6-5');
 	}
 
 	document.addEventListener('toggle', function(event) {

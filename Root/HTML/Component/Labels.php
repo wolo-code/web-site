@@ -61,7 +61,11 @@ function label_code_words($label) {
 	</p>
 	<?php if($labels): ?>
 	<div class='label-toolbar'>
-		<button type='button' class='label-toggle-all'>Collapse All</button>
+		<button type='button' class='label-toggle-all' aria-label='Collapse All' title='Collapse All'>
+			<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+				<path d='M6 4l6 5 6-5M6 20l6-5 6 5'/>
+			</svg>
+		</button>
 	</div>
 	<?php endif; ?>
 	<?php foreach($labels as $label):
