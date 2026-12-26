@@ -226,6 +226,7 @@ $woloExamples = [
 				<span>digital words address</span>
 			</div>
 			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
+			<p>Want to discuss Wolo Code for your team? <a class='content-link' href='/meet'>Book a meeting &rarr;</a></p>
 		</section>
 
 		<section id='app_homepage_summary' class='about-section about-data-use pagebreak'>
