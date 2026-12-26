@@ -234,10 +234,19 @@ $woloExamples = [
 		</section>
 
 		<section class='about-meeting' aria-labelledby='about-meeting-title'>
-			<svg class='about-calendar' width='36' height='36' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-				<rect x='3' y='5' width='18' height='16' rx='3'/>
-				<path d='M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4'/>
-			</svg>
+			<div class='about-meeting-icon' aria-hidden='true'>
+				<svg class='about-conversation' width='76' height='76' viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'>
+					<path d='M4 16a12 12 0 0 1 12-12h7a12 12 0 0 1 0 24H14l-8 5 2-9a12 12 0 0 1-4-8Z'/>
+					<circle cx='15' cy='14' r='3.5'/>
+					<path d='M9 23a6 6 0 0 1 12 0M36 35a6 6 0 0 0-12 0'/>
+					<circle cx='30' cy='26' r='3.5'/>
+					<path d='M31 16h1a12 12 0 0 1 9 20l2 8-8-4h-6a12 12 0 0 1-11-8'/>
+				</svg>
+				<svg class='about-calendar' width='34' height='34' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'>
+					<rect x='3' y='5' width='18' height='16' rx='3'/>
+					<path d='M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4'/>
+				</svg>
+			</div>
 			<h2 id='about-meeting-title'>Want to discuss Wolo&nbsp;Code for your team?</h2>
 			<a class='content-link about-meeting-link' href='/meet'>Book a meeting&nbsp;<?= $aboutLinkIcon ?></a>
 		</section>
