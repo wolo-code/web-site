@@ -1,4 +1,9 @@
 <?php
+$aboutLinkIcon = <<<'SVG'
+<svg class="about-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<path d="M14 4h6v6m0-6L10 14M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/>
+</svg>
+SVG;
 $woloExamples = [
 	[
 		'title' => 'Giga Texas — Door',
@@ -195,8 +200,8 @@ $woloExamples = [
 				</div>
 				<p>Print a label for your door or gate. Visitors can scan it with the app or type the code at wolo.codes.</p>
 				<div class='about-card-links'>
-					<a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Browse sample labels &rarr;</a>
-					<a class='content-link' href='/label'>Create a label &rarr;</a>
+					<a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Browse sample labels&nbsp;<?= $aboutLinkIcon ?></a>
+					<a class='content-link' href='/label'>Create a label&nbsp;<?= $aboutLinkIcon ?></a>
 				</div>
 			</section>
 			<section id='location_app_intro' class='about-section about-card pagebreak'>
@@ -206,8 +211,8 @@ $woloExamples = [
 				</div>
 				<p>Tap the map or enter a Wolo Code, DIGIPIN or Plus Code to find a spot and get directions.</p>
 				<div class='about-card-links'>
-					<a class='content-link' href='/'>Open web app &rarr;</a>
-					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore all features &rarr;</a>
+					<a class='content-link' href='/'>Open web app&nbsp;<?= $aboutLinkIcon ?></a>
+					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore all features&nbsp;<?= $aboutLinkIcon ?></a>
 				</div>
 			</section>
 		</div>
@@ -226,7 +231,15 @@ $woloExamples = [
 				<span>digital words address</span>
 			</div>
 			<?php require __DIR__ . '/../Fragment/About_app_links.php'; ?>
-			<p>Want to discuss Wolo Code for your team? <a class='content-link' href='/meet'>Book a meeting &rarr;</a></p>
+		</section>
+
+		<section class='about-meeting' aria-labelledby='about-meeting-title'>
+			<svg class='about-calendar' width='36' height='36' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+				<rect x='3' y='5' width='18' height='16' rx='3'/>
+				<path d='M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4'/>
+			</svg>
+			<h2 id='about-meeting-title'>Want to discuss Wolo&nbsp;Code for your team?</h2>
+			<a class='content-link about-meeting-link' href='/meet'>Book a meeting&nbsp;<?= $aboutLinkIcon ?></a>
 		</section>
 
 		<section id='app_homepage_summary' class='about-section about-data-use pagebreak'>

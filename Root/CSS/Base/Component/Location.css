@@ -65,13 +65,13 @@ html.dark-mode #message > .about-page {
 	padding: 0;
 }
 
-#message .about-page a:not(.about-app-web):not(.about-app-badge):not(.about-example-open) {
+#message .about-page a:not(.about-app-web):not(.about-app-badge):not(.about-example-open):not(.about-meeting-link) {
 	color: var(--about-link) !important;
 	text-decoration: none;
 	font-weight: 650;
 }
 
-#message .about-page a:not(.about-app-web):not(.about-app-badge):not(.about-example-open):hover {
+#message .about-page a:not(.about-app-web):not(.about-app-badge):not(.about-example-open):not(.about-meeting-link):hover {
 	color: var(--about-heading) !important;
 }
 
@@ -1366,6 +1366,12 @@ html.dark-mode #location_qr .about-media-frame img {
 	font-size: .93rem;
 }
 
+.about-link-icon {
+	width: 1em;
+	height: 1em;
+	vertical-align: -.12em;
+}
+
 .about-resources {
 	margin-top: 1.25rem;
 	text-align: center;
@@ -1376,6 +1382,39 @@ html.dark-mode #location_qr .about-media-frame img {
 /* Downloads & lockup */
 .about-downloads {
 	text-align: center;
+}
+
+.about-meeting {
+	display: grid;
+	justify-items: center;
+	gap: 1rem;
+	margin-block: clamp(2rem, 5vw, 3.5rem);
+	padding: clamp(1.75rem, 4vw, 3rem) 1rem;
+	border-radius: 16px;
+	background: var(--about-panel);
+	text-align: center;
+}
+
+.about-calendar {
+	color: var(--about-accent);
+}
+
+#message .about-meeting h2 {
+	margin: 0;
+	text-wrap: balance;
+}
+
+#message .about-meeting-link {
+	padding: .8rem 1.4rem;
+	border-radius: .75rem;
+	background: var(--about-cta-bg);
+	color: var(--about-cta-fg) !important;
+	text-decoration: none;
+	font-weight: 650;
+}
+
+#message .about-meeting-link:hover {
+	background: var(--about-cta-bg-hover);
 }
 
 .about-title-illustration {
