@@ -1,7 +1,8 @@
 slug	role	tile_fit	tile_position
 about	none		
 slide	none	cover
-paper	none		
+paper	none	cover	center
+labels	none	cover	center
 faq	hero	cover	
 features	hero	cover
 case	hero	cover
