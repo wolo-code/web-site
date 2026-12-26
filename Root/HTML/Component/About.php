@@ -235,12 +235,10 @@ $woloExamples = [
 
 		<section class='about-meeting' aria-labelledby='about-meeting-title'>
 			<div class='about-meeting-icon' aria-hidden='true'>
-				<svg class='about-conversation' width='76' height='76' viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'>
-					<path d='M4 16a12 12 0 0 1 12-12h7a12 12 0 0 1 0 24H14l-8 5 2-9a12 12 0 0 1-4-8Z'/>
-					<circle cx='15' cy='14' r='3.5'/>
-					<path d='M9 23a6 6 0 0 1 12 0M36 35a6 6 0 0 0-12 0'/>
-					<circle cx='30' cy='26' r='3.5'/>
-					<path d='M31 16h1a12 12 0 0 1 9 20l2 8-8-4h-6a12 12 0 0 1-11-8'/>
+				<svg width='80' height='60' viewBox='0 0 80 60' fill='currentColor'>
+					<circle cx='21' cy='16' r='12'/>
+					<circle cx='59' cy='16' r='12'/>
+					<path d='M3 51a18 18 0 0 1 36 0q0 5-5 5H8q-5 0-5-5Zm38 0a18 18 0 0 1 36 0q0 5-5 5H46q-5 0-5-5Z'/>
 				</svg>
 				<svg class='about-calendar' width='34' height='34' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'>
 					<rect x='3' y='5' width='18' height='16' rx='3'/>

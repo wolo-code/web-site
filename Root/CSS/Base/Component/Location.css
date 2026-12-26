@@ -1318,17 +1318,6 @@ html.dark-mode #message > .about-page {
 	background: var(--about-panel);
 }
 
-#location_app_intro {
-	--about-heading: #16303b;
-	--about-text: #344a55;
-	--about-link: #0f566a;
-	--about-surface: #ffffff;
-	--about-border: #cde2ea;
-	--about-app-focus: #0f566a;
-	background: #fff;
-	color: var(--about-text);
-}
-
 .about-media-frame {
 	margin: .5rem 0;
 	padding: 10px;
@@ -1339,7 +1328,12 @@ html.dark-mode #message > .about-page {
 	color-scheme: light;
 }
 
-html.dark-mode .about-media-frame {
+#location_app_intro .about-media-frame {
+	background: #fff;
+	border-color: #cde2ea;
+}
+
+html.dark-mode #location_qr .about-media-frame {
 	color-scheme: dark;
 }
 
@@ -1411,12 +1405,8 @@ html.dark-mode #location_qr .about-media-frame img {
 .about-meeting-icon {
 	position: relative;
 	width: 88px;
-	height: 80px;
+	height: 70px;
 	color: var(--about-accent);
-}
-
-.about-conversation {
-	display: block;
 }
 
 .about-calendar {
@@ -1437,10 +1427,17 @@ html.dark-mode #location_qr .about-media-frame img {
 
 #message .about-meeting-link {
 	padding: .95rem 2rem;
-	border: 1px solid #0b6078;
-	border-radius: .85rem;
-	background: linear-gradient(180deg, #248da8 0%, #17778f 48%, #10566d 100%);
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 5px 12px rgba(14, 85, 107, .28);
+	border: 1px solid rgba(141, 230, 248, .58);
+	border-radius: 1rem;
+	background:
+		radial-gradient(ellipse 85% 48% at 50% 104%, rgba(99, 232, 255, .35), transparent),
+		linear-gradient(175deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .06) 43%, transparent 44%),
+		linear-gradient(#10748b, #06485f 70%, #08637c);
+	box-shadow:
+		inset 0 1px 1px rgba(255, 255, 255, .75),
+		inset 0 -2px 4px rgba(75, 212, 242, .28),
+		0 5px 14px rgba(4, 71, 94, .3);
+	text-shadow: 0 1px 2px rgba(0, 38, 57, .45);
 	color: #fff !important;
 	text-decoration: none;
 	font-size: 1.08rem;
@@ -1448,7 +1445,7 @@ html.dark-mode #location_qr .about-media-frame img {
 }
 
 #message .about-meeting-link:is(:hover, :focus-visible) {
-	background: linear-gradient(180deg, #23839e 0%, #146b84 48%, #0b4c62 100%);
+	filter: brightness(1.08);
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 7px 16px rgba(14, 85, 107, .38);
 }
 
