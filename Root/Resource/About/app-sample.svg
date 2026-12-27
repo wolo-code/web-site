@@ -17,10 +17,10 @@
     <clipPath id="screen"><rect x="102" y="28" width="996" height="576" rx="38"/></clipPath>
   </defs>
   <g clip-path="url(#screen)">
-    <rect width="1200" height="626" class="land" fill="#eef1f2"/>
+    <rect width="1200" height="626" class="land" fill="white"/>
     <path d="M260 0H1060L921 292L736 364L283 318Z" class="garden" fill="#d5ebd0"/>
     <path d="M846 90Q955 55 933 149T843 207Q766 203 780 146T846 90" class="water" fill="#b6deed"/>
-    <g fill="none" class="roads" stroke="white">
+    <g fill="none" class="roads" stroke="#e0e8ea">
       <path stroke-width="24" d="M250 0L284 316L173 490M0 353L286 316L736 364L1200 164M1016 0L965 263L1100 396M0 194L265 155"/>
       <path stroke-width="11" d="M418 0L446 160L600 218L746 176L841 0M446 160L284 316M746 176L736 364M600 218L573 352M746 176L952 253"/>
     </g>

@@ -1328,10 +1328,6 @@ html.dark-mode #message > .about-page {
 	color-scheme: light;
 }
 
-#location_app_intro .about-media-frame {
-	background: white;
-}
-
 html.dark-mode #location_qr .about-media-frame {
 	color-scheme: dark;
 }
@@ -1426,27 +1422,17 @@ html.dark-mode #location_qr .about-media-frame img {
 
 #message .about-meeting-link {
 	margin-top: .75rem;
-	padding: .95rem 2rem;
-	border: 1px solid rgba(141, 230, 248, .58);
-	border-radius: 1rem;
-	background:
-		radial-gradient(ellipse 85% 48% at 50% 104%, rgba(99, 232, 255, .35), transparent),
-		linear-gradient(175deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .06) 43%, transparent 44%),
-		linear-gradient(#10748b, #06485f 70%, #08637c);
-	box-shadow:
-		inset 0 1px 1px rgba(255, 255, 255, .75),
-		inset 0 -2px 4px rgba(75, 212, 242, .28),
-		0 5px 14px rgba(4, 71, 94, .3);
-	text-shadow: 0 1px 2px rgba(0, 38, 57, .45);
-	color: #fff !important;
+	padding: .8rem 1.6rem;
+	border-radius: .75rem;
+	background: var(--about-cta-bg);
+	color: var(--about-cta-fg) !important;
 	text-decoration: none;
 	font-size: 1.08rem;
-	font-weight: 750;
+	font-weight: 650;
 }
 
 #message .about-meeting-link:is(:hover, :focus-visible) {
-	filter: brightness(1.08);
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 7px 16px rgba(14, 85, 107, .38);
+	background: var(--about-cta-bg-hover);
 }
 
 .about-title-illustration {
