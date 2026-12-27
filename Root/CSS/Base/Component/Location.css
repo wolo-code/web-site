@@ -1328,6 +1328,10 @@ html.dark-mode #message > .about-page {
 	color-scheme: light;
 }
 
+#location_app_intro .about-media-frame {
+	background: white;
+}
+
 html.dark-mode #location_qr .about-media-frame {
 	color-scheme: dark;
 }

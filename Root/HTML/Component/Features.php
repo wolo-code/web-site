@@ -37,6 +37,15 @@
 			</p>
 		</li>
 		<li>
+			<h3>Scan Wolo Code</h3>
+			<p>
+				Think of a Wolo Code as a human-readable QR code for a location. It uses a city name and three everyday words in place of a pattern of dots or lines. You can read it aloud, type it, or scan it with the app.
+			</p>
+			<p>
+				Use your camera to scan a printed Wolo Code label or choose an existing photo. The app reads the city and words, along with any available address details. Review the result, then open the precise spot on the map or save it to your address book
+			</p>
+		</li>
+		<li>
 			<h3>Address book</h3>
 			<p>
 				Addresses can be saved to the cloud - so that they can be recalled directly.
