@@ -7,10 +7,10 @@
 	--hills: #badecf;
 	--bank: #71b6a4;
 	--water: #97d4de;
-	width: min(100%, 940px);
+	width: min(100%, 1040px);
 	box-sizing: border-box;
 	margin: 0 auto 2rem;
-	padding: 0 clamp(12px, 3vw, 32px);
+	padding: 0 clamp(12px, 2vw, 20px);
 	font: 1.0625rem/1.55 system-ui, sans-serif;
 	color: #40565d;
 }
@@ -73,8 +73,9 @@ html.dark-mode .philosophy-page {
 }
 .philosophy-principle {
 	display: grid;
-	grid-template-columns: 1.7rem 26% 1fr 13%;
-	gap: 1.25rem;
+	grid-template-columns: 1.7rem 25% 1fr min(11%, 104px);
+	align-items: start;
+	gap: 1rem;
 	padding: 1.85rem 0;
 }
 .philosophy-art {
@@ -126,7 +127,7 @@ html.dark-mode .philosophy-page {
 	display: block;
 	color: #a5e6da;
 }
-@media (max-width: 740px) {
+@media (max-width: 850px) {
 	.philosophy-intro {
 		padding: 26px 22px 0;
 	}
@@ -148,18 +149,25 @@ html.dark-mode .philosophy-page {
 		padding: 1.4rem 0;
 	}
 	.philosophy-principle p {
-		grid-column: 2 / -1;
+		grid-column: 1 / -1;
 	}
 	.philosophy-art {
 		grid-area: 1 / 3;
 	}
+}
+@media (max-width: 480px) {
+	.philosophy-principles { margin-inline: 0; }
+	.philosophy-page, #content .philosophy-intro p { font-size: 1rem; }
+	.philosophy-intro { padding-inline: 16px; }
+	.philosophy-intro svg { width: min(100% + 32px, 360px); margin-inline-end: -16px; }
+	#content .philosophy-page .philosophy-pledge { font-size: clamp(1rem, 5vw, 1.35rem); }
 }
 </style>
 
 <article class="philosophy-page no-auto-cover">
 	<header class="philosophy-intro">
 		<h2>A common language for locations</h2>
-		<p>“Meet me at the park at five.” The time is clear. But which gate, which bench, which side of the bridge?</p>
+		<p>“Meet me at the park at five.” The time is clear. But where in the park?</p>
 		<p>We built Wolo Code to make saying <strong>where</strong> as easy as saying <strong>when</strong></p>
 		<svg viewBox="0 0 420 350" aria-hidden="true">
 			<circle cx="310" cy="112" r="62" fill="#ffca77"/>
@@ -185,7 +193,7 @@ html.dark-mode .philosophy-page {
 	<div class="philosophy-principles">
 		<section class="philosophy-principle">
 			<h2>Access for everyone</h2>
-			<p>A shared language becomes more useful as more people learn it. We put adoption before revenue. Everyone should be able to find, share and display a Wolo Code without charge</p>
+			<p>Adoption comes first. Everyone should be able to use Wolo Code without charge</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<circle cx="30" cy="44" r="10" fill="#ffbd61"/>
 				<circle cx="74" cy="44" r="10" fill="#ef7952"/>
@@ -196,7 +204,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Neutral by design</h2>
-			<p>A roadside stall and a shopping centre deserve equal treatment. There’s no place for ads or paid prominence in Wolo Code</p>
+			<p>Every place deserves equal treatment. No ads or paid prominence</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<path d="M47 24h10v55H47zM30 79h44v6H30zM15 30h74v5H15z"/>
 				<path d="M8 58l16-25 16 25m24 0 16-25 16 25" fill="none" stroke="#33918a" stroke-width="3"/>
@@ -207,7 +215,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Privacy by design</h2>
-			<p>You should decide who sees your location. Your device can convert coordinates into a Wolo Code and back without sending either to a server</p>
+			<p>Your device can calculate a Wolo Code without sharing your location</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<path d="M52 10Q69 22 86 23V45Q86 76 52 94Q18 76 18 45V23Q35 22 52 10"/>
 				<path fill="#23857d" d="M52 10Q69 22 86 23V45Q86 76 52 94Z"/>
@@ -218,7 +226,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Rooted in geography</h2>
-			<p>A Wolo Code starts with a city or region to give you a sense of where you are. Three words then pinpoint the spot</p>
+			<p>A city or region narrows the search. Three words pinpoint the spot</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<circle cx="74" cy="29" r="14" fill="#ffca77"/>
 				<path fill="#63b5a2" d="M5 78 39 26 73 78Z"/>
@@ -230,7 +238,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Transparent by design</h2>
-			<p>Wolo Code is open to scrutiny. Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, browse the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a>. The code is publicly visible, but its licence isn’t open source</p>
+			<p>Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, explore the <a class="content-link" href="https://wcodes.org/wordlist">wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a></p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<rect x="11" y="21" width="68" height="58" rx="6" fill="#60b6a5"/>
 				<path d="M20 35h49M20 45h35M20 55h42M20 65h24" stroke="white" stroke-width="4"/>
@@ -240,8 +248,8 @@ html.dark-mode .philosophy-page {
 			</svg>
 		</section>
 		<section class="philosophy-principle">
-			<h2>Resilient offline</h2>
-			<p>A network outage shouldn’t leave you without an address. Once your device has the wordlist and the city and region data, it can read and generate Wolo Codes without relying on a central server</p>
+			<h2>Independent by design</h2>
+			<p>Other systems should be able to use Wolo Code without our servers or API</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<rect x="20" y="10" width="47" height="84" rx="8"/>
 				<rect x="25" y="19" width="37" height="62" rx="3" fill="#ace2d6"/>
@@ -253,7 +261,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Freedom of use</h2>
-			<p>Say it over the phone, print it on a <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a> or send it in a message. You should be able to share an address even if you and the other person use different apps</p>
+			<p>Say it, send it or print it on a <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a>. The address works across apps</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<path d="M9 22h65v44H38L21 81V66H9Z"/>
 				<path d="M20 35h40M20 46h24" stroke="#fff" stroke-width="5"/>
