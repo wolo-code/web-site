@@ -193,7 +193,7 @@ html.dark-mode .philosophy-page {
 	<div class="philosophy-principles">
 		<section class="philosophy-principle">
 			<h2>Access for everyone</h2>
-			<p>Adoption comes first. Everyone should be able to use Wolo Code without charge</p>
+			<p>We put adoption before revenue. Everyone should be able to use Wolo Code without charge</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<circle cx="30" cy="44" r="10" fill="#ffbd61"/>
 				<circle cx="74" cy="44" r="10" fill="#ef7952"/>
@@ -204,7 +204,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Neutral by design</h2>
-			<p>Every place deserves equal treatment. No ads or paid prominence</p>
+			<p>A roadside stall and a shopping centre deserve equal treatment. Neither can pay for prominence</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<path d="M47 24h10v55H47zM30 79h44v6H30zM15 30h74v5H15z"/>
 				<path d="M8 58l16-25 16 25m24 0 16-25 16 25" fill="none" stroke="#33918a" stroke-width="3"/>
@@ -215,7 +215,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Privacy by design</h2>
-			<p>Your device can calculate a Wolo Code without sharing your location</p>
+			<p>You decide who sees your location. Your device can calculate a Wolo Code locally</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<path d="M52 10Q69 22 86 23V45Q86 76 52 94Q18 76 18 45V23Q35 22 52 10"/>
 				<path fill="#23857d" d="M52 10Q69 22 86 23V45Q86 76 52 94Z"/>
@@ -226,7 +226,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Rooted in geography</h2>
-			<p>A city or region narrows the search. Three words pinpoint the spot</p>
+			<p>A familiar city or region tells you roughly where to look. Three words pinpoint the exact spot</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<circle cx="74" cy="29" r="14" fill="#ffca77"/>
 				<path fill="#63b5a2" d="M5 78 39 26 73 78Z"/>
@@ -238,7 +238,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Transparent by design</h2>
-			<p>Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, explore the <a class="content-link" href="https://wcodes.org/wordlist">wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a></p>
+			<p>See how Wolo Code works. Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, explore the <a class="content-link" href="https://wcodes.org/wordlist">wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a></p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<rect x="11" y="21" width="68" height="58" rx="6" fill="#60b6a5"/>
 				<path d="M20 35h49M20 45h35M20 55h42M20 65h24" stroke="white" stroke-width="4"/>
@@ -249,19 +249,27 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Independent by design</h2>
-			<p>Other systems should be able to use Wolo Code without our servers or API</p>
+			<p>Other systems should be able to encode and decode a Wolo Code without relying on our servers or API</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
-				<rect x="20" y="10" width="47" height="84" rx="8"/>
-				<rect x="25" y="19" width="37" height="62" rx="3" fill="#ace2d6"/>
-				<path fill="#e95438" d="M44 66Q30 49 30 42a14 14 0 0 1 28 0Q58 49 44 66"/>
-				<circle cx="44" cy="42" r="5" fill="white"/>
-				<circle cx="70" cy="69" r="20" fill="#ffca77"/>
-				<path d="m60 69 7 7 13-15" fill="none" stroke="#15535c" stroke-width="5"/>
+				<!-- Each system resolves the same location on its own. -->
+				<rect x="26" y="7" width="52" height="34" rx="5"/>
+				<rect x="30" y="11" width="44" height="26" rx="2" fill="#fff"/>
+				<path d="M48 40h8v6h8v4H40v-4h8Z"/>
+				<rect x="8" y="51" width="32" height="43" rx="5" fill="#21857b"/>
+				<rect x="12" y="55" width="24" height="32" rx="2" fill="#fff"/>
+				<rect x="51" y="56" width="46" height="30" rx="4"/>
+				<path fill="#fff" d="M55 60h38v22H55Z"/>
+				<path fill="#21857b" d="M46 86h56l-5 6H51Z"/>
+				<g fill="#e95438" fill-rule="evenodd">
+					<path d="M52 35Q44 26 44 21a8 8 0 1 1 16 0Q60 26 52 35M49 21a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
+					<path d="M24 82Q16 73 16 68a8 8 0 1 1 16 0Q32 73 24 82M21 68a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
+					<path d="M74 81Q67 73 67 69a7 7 0 1 1 14 0Q81 73 74 81M71 69a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
+				</g>
 			</svg>
 		</section>
 		<section class="philosophy-principle">
-			<h2>Freedom of use</h2>
-			<p>Say it, send it or print it on a <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a>. The address works across apps</p>
+			<h2>Your choice of medium</h2>
+			<p>You can share the same Wolo Code over the phone, on a printed <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a> or in a message</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<path d="M9 22h65v44H38L21 81V66H9Z"/>
 				<path d="M20 35h40M20 46h24" stroke="#fff" stroke-width="5"/>
