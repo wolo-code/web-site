@@ -186,6 +186,14 @@ html.dark-mode .philosophy-page {
 			<p>A Wolo Code starts with a city or region to give you a sense of where you are. Three words then pinpoint the spot</p>
 		</section>
 		<section class="philosophy-principle">
+			<h2>Privacy by design</h2>
+			<p>You should decide who sees your location. Your device can convert coordinates into a Wolo Code and back without sending either to a server</p>
+		</section>
+		<section class="philosophy-principle">
+			<h2>Independent of a central service</h2>
+			<p>With the wordlist and city and region data stored locally, an app can encode and decode a Wolo Code without calling a remote API. Those calculations keep working even when the network goes down</p>
+		</section>
+		<section class="philosophy-principle">
 			<h2>Transparent by design</h2>
 			<p>Wolo Code is open to scrutiny. Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, browse the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a>. The code is publicly visible, but its licence isn’t open source</p>
 		</section>
