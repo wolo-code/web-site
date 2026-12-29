@@ -1,58 +1,37 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg aria-labelledby="title desc" role="img" version="1.1" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-	<title id="title">Wolo Code features</title>
-	<desc id="desc">A group of feature cards showing code words, a location pin, offline access, and saved addresses.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+	<title id="title">Wolo Code features — scanning, locations, offline use and saved addresses</title>
 	<defs>
-		<linearGradient id="bg" x2="0" y2="1">
-			<stop stop-color="#f6f1e8" offset="0"/>
-			<stop stop-color="#e0eef1" offset="1"/>
+		<linearGradient id="sky" x2="1" y2="1">
+			<stop stop-color="#fff2da"/><stop offset="1" stop-color="#b7e4df"/>
 		</linearGradient>
-		<filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
-			<feDropShadow dx="0" dy="12" flood-color="#40516f" flood-opacity=".14" stdDeviation="14"/>
+		<filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+			<feDropShadow dy="7" stdDeviation="7" flood-color="#184755" flood-opacity=".16"/>
 		</filter>
 	</defs>
-	<rect width="1600" height="900" fill="url(#bg)"/>
-	<g filter="url(#shadow)" stroke-width="12">
-		<rect x="285" y="170" width="440" height="250" rx="42" fill="#fff" stroke="#40516f" stroke-opacity="0"/>
-		<rect x="875" y="170" width="440" height="250" rx="42" fill="#d9edf2" stroke="#56b4d1" stroke-opacity="0"/>
-		<rect x="285" y="480" width="440" height="250" rx="42" fill="#d9edf2" stroke="#56b4d1" stroke-opacity="0"/>
-		<rect x="875" y="480" width="440" height="250" rx="42" fill="#fff" stroke="#40516f" stroke-opacity="0"/>
+	<rect width="800" height="450" fill="url(#sky)"/>
+	<g fill="none" stroke="#fff" stroke-width="6" opacity=".65">
+		<path d="M-10 362Q124 268 56 162T236-10M-10 396Q157 308 86 163T330-10M480 460Q504 310 697 307T817 27M542 460Q557 350 710 346T829 181"/>
 	</g>
-	<!-- Encode: three memorable words become one compact code. -->
-	<g fill="none" stroke="#56b4d1" stroke-linecap="round" stroke-linejoin="round" stroke-width="18">
-		<path d="m382 253-47 42 47 42"/>
-		<path d="m628 253 47 42-47 42"/>
-		<path d="m454 251h102"/>
-		<path d="m429 295h152"/>
-		<path d="m468 339h74"/>
+	<g filter="url(#shadow)">
+		<rect x="142" y="40" width="246" height="174" rx="30" fill="#fff"/>
+		<rect x="412" y="40" width="246" height="174" rx="30" fill="#197778"/>
+		<rect x="142" y="236" width="246" height="174" rx="30" fill="#194c5c"/>
+		<rect x="412" y="236" width="246" height="174" rx="30" fill="#fff"/>
 	</g>
-	<circle cx="429" cy="251" r="9" fill="#d0a85c"/>
-	<circle cx="581" cy="339" r="9" fill="#d0a85c"/>
-	<g fill="none" stroke="#56b4d1">
-		<!-- Decode: a Wolo Code resolves to a precise point. -->
-		<g transform="translate(0,-28)" stroke-width="10">
-			<path d="m1095 220c-52 0-94 41-94 93 0 70 94 108 94 108s94-38 94-108c0-52-42-93-94-93z" fill="none"/>
-			<circle cx="1095" cy="310" r="34" fill="none"/>
-			<circle cx="1095" cy="310" r="12" fill="#d0a85c"/>
-		</g>
-		<!-- Offline: the core location code remains available without a connection. -->
-		<g transform="translate(0,42)" stroke-linecap="round" stroke-linejoin="round" stroke-width="18">
-			<path d="m390 660h210c45 0 75-26 75-62 0-34-27-60-63-63-16-43-57-72-104-72-54 0-98 36-108 84-43 2-76 27-76 60 0 30 27 53 66 53z"/>
-			<path d="m354 699 302-238" stroke-width="24"/>
-		</g>
-		<!-- Address book: saved places can be recalled later. -->
-		<g stroke-linecap="round" stroke-linejoin="round" stroke-width="18">
-			<rect x="992" y="532" width="210" height="154" rx="18"/>
-			<path d="m968 557h46m-46 52h46m-46 52h46"/>
-			<circle cx="1097" cy="583" r="25"/>
-			<path d="m1048 650c9-27 28-41 49-41s40 14 49 41"/>
-		</g>
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M196 104V78h30m78 0h30v26m0 46v26h-30m-78 0h-30v-26" stroke="#184755" stroke-width="11"/>
+		<path d="M222 112h42m-42 30h16m20 0h25m20 0h7" stroke="#339a91" stroke-width="13"/>
+		<path d="M441 189q34-71 94-9t96-82" stroke="#ffcf76" stroke-width="6" stroke-dasharray="3 13"/>
+		<ellipse cx="535" cy="178" rx="37" ry="9" fill="#134958"/>
+		<path d="M535 178Q488 125 488 104a47 47 0 1 1 94 0q0 21-47 74Z" fill="#ff7654"/>
+		<circle cx="535" cy="104" r="18" fill="white"/>
+		<path d="M225 359a29 29 0 0 1-2-58 44 44 0 0 1 84 6 26 26 0 0 1-1 52Z" fill="#abe0da"/>
+		<path d="m211 377 108-108" stroke="#194c5c" stroke-width="25"/>
+		<path d="m211 377 108-108" stroke="#ffca75" stroke-width="12"/>
+		<rect x="482" y="262" width="114" height="122" rx="14" fill="#19807f"/>
+		<path d="M496 269v108" stroke="#13505a" stroke-width="12"/>
+		<path d="M470 289h22m-22 34h22m-22 34h22" stroke="#ffb24e" stroke-width="10"/>
+		<circle cx="547" cy="306" r="17" fill="#fff"/>
+		<path d="M517 354a30 26 0 0 1 60 0Z" fill="#fff"/>
 	</g>
-	<metadata>
-		<rdf:RDF>
-			<cc:Work rdf:about="">
-				<dc:title>Wolo Code features</dc:title>
-			</cc:Work>
-		</rdf:RDF>
-	</metadata>
 </svg>
