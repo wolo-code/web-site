@@ -263,6 +263,17 @@ html.dark-mode .philosophy-page {
 					<path d="M51 72H67m-6-6 6 6-6 6"/>
 					<path d="M83 48Q82 38 76 32m-1 8 1-8 8 1"/>
 				</g>
+				<!-- The three systems bypass a central server. -->
+				<g transform="translate(54 53)">
+					<rect x="-11" y="-9" width="22" height="8" rx="2"/>
+					<rect x="-11" y="1" width="22" height="8" rx="2"/>
+					<g fill="#ffca77">
+						<circle cx="-7" cy="-5" r="1.6"/>
+						<circle cx="-7" cy="5" r="1.6"/>
+					</g>
+					<path d="M-11 11 11-11" stroke="#e9f6f6" stroke-width="7" stroke-linecap="round"/>
+					<path d="M-11 11 11-11" stroke="#db402e" stroke-width="4" stroke-linecap="round"/>
+				</g>
 				<!-- Mapping workstation -->
 				<g transform="translate(18.2 6) scale(.65)">
 					<rect x="21" y="5" width="62" height="38" rx="5"/>
@@ -272,7 +283,7 @@ html.dark-mode .philosophy-page {
 					<use href="#philosophy-system-pin" transform="translate(52 24) scale(1.1)"/>
 				</g>
 				<!-- Fleet system -->
-				<g transform="translate(7 22) scale(.61)">
+				<g transform="translate(7 25) scale(.59)">
 					<path fill="#ffbd57" d="M44 62h13l9 13v12H44Z"/>
 					<path d="M49 66h6l6 9H49Z"/>
 					<rect x="4" y="55" width="41" height="33" rx="4" fill="#23847c"/>
