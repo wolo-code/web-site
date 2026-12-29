@@ -1,118 +1,147 @@
 <style>
 .philosophy-page {
-	--philosophy-ink: #244653;
-	--philosophy-text: #4f585c;
-	--philosophy-accent: #286779;
-	--philosophy-line: #dce8eb;
-	--philosophy-panel: #edf6f8;
-	width: min(100%, 860px);
+	--ink: #163f4b;
+	--accent: #176b77;
+	--rule: #d6e6e7;
+	--sky: #e9f6f6;
+	--hills: #badecf;
+	--bank: #71b6a4;
+	--water: #97d4de;
+	width: min(100%, 940px);
 	box-sizing: border-box;
 	margin: 0 auto 2rem;
-	padding: 0 clamp(14px, 3vw, 32px);
-	font-family: system-ui, sans-serif;
-	font-size: 1rem;
-	line-height: 1.65;
-	color: var(--philosophy-text);
+	padding: 0 clamp(12px, 3vw, 32px);
+	font: 1.0625rem/1.55 system-ui, sans-serif;
+	color: #40565d;
 }
-.philosophy-page .philosophy-intro {
-	padding: clamp(26px, 6vw, 56px) clamp(20px, 5vw, 48px);
-	border-radius: 16px;
-	background: var(--philosophy-panel);
-	border: 1px solid var(--philosophy-line);
+html.dark-mode .philosophy-page {
+	--ink: #e5f3f7;
+	--accent: #92dedb;
+	--rule: #374b57;
+	--sky: #18333f;
+	--hills: #335e60;
+	--bank: #428479;
+	--water: #357789;
+	color: #d0d9df;
 }
-.philosophy-page h2,
-html.dark-mode .philosophy-page h2 {
+.philosophy-intro {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-radius: 20px;
+	background: var(--sky);
+	padding: clamp(26px, 5vw, 48px);
+}
+.philosophy-intro svg {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 48%;
+	z-index: -1;
+}
+#content .philosophy-page h2 {
 	font-family: inherit;
-	color: var(--philosophy-ink) !important;
+	color: var(--ink) !important;
 	letter-spacing: -.025em;
-	line-height: 1.2;
-	padding: 0;
-}
-.philosophy-page .philosophy-intro h2 {
-	max-width: 15ch;
-	margin: 0 0 1rem;
-	font-size: clamp(2.1rem, 5vw, 3.4rem);
-	font-weight: 700;
-}
-#content .philosophy-page p:not(.philosophy-pledge) {
-	padding: 0;
-}
-.philosophy-page .philosophy-intro p {
-	max-width: 48ch;
+	line-height: 1.16;
 	margin: 0;
-	font-size: clamp(1.05rem, 2vw, 1.25rem);
+	padding: 0;
+	text-wrap: balance;
 }
-.philosophy-page .philosophy-intro p + p {
-	margin-top: .8rem;
-	color: var(--philosophy-accent);
-	font-weight: 600;
+#content .philosophy-intro h2 {
+	font-size: clamp(2rem, 4.6vw, 3.25rem);
+	letter-spacing: -.04em;
+	line-height: 1.06;
+	max-width: 55%;
+}
+#content .philosophy-page p {
+	margin: 0;
+	padding: 0;
+	text-wrap: pretty;
+}
+#content .philosophy-intro p {
+	margin-top: 1rem;
+	max-width: 51%;
+	font-size: 1.125rem;
+}
+#content .philosophy-intro strong {
+	color: var(--accent) !important;
 }
 .philosophy-principles {
-	margin: 1.8rem 0;
+	counter-reset: principle;
+	margin: 1rem clamp(0px, 2vw, 24px);
 }
 .philosophy-principle {
 	display: grid;
-	grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
-	gap: clamp(16px, 4vw, 40px);
-	padding: 1.6rem 0;
-	border-bottom: 1px solid var(--philosophy-line);
+	grid-template-columns: 2rem 30% 1fr;
+	gap: 1.25rem;
+	padding: 1.85rem 0;
 }
-.philosophy-principle:last-child {
-	border-bottom: 0;
+.philosophy-principle + .philosophy-principle {
+	border-top: 1px solid var(--rule);
 }
-.philosophy-principle h2 {
-	margin: .1rem 0 0;
-	font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+.philosophy-principle::before {
+	counter-increment: principle;
+	content: counter(principle, decimal-leading-zero);
+	color: var(--accent);
+	font: 600 .875rem/1.75rem ui-monospace, monospace;
+	letter-spacing: .06em;
+}
+#content .philosophy-principle h2 {
+	font-size: 1.45rem;
 	font-weight: 650;
 }
-.philosophy-principle p {
-	margin: 0;
-}
-.philosophy-principle p + p {
-	margin-top: .75rem;
-}
 .philosophy-page a.content-link {
-	color: var(--philosophy-accent) !important;
+	color: var(--accent) !important;
 	text-decoration: underline;
 	text-underline-offset: .18em;
 	font-weight: 550;
 }
+.philosophy-page a:hover {
+	text-decoration-thickness: 2px;
+}
 .philosophy-page a:focus-visible {
-	outline: 2px solid var(--philosophy-accent);
+	outline: 2px solid var(--accent);
 	outline-offset: 4px;
-	border-radius: 2px;
 }
 #content .philosophy-page .philosophy-pledge {
-	margin: 0;
-	padding: clamp(24px, 5vw, 44px) clamp(18px, 4vw, 36px);
-	background: var(--philosophy-panel);
-	border: 1px solid var(--philosophy-line);
-	border-radius: 16px;
+	padding: clamp(28px, 5vw, 48px) 16px;
+	background: #153f49;
+	border-radius: 20px;
 	text-align: center;
-	color: var(--philosophy-ink);
-	font-size: clamp(1.35rem, 3vw, 2rem);
+	color: #fff;
+	font-size: clamp(1.35rem, 3.3vw, 2rem);
 	font-weight: 650;
-	line-height: 1.4;
-	letter-spacing: -.02em;
+	line-height: 1.3;
+	letter-spacing: -.025em;
+	text-wrap: balance;
 }
 .philosophy-pledge span {
 	display: block;
+	color: #a5e6da;
 }
-html.dark-mode .philosophy-page {
-	--philosophy-ink: #e5f3f7;
-	--philosophy-text: #d0d9df;
-	--philosophy-accent: #8ad0e2;
-	--philosophy-line: #374b57;
-	--philosophy-panel: #223340;
-}
-@media (max-width: 640px) {
+@media (max-width: 740px) {
+	.philosophy-intro {
+		padding: 26px 22px 0;
+	}
+	#content .philosophy-intro h2,
+	#content .philosophy-intro p {
+		max-width: none;
+	}
+	.philosophy-intro svg {
+		display: block;
+		position: static;
+		width: min(100% + 44px, 360px);
+	max-width: none;
+		margin: 0 -22px 0 auto;
+	}
 	.philosophy-principle {
-		grid-template-columns: minmax(0, 1fr);
-		gap: .65rem;
+		grid-template-columns: 1.8rem 1fr;
+		gap: .6rem;
 		padding: 1.4rem 0;
 	}
-	.philosophy-principles {
-		margin: .75rem 0 1.5rem;
+	.philosophy-principle p {
+		grid-column: 2;
 	}
 }
 </style>
@@ -120,59 +149,58 @@ html.dark-mode .philosophy-page {
 <article class="philosophy-page no-auto-cover">
 	<header class="philosophy-intro">
 		<h2>A common language for locations</h2>
-		<p>Everyone should be able to communicate a location as easily as they communicate a time.</p>
-		<p>Wolo Code is built around this belief</p>
+		<p>“Meet me at the park at five.” The time is clear. But which gate, which bench, which side of the bridge?</p>
+		<p>We built Wolo Code to make saying <strong>where</strong> as easy as saying <strong>when</strong>.</p>
+		<svg viewBox="0 0 420 350" aria-hidden="true">
+			<circle cx="310" cy="112" r="62" fill="#ffca77"/>
+			<path d="M105 87q10-3 16 6 3-11 15-13m5-19q7-2 11 4 3-7 11-8" stroke="#387981" stroke-width="3" fill="none" stroke-linecap="round"/>
+			<path fill="var(--hills)" d="M0 350Q126 126 239 162T420 91V350H0Z"/>
+			<path fill="var(--bank)" d="M0 350Q94 177 220 201T420 146V350H0Z"/>
+			<path fill="var(--water)" d="M0 350Q93 230 218 228T420 247V350H0Z"/>
+			<path fill="#27837e" d="M293 247Q358 202 420 216V350H178Q410 289 293 247"/>
+			<g fill="#14515a">
+				<path d="M352 229v-32h-24l28-79 28 79h-24v32zm43-13v-39h-26l30-98 30 98h-26v39z"/>
+				<path fill-rule="evenodd" d="M110 270v-32Q210 178 316 238v32h-30C275 217 152 217 140 270Z"/>
+				<path d="M115 235v-19m32 4v-19m32 9v-19m34 16v-19m34 22v-17m32 26v-18m32 33v-17m-196 1q98-58 196 0" stroke="#14515a" stroke-width="5" fill="none"/>
+			</g>
+			<path fill="#206b68" d="M0 350Q68 215 143 250q75 30-22 58-45 13-41 42Z"/>
+			<path fill="#164e54" d="M79 278v-42c-46 7-14-85 4-85s50 92 4 85v42zm-45 38v-48c-29 6-7-54 4-54s33 60 4 54v48z"/>
+			<path d="M20 350Q48 286 130 257M304 253Q366 242 428 290" stroke="#ffdf9f" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
+			<path d="M168 262h38m29 11h43m-85 16h51m-108 43h26m86-22h21m-64-38h9" stroke="#fff" opacity=".65" stroke-width="3" stroke-linecap="round"/>
+			<path fill="#e95438" d="M213 184c-11-15-40-44-40-71a40 40 0 1 1 80 0c0 27-29 56-40 71Z"/>
+			<circle cx="213" cy="113" r="15" fill="var(--sky)"/>
+		</svg>
 	</header>
 
 	<div class="philosophy-principles">
 		<section class="philosophy-principle">
 			<h2>Free by principle</h2>
-			<div>
-				<p>Identifying, communicating and displaying a location should be free for everyone, whether an individual, a business or an institution.</p>
-			</div>
+			<p>Everyone should be free to find, share and display an address without paying a fee. That goes for individuals, businesses and public institutions alike.</p>
 		</section>
-
 		<section class="philosophy-principle">
 			<h2>Neutral by design</h2>
-			<div>
-				<p>Every location has equal standing in geography. An addressing system should treat each one equally.</p>
-				<p>No advertisements. No paid prominence. No preferential treatment</p>
-			</div>
+			<p>A roadside stall and a shopping centre deserve equal treatment. There’s no place for ads or paid prominence in Wolo Code.</p>
 		</section>
-
 		<section class="philosophy-principle">
 			<h2>Rooted in geography</h2>
-			<div>
-				<p>Digital addressing should complement the way we already understand places. Familiar cities, regions and their geographical relationships are fundamental to Wolo Code.</p>
-			</div>
+			<p>A Wolo Code starts with a city or region to give you a sense of where you are. Three words then pinpoint the spot.</p>
 		</section>
-
 		<section class="philosophy-principle">
 			<h2>Transparent by design</h2>
-			<div>
-				<p>Trust begins with understanding. The mathematics behind an addressing system should be available for examination, discussion and improvement.</p>
-				<p>Explore the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a> and the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> to see how Wolo Code works</p>
-			</div>
+			<p>Anyone should be able to check how Wolo Code works. The <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a> explains the maths, and the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> shows the words we use.</p>
 		</section>
-
 		<section class="philosophy-principle">
 			<h2>Freedom of use</h2>
-			<div>
-				<p>An address should be just as easy to communicate over a phone call or on a printed <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a> as through a digital application. It should transcend devices, applications and platforms.</p>
-			</div>
+			<p>Say it over the phone, print it on a <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a> or send it in a message. You should be able to share an address even if you and the other person use different apps.</p>
 		</section>
-
 		<section class="philosophy-principle">
 			<h2>Adoption before monetisation</h2>
-			<div>
-				<p>The value of a common language lies in how widely it is understood. Our foremost objective is adoption, making precise location communication a natural part of everyday life.</p>
-				<p>Commercial considerations must preserve the accessibility, neutrality and usefulness of the addressing system</p>
-			</div>
+			<p>A shared language becomes more useful with every person who learns it. Growing that community comes first. How we fund Wolo Code must preserve free access and neutrality.</p>
 		</section>
 	</div>
 
 	<p class="philosophy-pledge">
-		<span>Every place deserves an address.</span>
+		Every place deserves an address.
 		<span>Everyone deserves the freedom to use it.</span>
 	</p>
 </article>
