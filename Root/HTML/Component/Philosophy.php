@@ -193,7 +193,7 @@ html.dark-mode .philosophy-page {
 	<div class="philosophy-principles">
 		<section class="philosophy-principle">
 			<h2>Access for everyone</h2>
-			<p>We put adoption before revenue. Everyone should be able to use Wolo Code without charge</p>
+			<p>No fees for personal or commercial use of Wolo Code addresses. We may charge for integration and support</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<circle cx="30" cy="44" r="10" fill="#ffbd61"/>
 				<circle cx="74" cy="44" r="10" fill="#ef7952"/>
@@ -257,26 +257,38 @@ html.dark-mode .philosophy-page {
 						<circle cy="-2" r="3.5" fill="#fff"/>
 					</g>
 				</defs>
+				<!-- Direct exchanges between peers, with no central service. -->
+				<g stroke="#157b78" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M27 32Q19 40 19 51m-5-6 5 6 6-5"/>
+					<path d="M51 72H67m-6-6 6 6-6 6"/>
+					<path d="M83 48Q82 38 76 32m-1 8 1-8 8 1"/>
+				</g>
 				<!-- Mapping workstation -->
-				<rect x="21" y="5" width="62" height="38" rx="5"/>
-				<rect x="25" y="9" width="54" height="30" rx="2" fill="#9bdbca"/>
-				<path d="M25 33 65 9M35 9 79 33M56 39 79 23" stroke="#fff" stroke-width="3" fill="none"/>
-				<path d="M47 42h10v5h9v4H38v-4h9Z"/>
-				<use href="#philosophy-system-pin" transform="translate(52 24) scale(1.1)"/>
+				<g transform="translate(18.2 6) scale(.65)">
+					<rect x="21" y="5" width="62" height="38" rx="5"/>
+					<rect x="25" y="9" width="54" height="30" rx="2" fill="#9bdbca"/>
+					<path d="M25 33 65 9M35 9 79 33M56 39 79 23" stroke="#fff" stroke-width="3" fill="none"/>
+					<path d="M47 42h10v5h9v4H38v-4h9Z"/>
+					<use href="#philosophy-system-pin" transform="translate(52 24) scale(1.1)"/>
+				</g>
 				<!-- Fleet system -->
-				<path fill="#ffbd57" d="M44 62h13l9 13v12H44Z"/>
-				<path d="M49 66h6l6 9H49Z"/>
-				<rect x="4" y="55" width="41" height="33" rx="4" fill="#23847c"/>
-				<rect x="8" y="59" width="33" height="24" rx="2" fill="#fff"/>
-				<use href="#philosophy-system-pin" transform="translate(24.5 71) scale(.86)"/>
-				<path d="M4 84h62v5H4Z"/>
-				<circle cx="17" cy="89" r="7"/><circle cx="54" cy="89" r="7"/>
-				<g fill="#fff"><circle cx="17" cy="89" r="3"/><circle cx="54" cy="89" r="3"/></g>
+				<g transform="translate(7 22) scale(.61)">
+					<path fill="#ffbd57" d="M44 62h13l9 13v12H44Z"/>
+					<path d="M49 66h6l6 9H49Z"/>
+					<rect x="4" y="55" width="41" height="33" rx="4" fill="#23847c"/>
+					<rect x="8" y="59" width="33" height="24" rx="2" fill="#fff"/>
+					<use href="#philosophy-system-pin" transform="translate(24.5 71) scale(.86)"/>
+					<path d="M4 84h62v5H4Z"/>
+					<circle cx="17" cy="89" r="7"/><circle cx="54" cy="89" r="7"/>
+					<g fill="#fff"><circle cx="17" cy="89" r="3"/><circle cx="54" cy="89" r="3"/></g>
+				</g>
 				<!-- Handheld device -->
-				<rect x="72" y="49" width="28" height="46" rx="5"/>
-				<rect x="75.5" y="54" width="21" height="33" rx="2" fill="#fff1ce"/>
-				<use href="#philosophy-system-pin" transform="translate(86 70) scale(.88)"/>
-				<path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M83 91h6"/>
+				<g transform="translate(21.8 18) scale(.7)">
+					<rect x="72" y="49" width="28" height="46" rx="5"/>
+					<rect x="75.5" y="54" width="21" height="33" rx="2" fill="#fff1ce"/>
+					<use href="#philosophy-system-pin" transform="translate(86 70) scale(.88)"/>
+					<path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M83 91h6"/>
+				</g>
 			</svg>
 		</section>
 		<section class="philosophy-principle">
