@@ -150,7 +150,7 @@ html.dark-mode .philosophy-page {
 	<header class="philosophy-intro">
 		<h2>A common language for locations</h2>
 		<p>“Meet me at the park at five.” The time is clear. But which gate, which bench, which side of the bridge?</p>
-		<p>We built Wolo Code to make saying <strong>where</strong> as easy as saying <strong>when</strong>.</p>
+		<p>We built Wolo Code to make saying <strong>where</strong> as easy as saying <strong>when</strong></p>
 		<svg viewBox="0 0 420 350" aria-hidden="true">
 			<circle cx="310" cy="112" r="62" fill="#ffca77"/>
 			<path d="M105 87q10-3 16 6 3-11 15-13m5-19q7-2 11 4 3-7 11-8" stroke="#387981" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -174,34 +174,30 @@ html.dark-mode .philosophy-page {
 
 	<div class="philosophy-principles">
 		<section class="philosophy-principle">
-			<h2>Free by principle</h2>
-			<p>Everyone should be free to find, share and display an address without paying a fee. That goes for individuals, businesses and public institutions alike.</p>
+			<h2>Access for everyone</h2>
+			<p>A shared language becomes more useful as more people learn it. We put adoption before revenue. Everyone should be able to find, share and display a Wolo Code without charge</p>
 		</section>
 		<section class="philosophy-principle">
 			<h2>Neutral by design</h2>
-			<p>A roadside stall and a shopping centre deserve equal treatment. There’s no place for ads or paid prominence in Wolo Code.</p>
+			<p>A roadside stall and a shopping centre deserve equal treatment. There’s no place for ads or paid prominence in Wolo Code</p>
 		</section>
 		<section class="philosophy-principle">
 			<h2>Rooted in geography</h2>
-			<p>A Wolo Code starts with a city or region to give you a sense of where you are. Three words then pinpoint the spot.</p>
+			<p>A Wolo Code starts with a city or region to give you a sense of where you are. Three words then pinpoint the spot</p>
 		</section>
 		<section class="philosophy-principle">
 			<h2>Transparent by design</h2>
-			<p>Anyone should be able to check how Wolo Code works. The <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a> explains the maths, and the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> shows the words we use.</p>
+			<p>Wolo Code is open to scrutiny. Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, browse the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a>. The code is publicly visible, but its licence isn’t open source</p>
 		</section>
 		<section class="philosophy-principle">
 			<h2>Freedom of use</h2>
-			<p>Say it over the phone, print it on a <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a> or send it in a message. You should be able to share an address even if you and the other person use different apps.</p>
-		</section>
-		<section class="philosophy-principle">
-			<h2>Adoption before monetisation</h2>
-			<p>A shared language becomes more useful with every person who learns it. Growing that community comes first. How we fund Wolo Code must preserve free access and neutrality.</p>
+			<p>Say it over the phone, print it on a <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a> or send it in a message. You should be able to share an address even if you and the other person use different apps</p>
 		</section>
 	</div>
 
 	<p class="philosophy-pledge">
 		Every place deserves an address.
-		<span>Everyone deserves the freedom to use it.</span>
+		<span>Everyone deserves the freedom to use it</span>
 	</p>
 </article>
 <?php require('../HTML/Fragment/Component_bottom_nav.php') ?>
