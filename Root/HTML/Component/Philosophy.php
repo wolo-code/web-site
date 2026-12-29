@@ -186,7 +186,7 @@ html.dark-mode .philosophy-page {
 			<path d="M20 350Q48 286 130 257M304 253Q366 242 428 290" stroke="#ffdf9f" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
 			<path d="M168 262h38m29 11h43m-85 16h51m-108 43h26m86-22h21m-64-38h9" stroke="#fff" opacity=".65" stroke-width="3" stroke-linecap="round"/>
 			<path fill="#e95438" d="M213 184c-11-15-40-44-40-71a40 40 0 1 1 80 0c0 27-29 56-40 71Z"/>
-			<circle cx="213" cy="113" r="15" fill="var(--sky)"/>
+			<circle cx="213" cy="113" r="15" fill="#fff"/>
 		</svg>
 	</header>
 
@@ -251,20 +251,32 @@ html.dark-mode .philosophy-page {
 			<h2>Independent by design</h2>
 			<p>Other systems should be able to encode and decode a Wolo Code without relying on our servers or API</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
-				<!-- Each system resolves the same location on its own. -->
-				<rect x="26" y="7" width="52" height="34" rx="5"/>
-				<rect x="30" y="11" width="44" height="26" rx="2" fill="#fff"/>
-				<path d="M48 40h8v6h8v4H40v-4h8Z"/>
-				<rect x="8" y="51" width="32" height="43" rx="5" fill="#21857b"/>
-				<rect x="12" y="55" width="24" height="32" rx="2" fill="#fff"/>
-				<rect x="51" y="56" width="46" height="30" rx="4"/>
-				<path fill="#fff" d="M55 60h38v22H55Z"/>
-				<path fill="#21857b" d="M46 86h56l-5 6H51Z"/>
-				<g fill="#e95438" fill-rule="evenodd">
-					<path d="M52 35Q44 26 44 21a8 8 0 1 1 16 0Q60 26 52 35M49 21a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
-					<path d="M24 82Q16 73 16 68a8 8 0 1 1 16 0Q32 73 24 82M21 68a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
-					<path d="M74 81Q67 73 67 69a7 7 0 1 1 14 0Q81 73 74 81M71 69a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
-				</g>
+				<defs>
+					<g id="philosophy-system-pin">
+						<path fill="#e95438" d="M0 12Q-9 2-9-2a9 9 0 1 1 18 0Q9 2 0 12"/>
+						<circle cy="-2" r="3.5" fill="#fff"/>
+					</g>
+				</defs>
+				<!-- Mapping workstation -->
+				<rect x="21" y="5" width="62" height="38" rx="5"/>
+				<rect x="25" y="9" width="54" height="30" rx="2" fill="#9bdbca"/>
+				<path d="M25 33 65 9M35 9 79 33M56 39 79 23" stroke="#fff" stroke-width="3" fill="none"/>
+				<path d="M47 42h10v5h9v4H38v-4h9Z"/>
+				<use href="#philosophy-system-pin" transform="translate(52 24) scale(1.1)"/>
+				<!-- Fleet system -->
+				<path fill="#ffbd57" d="M44 62h13l9 13v12H44Z"/>
+				<path d="M49 66h6l6 9H49Z"/>
+				<rect x="4" y="55" width="41" height="33" rx="4" fill="#23847c"/>
+				<rect x="8" y="59" width="33" height="24" rx="2" fill="#fff"/>
+				<use href="#philosophy-system-pin" transform="translate(24.5 71) scale(.86)"/>
+				<path d="M4 84h62v5H4Z"/>
+				<circle cx="17" cy="89" r="7"/><circle cx="54" cy="89" r="7"/>
+				<g fill="#fff"><circle cx="17" cy="89" r="3"/><circle cx="54" cy="89" r="3"/></g>
+				<!-- Handheld device -->
+				<rect x="72" y="49" width="28" height="46" rx="5"/>
+				<rect x="75.5" y="54" width="21" height="33" rx="2" fill="#fff1ce"/>
+				<use href="#philosophy-system-pin" transform="translate(86 70) scale(.88)"/>
+				<path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M83 91h6"/>
 			</svg>
 		</section>
 		<section class="philosophy-principle">
