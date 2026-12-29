@@ -1,6 +1,7 @@
 <style>
 .philosophy-page {
 	--philosophy-ink: #244653;
+	--philosophy-text: #4f585c;
 	--philosophy-accent: #286779;
 	--philosophy-line: #dce8eb;
 	--philosophy-panel: #edf6f8;
@@ -11,6 +12,7 @@
 	font-family: system-ui, sans-serif;
 	font-size: 1rem;
 	line-height: 1.65;
+	color: var(--philosophy-text);
 }
 .philosophy-page .philosophy-intro {
 	padding: clamp(26px, 6vw, 56px) clamp(20px, 5vw, 48px);
@@ -18,7 +20,8 @@
 	background: var(--philosophy-panel);
 	border: 1px solid var(--philosophy-line);
 }
-.philosophy-page h2 {
+.philosophy-page h2,
+html.dark-mode .philosophy-page h2 {
 	font-family: inherit;
 	color: var(--philosophy-ink) !important;
 	letter-spacing: -.025em;
@@ -30,6 +33,9 @@
 	margin: 0 0 1rem;
 	font-size: clamp(2.1rem, 5vw, 3.4rem);
 	font-weight: 700;
+}
+#content .philosophy-page p:not(.philosophy-pledge) {
+	padding: 0;
 }
 .philosophy-page .philosophy-intro p {
 	max-width: 48ch;
@@ -76,7 +82,7 @@
 	outline-offset: 4px;
 	border-radius: 2px;
 }
-.philosophy-pledge {
+#content .philosophy-page .philosophy-pledge {
 	margin: 0;
 	padding: clamp(24px, 5vw, 44px) clamp(18px, 4vw, 36px);
 	background: var(--philosophy-panel);
@@ -94,6 +100,7 @@
 }
 html.dark-mode .philosophy-page {
 	--philosophy-ink: #e5f3f7;
+	--philosophy-text: #d0d9df;
 	--philosophy-accent: #8ad0e2;
 	--philosophy-line: #374b57;
 	--philosophy-panel: #223340;
