@@ -7,6 +7,12 @@
 	--hills: #badecf;
 	--bank: #71b6a4;
 	--water: #97d4de;
+	--art-bg: #e9f6f6;
+	--bird: #387981;
+	--bank-fg: #27837e;
+	--bridge: #14515a;
+	--hill-fg: #206b68;
+	--tree-near: #164e54;
 	width: min(100%, 1040px);
 	box-sizing: border-box;
 	margin: 0 auto 2rem;
@@ -22,6 +28,12 @@ html.dark-mode .philosophy-page {
 	--hills: #335e60;
 	--bank: #428479;
 	--water: #357789;
+	--art-bg: #cfe3e5;
+	--bird: #8fc7c9;
+	--bank-fg: #2f968d;
+	--bridge: #76b8b6;
+	--hill-fg: #237470;
+	--tree-near: #5aa39e;
 	color: #d0d9df;
 }
 .philosophy-intro {
@@ -82,7 +94,7 @@ html.dark-mode .philosophy-page {
 	width: 100%;
 	align-self: center;
 	fill: #15535c;
-	background: radial-gradient(circle, #e9f6f6 69%, transparent 70%);
+	background: radial-gradient(circle, var(--art-bg) 69%, transparent 70%);
 }
 .philosophy-principle + .philosophy-principle {
 	border-top: 1px solid var(--rule);
@@ -103,6 +115,14 @@ html.dark-mode .philosophy-page {
 	text-decoration: underline;
 	text-underline-offset: .18em;
 	font-weight: 550;
+}
+.philosophy-page a.content-link[href^="http"]::after {
+	content: "\2197" / "";
+	display: inline-block;
+	margin-left: .18em;
+	font-size: .85em;
+	line-height: 1;
+	text-decoration: none;
 }
 .philosophy-page a:hover {
 	text-decoration-thickness: 2px;
@@ -126,6 +146,14 @@ html.dark-mode .philosophy-page {
 .philosophy-pledge span {
 	display: block;
 	color: #a5e6da;
+}
+.philosophy-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: .75rem 1.5rem;
+	margin-top: 1.25rem;
+	font-size: .975rem;
 }
 @media (max-width: 850px) {
 	.philosophy-intro {
@@ -171,18 +199,18 @@ html.dark-mode .philosophy-page {
 		<p>We built Wolo Code to make saying <strong>where</strong> as easy as saying <strong>when</strong></p>
 		<svg viewBox="0 0 420 350" aria-hidden="true">
 			<circle cx="310" cy="112" r="62" fill="#ffca77"/>
-			<path d="M105 87q10-3 16 6 3-11 15-13m5-19q7-2 11 4 3-7 11-8" stroke="#387981" stroke-width="3" fill="none" stroke-linecap="round"/>
+			<path d="M105 87q10-3 16 6 3-11 15-13m5-19q7-2 11 4 3-7 11-8" stroke="var(--bird)" stroke-width="3" fill="none" stroke-linecap="round"/>
 			<path fill="var(--hills)" d="M0 350Q126 126 239 162T420 91V350H0Z"/>
 			<path fill="var(--bank)" d="M0 350Q94 177 220 201T420 146V350H0Z"/>
 			<path fill="var(--water)" d="M0 350Q93 230 218 228T420 247V350H0Z"/>
-			<path fill="#27837e" d="M293 247Q358 202 420 216V350H178Q410 289 293 247"/>
-			<g fill="#14515a">
+			<path fill="var(--bank-fg)" d="M293 247Q358 202 420 216V350H178Q410 289 293 247"/>
+			<g fill="var(--bridge)">
 				<path d="M352 229v-32h-24l28-79 28 79h-24v32zm43-13v-39h-26l30-98 30 98h-26v39z"/>
 				<path fill-rule="evenodd" d="M110 270v-32Q210 178 316 238v32h-30C275 217 152 217 140 270Z"/>
-				<path d="M115 235v-19m32 4v-19m32 9v-19m34 16v-19m34 22v-17m32 26v-18m32 33v-17m-196 1q98-58 196 0" stroke="#14515a" stroke-width="5" fill="none"/>
+				<path d="M115 235v-19m32 4v-19m32 9v-19m34 16v-19m34 22v-17m32 26v-18m32 33v-17m-196 1q98-58 196 0" stroke="var(--bridge)" stroke-width="5" fill="none"/>
 			</g>
-			<path fill="#206b68" d="M0 350Q68 215 143 250q75 30-22 58-45 13-41 42Z"/>
-			<path fill="#164e54" d="M79 278v-42c-46 7-14-85 4-85s50 92 4 85v42zm-45 38v-48c-29 6-7-54 4-54s33 60 4 54v48z"/>
+			<path fill="var(--hill-fg)" d="M0 350Q68 215 143 250q75 30-22 58-45 13-41 42Z"/>
+			<path fill="var(--tree-near)" d="M79 278v-42c-46 7-14-85 4-85s50 92 4 85v42zm-45 38v-48c-29 6-7-54 4-54s33 60 4 54v48z"/>
 			<path d="M20 350Q48 286 130 257M304 253Q366 242 428 290" stroke="#ffdf9f" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
 			<path d="M168 262h38m29 11h43m-85 16h51m-108 43h26m86-22h21m-64-38h9" stroke="#fff" opacity=".65" stroke-width="3" stroke-linecap="round"/>
 			<path fill="#e95438" d="M213 184c-11-15-40-44-40-71a40 40 0 1 1 80 0c0 27-29 56-40 71Z"/>
@@ -193,7 +221,7 @@ html.dark-mode .philosophy-page {
 	<div class="philosophy-principles">
 		<section class="philosophy-principle">
 			<h2>Access for everyone</h2>
-			<p>No fees for personal or commercial use of Wolo Code addresses. We may charge for integration and support</p>
+			<p>No fees for personal or commercial use of Wolo Code addresses. We may charge for <a class="content-link XURL" href="/gis_integration" data-target="gis_integration" data-title="GIS integration guide">integration</a> and support</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<circle cx="30" cy="44" r="10" fill="#ffbd61"/>
 				<circle cx="74" cy="44" r="10" fill="#ef7952"/>
@@ -238,7 +266,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Transparent by design</h2>
-			<p>See how Wolo Code works. Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, explore the <a class="content-link" href="https://wcodes.org/wordlist">wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a></p>
+			<p>See how Wolo Code works. Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, explore the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a></p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<rect x="11" y="21" width="68" height="58" rx="6" fill="#60b6a5"/>
 				<path d="M20 35h49M20 45h35M20 55h42M20 65h24" stroke="white" stroke-width="4"/>
@@ -264,14 +292,14 @@ html.dark-mode .philosophy-page {
 					<path d="M83 48Q82 38 76 32m-1 8 1-8 8 1"/>
 				</g>
 				<!-- The three systems bypass a central server. -->
-				<g transform="translate(54 53)">
+				<g transform="translate(52 52)">
 					<rect x="-11" y="-9" width="22" height="8" rx="2"/>
 					<rect x="-11" y="1" width="22" height="8" rx="2"/>
 					<g fill="#ffca77">
 						<circle cx="-7" cy="-5" r="1.6"/>
 						<circle cx="-7" cy="5" r="1.6"/>
 					</g>
-					<path d="M-11 11 11-11" stroke="#e9f6f6" stroke-width="7" stroke-linecap="round"/>
+					<path d="M-11 11 11-11" stroke="var(--art-bg)" stroke-width="7" stroke-linecap="round"/>
 					<path d="M-11 11 11-11" stroke="#db402e" stroke-width="4" stroke-linecap="round"/>
 				</g>
 				<!-- Mapping workstation -->
@@ -318,5 +346,9 @@ html.dark-mode .philosophy-page {
 		Every place deserves an address.
 		<span>Everyone deserves the freedom to use it</span>
 	</p>
+	<nav class="philosophy-actions" aria-label="Next steps">
+		<a class="content-link" href="/">Open web app</a>
+		<a class="content-link XURL" href="/about" data-target="about" data-title="About">How Wolo Code works</a>
+	</nav>
 </article>
 <?php require('../HTML/Fragment/Component_bottom_nav.php') ?>
