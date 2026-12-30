@@ -81,7 +81,7 @@ $woloExamples = [
 		</figure>
 
 		<blockquote class='about-philosophy-quote'>
-			<p>&ldquo;Meet me at the park at five.&rdquo; The time is clear.</p>
+			<p>&ldquo;Meet me at the park at five&rdquo; – the time is <strong>clear</strong>.</p>
 			<p>Wolo Code makes saying <strong>where</strong> as easy as saying <strong>when</strong></p>
 		</blockquote>
 
