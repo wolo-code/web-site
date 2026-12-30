@@ -224,7 +224,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Neutral by design</h2>
-			<p>Every platform that supports Wolo Code receives the same importance. None is prioritized over another</p>
+			<p>Every platform that supports Wolo Code receives the same importance on platform, none is prioritized over another</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<path d="M47 24h10v55H47zM30 79h44v6H30zM15 30h74v5H15z"/>
 				<path d="M8 58l16-25 16 25m24 0 16-25 16 25" fill="none" stroke="#33918a" stroke-width="3"/>
@@ -315,7 +315,7 @@ html.dark-mode .philosophy-page {
 
 	<p class="philosophy-pledge">
 		Every place deserves an address.
-		<span>Everyone deserves the freedom to use it</span>
+		<span>Everyone deserves the freedom to access it easily</span>
 	</p>
 </article>
 <?php require('../HTML/Fragment/Component_bottom_nav.php') ?>
