@@ -221,7 +221,7 @@ html.dark-mode .philosophy-page {
 	<div class="philosophy-principles">
 		<section class="philosophy-principle">
 			<h2>Access for everyone</h2>
-			<p>No fees for personal or commercial use of Wolo Code addresses. We may charge for <a class="content-link XURL" href="/gis_integration" data-target="gis_integration" data-title="GIS integration guide">integration</a> and support</p>
+			<p>Our aim is to bring everyone on board, from personal users to businesses and <a class="content-link XURL" href="/gis_integration" data-target="gis_integration" data-title="GIS integration guide">integration</a> partners</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<circle cx="30" cy="44" r="10" fill="#ffbd61"/>
 				<circle cx="74" cy="44" r="10" fill="#ef7952"/>
@@ -232,7 +232,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Neutral by design</h2>
-			<p>A roadside stall and a shopping centre deserve equal treatment. Neither can pay for prominence</p>
+			<p>Every platform that supports Wolo Code receives the same importance. None is prioritized over another</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<path d="M47 24h10v55H47zM30 79h44v6H30zM15 30h74v5H15z"/>
 				<path d="M8 58l16-25 16 25m24 0 16-25 16 25" fill="none" stroke="#33918a" stroke-width="3"/>
