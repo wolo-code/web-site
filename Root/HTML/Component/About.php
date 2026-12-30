@@ -206,19 +206,17 @@ $woloExamples = [
 				</div>
 				<p>Print a label for your door or gate. Visitors can scan it with the app or type the code at wolo.codes.</p>
 				<div class='about-card-links'>
-					<a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Browse sample labels</a>
-					<a class='content-link' href='/label'>Create a label&nbsp;<?= $aboutInternalIcon ?></a>
+					<a class='content-link' href='/label?title=Lalbagh+Glass+House&amp;city=Bengaluru&amp;address1=Lalbagh+Botanical+Garden&amp;address2=Mavalli%2C+Bengaluru%2C+Karnataka+560004%2C+India&amp;code=bengaluru.leopard.lotus.guitar&amp;variant=minimalist'>See label</a>
 				</div>
 			</section>
 			<section id='location_app_intro' class='about-section about-card pagebreak'>
-				<h2>App</h2>
+				<h2><a class='content-link' href='https://wolo.codes/'>App</a></h2>
 				<div class='about-media-frame'>
 					<img src='/about/app-sample.svg' width='1200' height='626' loading='lazy' alt='Wolo Code app showing a route to Lalbagh Glass House and its three words'>
 				</div>
 				<p>Tap the map or enter a Wolo Code, DIGIPIN or Plus Code to find a spot and get directions.</p>
 				<div class='about-card-links'>
-					<a class='content-link' href='/'>Open web app&nbsp;<?= $aboutInternalIcon ?></a>
-					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore all features</a>
+					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore features</a>
 				</div>
 			</section>
 		</div>
