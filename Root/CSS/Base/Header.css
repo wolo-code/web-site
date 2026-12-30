@@ -10,10 +10,3 @@
 html.dark-mode #header-logo-image_codes svg path {
 	fill: #888;
 }
-
-@media (min-width: 769px) {
-	html.sticky-header-active #header-logo-image_codes {
-		margin-left: -18px;
-		margin-right: 0;
-	}
-}
