@@ -206,7 +206,7 @@ $woloExamples = [
 				</div>
 				<p>Print a label for your door or gate. Visitors can scan it with the app or type the code at wolo.codes.</p>
 				<div class='about-card-links'>
-					<a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Browse sample labels&nbsp;<?= $aboutInternalIcon ?></a>
+					<a class='content-link XURL' href='/labels' data-target='labels' data-title='Labels'>Browse sample labels</a>
 					<a class='content-link' href='/label'>Create a label&nbsp;<?= $aboutInternalIcon ?></a>
 				</div>
 			</section>
@@ -218,7 +218,7 @@ $woloExamples = [
 				<p>Tap the map or enter a Wolo Code, DIGIPIN or Plus Code to find a spot and get directions.</p>
 				<div class='about-card-links'>
 					<a class='content-link' href='/'>Open web app&nbsp;<?= $aboutInternalIcon ?></a>
-					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore all features&nbsp;<?= $aboutInternalIcon ?></a>
+					<a class='content-link XURL' href='/features' data-target='features' data-title='Features'>Explore all features</a>
 				</div>
 			</section>
 		</div>
