@@ -147,14 +147,6 @@ html.dark-mode .philosophy-page {
 	display: block;
 	color: #a5e6da;
 }
-.philosophy-actions {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: .75rem 1.5rem;
-	margin-top: 1.25rem;
-	font-size: .975rem;
-}
 @media (max-width: 850px) {
 	.philosophy-intro {
 		padding: 26px 22px 0;
@@ -242,7 +234,7 @@ html.dark-mode .philosophy-page {
 			</svg>
 		</section>
 		<section class="philosophy-principle">
-			<h2>Private and independent</h2>
+			<h2>Private &amp; independent</h2>
 			<p>Your device and other systems should be able to encode and decode a Wolo Code locally, without relying on our servers or API</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<defs>
@@ -298,7 +290,7 @@ html.dark-mode .philosophy-page {
 		</section>
 		<section class="philosophy-principle">
 			<h2>Rooted in geography</h2>
-			<p>A familiar city or region tells you roughly where to look. Three words pinpoint the exact spot</p>
+			<p>A familiar city or region provides context. Three words pinpoint the exact spot</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<circle cx="74" cy="29" r="14" fill="#ffca77"/>
 				<path fill="#63b5a2" d="M5 78 39 26 73 78Z"/>
@@ -319,25 +311,11 @@ html.dark-mode .philosophy-page {
 				<path d="M46 49h24M46 58h18" stroke="#23857d" stroke-width="5"/>
 			</svg>
 		</section>
-		<section class="philosophy-principle">
-			<h2>Your choice of medium</h2>
-			<p>You can share the same Wolo Code over the phone, on a printed <a class="content-link XURL" href="/labels" data-target="labels" data-title="Labels">label</a> or in a message</p>
-			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
-				<path d="M9 22h65v44H38L21 81V66H9Z"/>
-				<path d="M20 35h40M20 46h24" stroke="#fff" stroke-width="5"/>
-				<path fill="#319589" d="M42 46h53v33H83v12L68 79H42Z"/>
-				<path d="M53 62h31" stroke="#ffda87" stroke-width="6" stroke-dasharray="6 6"/>
-			</svg>
-		</section>
 	</div>
 
 	<p class="philosophy-pledge">
 		Every place deserves an address.
 		<span>Everyone deserves the freedom to use it</span>
 	</p>
-	<nav class="philosophy-actions" aria-label="Next steps">
-		<a class="content-link" href="/">Open web app</a>
-		<a class="content-link XURL" href="/about" data-target="about" data-title="About">How Wolo Code works</a>
-	</nav>
 </article>
 <?php require('../HTML/Fragment/Component_bottom_nav.php') ?>
