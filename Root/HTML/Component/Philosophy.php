@@ -242,42 +242,8 @@ html.dark-mode .philosophy-page {
 			</svg>
 		</section>
 		<section class="philosophy-principle">
-			<h2>Privacy by design</h2>
-			<p>You decide who sees your location. Your device can calculate a Wolo Code locally</p>
-			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
-				<path d="M52 10Q69 22 86 23V45Q86 76 52 94Q18 76 18 45V23Q35 22 52 10"/>
-				<path fill="#23857d" d="M52 10Q69 22 86 23V45Q86 76 52 94Z"/>
-				<rect x="41" y="31" width="22" height="28" rx="11" fill="none" stroke="#fff" stroke-width="5"/>
-				<rect x="33" y="45" width="38" height="26" rx="5" fill="#ffca77"/>
-				<circle cx="52" cy="56" r="4"/><path d="M50 56h4v9h-4z"/>
-			</svg>
-		</section>
-		<section class="philosophy-principle">
-			<h2>Rooted in geography</h2>
-			<p>A familiar city or region tells you roughly where to look. Three words pinpoint the exact spot</p>
-			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
-				<circle cx="74" cy="29" r="14" fill="#ffca77"/>
-				<path fill="#63b5a2" d="M5 78 39 26 73 78Z"/>
-				<path d="M35 78 70 41 99 78Z"/>
-				<path fill="#fff" d="M27 44 39 26 51 44 40 40 36 46Z"/>
-				<path fill="#e95438" d="M52 68Q36 49 36 39a16 16 0 0 1 32 0Q68 49 52 68"/>
-				<circle cx="52" cy="39" r="6" fill="white"/>
-			</svg>
-		</section>
-		<section class="philosophy-principle">
-			<h2>Transparent by design</h2>
-			<p>See how Wolo Code works. Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, explore the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a></p>
-			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
-				<rect x="11" y="21" width="68" height="58" rx="6" fill="#60b6a5"/>
-				<path d="M20 35h49M20 45h35M20 55h42M20 65h24" stroke="white" stroke-width="4"/>
-				<path d="M71 65 90 84" stroke="#ef7952" stroke-width="12" stroke-linecap="round"/>
-				<circle cx="60" cy="54" r="21" fill="#d6f4f1" stroke="#15535c" stroke-width="7"/>
-				<path d="M46 49h24M46 58h18" stroke="#23857d" stroke-width="5"/>
-			</svg>
-		</section>
-		<section class="philosophy-principle">
-			<h2>Independent by design</h2>
-			<p>Other systems should be able to encode and decode a Wolo Code without relying on our servers or API</p>
+			<h2>Private and independent</h2>
+			<p>Your device and other systems should be able to encode and decode a Wolo Code locally, without relying on our servers or API</p>
 			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
 				<defs>
 					<g id="philosophy-system-pin">
@@ -328,6 +294,29 @@ html.dark-mode .philosophy-page {
 					<use href="#philosophy-system-pin" transform="translate(86 70) scale(.88)"/>
 					<path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M83 91h6"/>
 				</g>
+			</svg>
+		</section>
+		<section class="philosophy-principle">
+			<h2>Rooted in geography</h2>
+			<p>A familiar city or region tells you roughly where to look. Three words pinpoint the exact spot</p>
+			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
+				<circle cx="74" cy="29" r="14" fill="#ffca77"/>
+				<path fill="#63b5a2" d="M5 78 39 26 73 78Z"/>
+				<path d="M35 78 70 41 99 78Z"/>
+				<path fill="#fff" d="M27 44 39 26 51 44 40 40 36 46Z"/>
+				<path fill="#e95438" d="M52 68Q36 49 36 39a16 16 0 0 1 32 0Q68 49 52 68"/>
+				<circle cx="52" cy="39" r="6" fill="white"/>
+			</svg>
+		</section>
+		<section class="philosophy-principle">
+			<h2>Transparent by design</h2>
+			<p>See how Wolo Code works. Read the <a class="content-link XURL" href="/paper" data-target="paper" data-title="Paper">technical paper</a>, explore the <a class="content-link" href="https://wcodes.org/wordlist">public wordlist</a> or inspect the code on <a class="content-link" href="https://github.com/wolo-code">GitHub</a></p>
+			<svg class="philosophy-art" viewBox="0 0 104 104" aria-hidden="true">
+				<rect x="11" y="21" width="68" height="58" rx="6" fill="#60b6a5"/>
+				<path d="M20 35h49M20 45h35M20 55h42M20 65h24" stroke="white" stroke-width="4"/>
+				<path d="M71 65 90 84" stroke="#ef7952" stroke-width="12" stroke-linecap="round"/>
+				<circle cx="60" cy="54" r="21" fill="#d6f4f1" stroke="#15535c" stroke-width="7"/>
+				<path d="M46 49h24M46 58h18" stroke="#23857d" stroke-width="5"/>
 			</svg>
 		</section>
 		<section class="philosophy-principle">
