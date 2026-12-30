@@ -1347,10 +1347,6 @@ html.dark-mode #location_qr .about-media-frame {
 	box-shadow: 0 0 0 calc(2.5cqw / 12) #cbdbe1;
 }
 
-html.dark-mode #location_qr .about-media-frame img {
-	box-shadow: 0 0 0 calc(2.5cqw / 12) #4e6e8f;
-}
-
 .about-media-frame img {
 	display: block;
 	height: auto;

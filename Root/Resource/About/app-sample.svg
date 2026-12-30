@@ -1,18 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 626" font-family="system-ui,sans-serif">
   <title>Lalbagh Glass House in the Wolo Code app</title>
-  <style>
-    @media (prefers-color-scheme: dark) {
-      .land { fill: #25344a }
-      .garden { fill: #234c45 }
-      .water { fill: #245c7b }
-      .roads { stroke: #425a69 }
-      .route { stroke: #76d7ff }
-      .destination { fill: #d7f7e9 }
-      .panel { fill: #151e33 }
-      .city { fill: #afc6da }
-      .frame { stroke: #4e6e8f }
-    }
-  </style>
   <defs>
     <clipPath id="screen"><rect x="102" y="28" width="996" height="576" rx="38"/></clipPath>
   </defs>
