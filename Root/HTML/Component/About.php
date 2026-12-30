@@ -79,6 +79,15 @@ $woloExamples = [
 				</code>
 			</div>
 		</figure>
+
+		<blockquote class='about-philosophy-quote'>
+			<p>&ldquo;Meet me at the park at five.&rdquo; The time is clear. But where in the park?</p>
+			<p>We built Wolo Code to make saying <strong>where</strong> as easy as saying <strong>when</strong></p>
+			<footer>
+				<a class='content-link XURL' href='/philosophy' data-target='philosophy' data-title='Philosophy'>Read our philosophy&nbsp;<?= $aboutInternalIcon ?></a>
+			</footer>
+		</blockquote>
+
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>
 			<h2 id='about-intro-heading' class='about-lede'><span>&ldquo;</span><span>Meet&nbsp;me&nbsp;at <span class='about-pillar-phrase'>pillar <em>#11</em>&rdquo;</span></span></h2>
 			<div class='about-intro-copy'>
@@ -216,14 +225,6 @@ $woloExamples = [
 				</div>
 			</section>
 		</div>
-
-		<blockquote class='about-philosophy-quote'>
-			<p>&ldquo;Meet me at the park at five.&rdquo; The time is clear. But where in the park?</p>
-			<p>We built Wolo Code to make saying <strong>where</strong> as easy as saying <strong>when</strong></p>
-			<footer>
-				<a class='content-link XURL' href='/philosophy' data-target='philosophy' data-title='Philosophy'>Read our philosophy&nbsp;<?= $aboutInternalIcon ?></a>
-			</footer>
-		</blockquote>
 
 		<nav class='about-resources' aria-label='Learn more'>
 			Learn more:
