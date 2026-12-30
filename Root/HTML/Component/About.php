@@ -217,6 +217,14 @@ $woloExamples = [
 			</section>
 		</div>
 
+		<blockquote class='about-philosophy-quote'>
+			<p>&ldquo;Meet me at the park at five.&rdquo; The time is clear. But where in the park?</p>
+			<p>We built Wolo Code to make saying <strong>where</strong> as easy as saying <strong>when</strong></p>
+			<footer>
+				<a class='content-link XURL' href='/philosophy' data-target='philosophy' data-title='Philosophy'>Read our philosophy&nbsp;<?= $aboutInternalIcon ?></a>
+			</footer>
+		</blockquote>
+
 		<nav class='about-resources' aria-label='Learn more'>
 			Learn more:
 			<a class='content-link XURL' href='/faq' data-target='faq' data-title='FAQ'>FAQ</a> &middot;

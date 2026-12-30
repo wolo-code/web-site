@@ -1372,6 +1372,38 @@ html.dark-mode #location_qr .about-media-frame img {
 	vertical-align: -.12em;
 }
 
+.about-philosophy-quote {
+	box-sizing: border-box;
+	width: min(100%, 680px);
+	margin: clamp(1.75rem, 4vw, 2.75rem) auto .5rem;
+	padding: clamp(1.1rem, 2.6vw, 1.5rem) clamp(1.25rem, 3vw, 2rem);
+	border-left: 3px solid var(--about-accent);
+	border-radius: 0 12px 12px 0;
+	background: var(--about-panel);
+	text-align: left;
+}
+
+#message .about-page .about-philosophy-quote p {
+	margin: 0;
+	color: var(--about-heading);
+	font-size: clamp(1.05rem, 2vw, 1.2rem);
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+#message .about-page .about-philosophy-quote p + p {
+	margin-top: .45rem;
+}
+
+.about-philosophy-quote strong {
+	color: var(--about-accent);
+}
+
+.about-philosophy-quote footer {
+	margin-top: .75rem;
+	font-size: .95rem;
+}
+
 .about-resources {
 	margin-top: 1.25rem;
 	text-align: center;
