@@ -82,7 +82,7 @@ $woloExamples = [
 
 		<blockquote class='about-philosophy-quote'>
 			<p>&ldquo;Meet me at the park at five.&rdquo; The time is clear. But <strong>where</strong> in the park?</p>
-			<p>Wolo Code makes saying &lsquo;<strong>where</strong>&rsquo; as easy as saying &lsquo;<strong>when</strong>&rsquo;</p>
+			<p>Wolo Code makes saying <strong>where</strong> as easy as saying <strong>when</strong></p>
 		</blockquote>
 
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>

@@ -1372,8 +1372,7 @@ html.dark-mode #location_qr .about-media-frame {
 	box-sizing: border-box;
 	width: min(100%, 860px);
 	margin: 0 auto clamp(1.5rem, 3vw, 2rem);
-	padding-top: clamp(1rem, 2vw, 1.5rem);
-	border-top: 1px solid var(--about-border);
+	padding: clamp(1.25rem, 2.5vw, 1.75rem) 0;
 	text-align: center;
 }
 
