@@ -1326,25 +1326,32 @@ html.dark-mode #message > .about-page {
 	background: var(--about-surface);
 	isolation: isolate;
 	color-scheme: light;
+	container-type: inline-size;
 }
 
 html.dark-mode #location_qr .about-media-frame {
 	color-scheme: dark;
 }
 
-#location_qr .about-media-frame {
-	container-type: inline-size;
+.about-media-link {
+	display: block;
+	border-radius: calc(38cqw / 12);
 }
 
 /* Match the screen rectangle and centered stroke in app-sample.svg (1200 × 626). */
-#location_qr .about-media-frame img {
+#location_qr .about-media-link {
 	width: 83%;
 	height: 48cqw;
 	margin: calc(28cqw / 12) auto calc(22cqw / 12);
-	object-fit: contain;
 	background: white;
-	border-radius: calc(38cqw / 12);
 	box-shadow: 0 0 0 calc(2.5cqw / 12) #cbdbe1;
+}
+
+#location_qr .about-media-link img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	border-radius: inherit;
 }
 
 .about-media-frame img {
