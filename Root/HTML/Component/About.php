@@ -41,10 +41,10 @@ $woloExamples = [
 		<figure class='about-gates'>
 			<div class='about-garden'>
 				<img src='/about/lalbagh-gates.jpg' width='1774' height='887' fetchpriority='high'
-					alt='Lalbagh Botanical Garden in Bengaluru has four gates. Glass House path: leopard lotus guitar. West Gate: leg liquid plant.'>
+					alt='Lalbagh Botanical Garden in Bengaluru has four gates. Glass House path: leopard lotus guitar. West Gate: lemon list banana.'>
 				<input type='checkbox' class='about-garden-pause' aria-label='Pause Lalbagh animation'>
 				<span class="about-garden-location" aria-hidden="true">Lalbagh Botanical Garden, Bengaluru</span>
-				<?php foreach (['glass' => ['leopard', 'lotus', 'guitar'], 'west' => ['leg', 'liquid', 'plant']] as $spot => $words) { ?>
+				<?php foreach (['glass' => ['leopard', 'lotus', 'guitar'], 'west' => ['lemon', 'list', 'banana']] as $spot => $words) { ?>
 					<div class='about-spot about-spot-<?=$spot?>' aria-hidden='true' translate='no'>
 						<span class='about-spot-code'>
 							<span><span class="about-spot-slash">\</span> Bengaluru</span>
