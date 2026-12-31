@@ -1377,9 +1377,10 @@ html.dark-mode #location_qr .about-media-frame {
 
 .about-philosophy-quote {
 	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-columns: auto auto auto;
+	justify-content: center;
 	align-items: center;
-	gap: clamp(.75rem, 2.5vw, 1.75rem);
+	gap: clamp(.65rem, 1.8vw, 1.15rem);
 	box-sizing: border-box;
 	width: min(100%, 860px);
 	margin: 0 auto clamp(1.5rem, 3vw, 2rem);

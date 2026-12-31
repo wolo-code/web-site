@@ -38,11 +38,8 @@
   <!-- Soft ambient drop shadow -->
   <ellipse cx="60" cy="107" rx="34" ry="6.5" fill="url(#clock-shadow)"/>
 
-  <!-- Subtle outer halo ring for dark-mode separation -->
-  <circle cx="60" cy="57" r="48.5" fill="#ffffff" fill-opacity="0.9"/>
-
   <!-- Chamfered teal bezel -->
-  <circle cx="60" cy="57" r="46.5" fill="url(#clock-bezel)"/>
+  <circle cx="60" cy="57" r="46.5" fill="url(#clock-bezel)" stroke="#0d3d4b" stroke-opacity="0.35" stroke-width="0.9"/>
 
   <!-- Brushed inner metal step -->
   <circle cx="60" cy="57" r="41.5" fill="url(#clock-rim-inner)"/>
