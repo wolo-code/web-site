@@ -15,13 +15,13 @@
 	</div>
 	</div>
 	<div id='header-bar'>
-	<div><span class='toggle-push-left image grow' id='menu-button'><?php includeSVG('', 'Menu_icon'); ?></span></div>
+	<div><button class='toggle-push-left image grow' id='menu-button' type='button' aria-label='Toggle menu'><?php includeSVG('', 'Menu_icon'); ?></button></div>
 	<div id='notification' class='hide'></div>
 	<div id='header-right-list'>
 		<span id='header_buttons_right'>
 			<span id='header_button'>
-				<span id='search-button' class='grow'><span class='image'><?php includeSVG('', 'Search'); ?></span></span>
-				<span id='translate-button' class='grow'><span class='image'><?php includeSVG('', 'Translate'); ?></span></span>
+				<button id='search-button' class='grow' type='button' aria-label='Search'><span class='image'><?php includeSVG('', 'Search'); ?></span></button>
+				<button id='translate-button' class='grow' type='button' aria-label='Translate'><span class='image'><?php includeSVG('', 'Translate'); ?></span></button>
 				<span id='theme-selector'>
 					<button id='darkmode-button' class='grow' type='button' aria-haspopup='menu' aria-expanded='false'>
 						<span class='theme-current-icon image' data-theme-icon='light'><?php includeSVG('', 'Light_mode'); ?></span>

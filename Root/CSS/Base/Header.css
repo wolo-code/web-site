@@ -7,6 +7,27 @@
 	margin-right: -40px;
 }
 
+#menu-button,
+#search-button,
+#translate-button {
+	appearance: none;
+	-webkit-appearance: none;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	line-height: 0;
+}
+
+#menu-button:focus-visible,
+#search-button:focus-visible,
+#translate-button:focus-visible {
+	outline: 2px solid #56b4d1;
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
 html.dark-mode #header-logo-image_codes svg path {
 	fill: #888;
 }
