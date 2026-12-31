@@ -48,10 +48,10 @@ press_release/	launch	svg
 press_release/	launch	json
 	menu
 resource/	placeholder	svg
-resource/	logo_w	png
-resource/	logo_n	png
-resource/	logo_backslash	png
-resource/	logo_fwdslash	png
+resource/	logo_w	svg
+resource/	logo_n	svg
+resource/	logo_backslash	svg
+resource/	logo_fwdslash	svg
 about/	app-sample	svg
 about/	airport	jpg
 about/	lalbagh-gates	jpg

@@ -28,14 +28,14 @@
 	<table id='logo-part-table'>
 		<tbody>
 			<tr>
-				<td><img src='/resource/logo_w.png' alt="WCode logo - isolated W part"></td>
+				<td><img src='/resource/logo_w.svg' alt="WCode logo - isolated W part"></td>
 				<td>
 					W<br>
 					&ndash;for <strong>Words</strong>
 				</td>
 			</tr>
 			<tr>
-				<td><img src='/resource/logo_n.png' alt="WCode logo - isolated N part"></td>
+				<td><img src='/resource/logo_n.svg' alt="WCode logo - isolated N part"></td>
 				<td>
 					N<br>
 					&ndash;for <strong>Nouns</strong><br>
@@ -43,14 +43,14 @@
 				</td>
 			</tr>
 			<tr>
-				<td><img src='/resource/logo_backslash.png' alt="WCode logo - isolated backslash"></td>
+				<td><img src='/resource/logo_backslash.svg' alt="WCode logo - isolated backslash"></td>
 				<td>
 					\<br>
 					&ndash;for WCodes begin with a <strong>backslash</strong>
 				</td>
 			</tr>
 			<tr>
-				<td><img src='/resource/logo_fwdslash.png' alt="WCode logo - isolated forwardslash"></td>
+				<td><img src='/resource/logo_fwdslash.svg' alt="WCode logo - isolated forwardslash"></td>
 				<td>
 					/<br>
 					&ndash;as WCodes end with a <strong>forwardslash</strong>
