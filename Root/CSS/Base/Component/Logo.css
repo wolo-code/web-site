@@ -1,5 +1,8 @@
 #logo-table {
-	width: 100%;
+	box-sizing: border-box;
+	width: 80%;
+	margin-left: 10%;
+	margin-right: 10%;
 	padding: 10px 0 8px;
 	border-spacing: 24px 12px;
 }
@@ -15,8 +18,10 @@
 }
 
 #logo-table tr.logo-primary .logo-image-cell img {
-	height: 76px;
+	height: auto;
+	max-height: 76px;
 	width: auto;
+	max-width: 100%;
 }
 
 #logo-table tr.logo-primary .logo-name-cell {
@@ -36,11 +41,14 @@
 
 @media (max-width: 600px) {
 	#logo-table {
+		width: 100%;
+		margin-left: 0;
+		margin-right: 0;
 		border-spacing: 12px 12px;
 	}
 
 	#logo-table tr.logo-primary .logo-image-cell img {
-		height: 56px;
+		max-height: 56px;
 	}
 
 	#logo-table tr.logo-part .logo-image-cell img {
