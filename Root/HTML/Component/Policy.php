@@ -13,7 +13,7 @@
 	<p>
 		While using our Site, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you.
 		Personally identifiable information may include, but is not limited to your name ("Personal Information").
-	<p>
+	</p>
 	
 	<h3>
 		2. Log Data
@@ -28,7 +28,7 @@
 		3. Communications
 	</h3>
 	<p>
-		We may use your Personal Information to contact you with newsletters, marketing or promotional materials and other information that may benifit you.
+		We may use your Personal Information to contact you with newsletters, marketing or promotional materials and other information that may benefit you.
 		You will have an option to opt out should you so choose.
 	</p>
 	

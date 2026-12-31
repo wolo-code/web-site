@@ -13,7 +13,7 @@
 		</li>
 		<li>
 			<span class='download available download-android'>
-				<a class='content-link' href='https://play.google.com/store/apps/details?id=codes.wolo.droid'><span class='image'><?php includeSVG('', 'Google-Play-badge'); ?></a>
+				<a class='content-link' href='https://play.google.com/store/apps/details?id=codes.wolo.droid'><span class='image'><?php includeSVG('', 'Google-Play-badge'); ?></span></a>
 			</span>
 		</li>
 		<li>

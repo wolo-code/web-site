@@ -26,19 +26,19 @@
 		
 		<div id='social-links' class='center'>
 			<span class='social grow'>
-				<a href='https://twitter.com/wolocode' id='site-twitter' onclick="trackOutboundLink('wolo-twitter', 'https://twitter.com/wolocode')"><span class='image'><?php includeSVG('', 'Twitter'); ?></span></a>
+				<a href='https://twitter.com/wolocode' id='site-twitter' aria-label='Wolo Code on Twitter' onclick="trackOutboundLink('wolo-twitter', 'https://twitter.com/wolocode')"><span class='image'><?php includeSVG('', 'Twitter'); ?></span></a>
 			</span>
 			<span class='social grow'>
-				<a href='https://facebook.com/wolocode' id='site-facebook' onclick="trackOutboundLink('wolo-facebook', 'https://facebook.com/wolocode')"><span class='image'><?php includeSVG('', 'Facebook'); ?></span></a>
+				<a href='https://facebook.com/wolocode' id='site-facebook' aria-label='Wolo Code on Facebook' onclick="trackOutboundLink('wolo-facebook', 'https://facebook.com/wolocode')"><span class='image'><?php includeSVG('', 'Facebook'); ?></span></a>
 			</span>
 			<span class='social grow'>
-				<a href='https://www.youtube.com/channel/UCnKSws8Lro8U9Ewtf1Xi5jg' id='site-youtube' onclick="trackOutboundLink('wolo-youtube', 'https://www.youtube.com/channel/UCnKSws8Lro8U9Ewtf1Xi5jg')"><span class='image'><?php includeSVG('', 'YouTube'); ?></span></a>
+				<a href='https://www.youtube.com/channel/UCnKSws8Lro8U9Ewtf1Xi5jg' id='site-youtube' aria-label='Wolo Code on YouTube' onclick="trackOutboundLink('wolo-youtube', 'https://www.youtube.com/channel/UCnKSws8Lro8U9Ewtf1Xi5jg')"><span class='image'><?php includeSVG('', 'YouTube'); ?></span></a>
 			</span>
 		</div>
 		
 		<div class='footer-content'>
 			<a class="content-link-gray XURL" href='/license' data-target='license' data-title='License'>&copy; <?php echo date('Y'); ?></a>
-			<a class="content-link XURL" href='/about' data-target='about' data-title='About'>Wolo</a><a class='content-link' target='_blank' href='/about'></a>
+			<a class="content-link XURL" href='/about' data-target='about' data-title='About'>Wolo</a>
 		</div>
 		
 	</div>

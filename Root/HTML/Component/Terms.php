@@ -41,7 +41,7 @@
 		4. Limitations
 	</h3>
 	<p>
-		Wolo or its suppliers will not be hold accountable for any damages that will arise with the use or inability to use the materials on Wolo’s Website, even if Wolo or an authorize representative of this Website has been notified, orally or written, of the possibility of such damage. Some jurisdiction does not allow limitations on implied warranties or limitations of liability for incidental damages, these limitations may not apply to you.
+		Wolo or its suppliers will not be held accountable for any damages that will arise with the use or inability to use the materials on Wolo’s Website, even if Wolo or an authorized representative of this Website has been notified, orally or written, of the possibility of such damage. Some jurisdictions do not allow limitations on implied warranties or limitations of liability for incidental damages, these limitations may not apply to you.
 	</p>
 
 	<h3>
@@ -69,7 +69,7 @@
 		8. Your Privacy
 	</h3>
 	<p>
-		Please read <a href='/policy' data-target='policy' class="content-link xurl">our Privacy Policy</a>.
+		Please read <a href='/policy' data-target='policy' class="content-link XURL">our Privacy Policy</a>.
 	</p>
 
 	<h3>
@@ -81,10 +81,10 @@
 	</p>
 
 	<h3>
-		7. Contact Us
+		10. Contact Us
 	</h3>
 	<p>
-		If you have any questions about this Privacy Policy, please contact us.
+		If you have any questions about these Terms of Use, please contact us.
 		<br><?php
 			require_once __DIR__ . '/../Fragment/Mail_link.php';
 			echo renderMailLink('hello', 'wolo.codes', array('id' => 'mail-link', 'class' => 'content-link', 'subject' => 'Wolo Code - Terms'));
