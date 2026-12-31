@@ -1,75 +1,86 @@
 <div id='message'>
 
 	<p>
-		Our Company 'Wolo', operates https://wolo.codes (the "Site").
-		This page informs you of our policies regarding the collection, use and disclosure of Personal Information we receive from users of the Site.
-		We use your Personal Information only for providing and improving the Site.
-		By using the Site, you agree to the collection and use of information in accordance with this policy.
+		Wolo Code operates https://wolo.codes (the "Site") and the Wolo Code web and mobile apps.
+		This page explains what information is collected, how it is used, and how it is protected when you use Wolo Code.
 	</p>
-	
+
 	<h3>
-		1. Information Collection And Use
+		1. No Account Required for Public Tools
 	</h3>
 	<p>
-		While using our Site, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you.
-		Personally identifiable information may include, but is not limited to your name ("Personal Information").
+		You can search, encode, decode, view maps, and share Wolo Codes without signing in.
+		Wolo Code does not require an account to use its core location tools.
 	</p>
-	
+
 	<h3>
-		2. Log Data
+		2. Optional Sign-In &amp; Personal Information
 	</h3>
 	<p>
-		Like many site operators, we collect information that your browser sends whenever you visit our Site ("Log Data").
-		This Log Data may include information such as your computer's Internet Protocol ("IP") address, browser type, browser version, the pages of our Site that you visit, the time and date of your visit, the time spent on those pages and other statistics.
-		In addition, we may use third party services such as Google Analytics that collect, monitor and analyze this.
+		Signing in with Google or Facebook is optional and is used only for account features such as viewing your profile in the app or saving and opening your saved Wolo Code addresses.
+		When you sign in, Wolo Code requests only basic profile information (your name and email address) to identify your account and associate saved addresses with you.
 	</p>
-	
+	<p>
+		Wolo Code does <strong>not</strong> request access to read your Gmail, contacts, calendar, Drive files, Facebook posts, friends list, messages, or other unrelated Google or Facebook data.
+	</p>
+
 	<h3>
-		3. Communications
+		3. On-Device Storage &amp; Offline Support
 	</h3>
 	<p>
-		We may use your Personal Information to contact you with newsletters, marketing or promotional materials and other information that may benefit you.
-		You will have an option to opt out should you so choose.
+		To support offline use and site preferences, your browser or device may store data locally, including the app shell, public word list, cached city data, recent map tiles, queued address saves made while offline, and your selected theme (Light, Dark, or System).
+		Queued saves are uploaded only when you are signed in and back online.
 	</p>
-	
+
 	<h3>
-		4. Cookies
+		4. Log Data &amp; Analytics
 	</h3>
 	<p>
-		Cookies are files with small amount of data, which may include an anonymous unique identifier.
-		Cookies are sent to your browser from a web site and stored on your computer's hard drive.
-		Like many sites, we use "cookies" to collect information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
-		However, if you do not accept cookies, you may not be able to use some portions of our Site.
+		When you visit the Site, standard log information sent by your browser (such as IP address, browser type and version, pages visited, timestamps, and diagnostic error reports) may be recorded.
+		We may use third-party services such as Google Analytics and Sentry to monitor reliability, understand aggregate usage, and improve Wolo Code.
 	</p>
-	
+
 	<h3>
-		5. Security
+		5. Cookies
 	</h3>
 	<p>
-		The security of your Personal Information is important to us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While we strive to
-		use commercially acceptable means to protect your Personal Information, we cannot guarantee its absolute security.
+		The Site and its service providers may use cookies or similar browser storage to maintain preferences, support optional sign-in sessions, and collect aggregate analytics.
+		You can instruct your browser to refuse cookies or alert you when cookies are sent, though some features such as sign-in may not work without them.
 	</p>
-	
+
 	<h3>
-		6. Changes To This Privacy Policy
+		6. Security
 	</h3>
 	<p>
-		This Privacy Policy is effective as of (15th of May 2020) and will remain in effect except with respect to any changes in its provisions in the future, which will be in effect immediately after being posted on this page.
-		We reserve the right to update or change our Privacy Policy at any time and you should check this Privacy Policy periodically. Your continued use of the Service after we post any modifications to the
-		Privacy Policy on this page will constitute your acknowledgment of the modifications and your consent to abide and be bound by the modified Privacy Policy.
-		If we make any material changes to this Privacy Policy, we will notify you either through the email address you have provided us, or by placing a prominent notice on our website.
+		Protecting your information is important to us. We use commercially reasonable measures to protect data in transit and at rest, though no method of transmission over the Internet or electronic storage is 100% secure.
 	</p>
-	
+
 	<h3>
-		7. Contact Us
+		7. Data Deletion
 	</h3>
 	<p>
-		If you have any questions about this Privacy Policy, please contact us.
+		You can request deletion of your account and associated saved data at any time.
+		See the <a href='/data_deletion' data-target='data_deletion' class='content-link XURL'>User data deletion</a> page for instructions and our 7-day deletion timeline.
+	</p>
+
+	<h3>
+		8. Changes To This Privacy Policy
+	</h3>
+	<p>
+		This Privacy Policy is effective as of December 31, 2026 and remains in effect except with respect to any future changes, which take effect when posted on this page.
+		If we make material changes, we will post a notice on the Site or notify signed-in users using their provided email address.
+	</p>
+
+	<h3>
+		9. Contact Us
+	</h3>
+	<p>
+		If you have any questions about this Privacy Policy, please contact us:
 		<br><?php
 			require_once __DIR__ . '/../Fragment/Mail_link.php';
 			echo renderMailLink('hello', 'wolo.codes', array('id' => 'mail-link', 'class' => 'content-link', 'subject' => 'Wolo Code - Privacy'));
 		?>
 	</p>
-	
+
 	<?php require('../HTML/Fragment/Component_bottom_nav.php') ?>
 </div>
