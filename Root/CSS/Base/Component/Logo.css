@@ -1,14 +1,23 @@
 #logo-table {
 	box-sizing: border-box;
-	width: 80%;
-	margin-left: 10%;
-	margin-right: 10%;
+	width: auto;
+	max-width: 80%;
+	margin: 0 auto;
 	padding: 10px 0 8px;
-	border-spacing: 24px 12px;
+	border-collapse: separate;
+	border-spacing: 0 12px;
 }
 
 #logo-table td {
 	vertical-align: middle;
+}
+
+#logo-table .logo-image-cell {
+	padding-right: 28px;
+}
+
+#logo-table .logo-name-cell {
+	padding-right: 16px;
 }
 
 #logo-table .logo-image-cell img {
@@ -35,6 +44,7 @@
 }
 
 #logo-table .logo-link-cell {
+	width: 1%;
 	white-space: nowrap;
 	text-align: right;
 }
@@ -42,9 +52,17 @@
 @media (max-width: 600px) {
 	#logo-table {
 		width: 100%;
-		margin-left: 0;
-		margin-right: 0;
-		border-spacing: 12px 12px;
+		max-width: 100%;
+		margin: 0;
+		border-spacing: 0 12px;
+	}
+
+	#logo-table .logo-image-cell {
+		padding-right: 12px;
+	}
+
+	#logo-table .logo-name-cell {
+		padding-right: 10px;
 	}
 
 	#logo-table tr.logo-primary .logo-image-cell img {
