@@ -1,0 +1,183 @@
+.philosophy-page {
+	--ink: #163f4b;
+	--accent: #176b77;
+	--rule: #d6e6e7;
+	--sky: #e9f6f6;
+	--hills: #badecf;
+	--bank: #71b6a4;
+	--water: #97d4de;
+	--art-bg: #e9f6f6;
+	--bird: #387981;
+	--bank-fg: #27837e;
+	--bridge: #14515a;
+	--hill-fg: #206b68;
+	--tree-near: #164e54;
+	width: min(100%, 1040px);
+	box-sizing: border-box;
+	margin: 0 auto 2rem;
+	padding: 0 clamp(12px, 2vw, 20px);
+	font: 1.0625rem/1.55 system-ui, sans-serif;
+	color: #40565d;
+}
+html.dark-mode .philosophy-page {
+	--ink: #e5f3f7;
+	--accent: #92dedb;
+	--rule: #374b57;
+	--sky: #18333f;
+	--hills: #335e60;
+	--bank: #428479;
+	--water: #357789;
+	--art-bg: #cfe3e5;
+	--bird: #8fc7c9;
+	--bank-fg: #2f968d;
+	--bridge: #76b8b6;
+	--hill-fg: #237470;
+	--tree-near: #5aa39e;
+	color: #d0d9df;
+}
+.philosophy-intro {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-radius: 20px;
+	background: var(--sky);
+	padding: clamp(26px, 5vw, 48px);
+}
+.philosophy-intro svg {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 48%;
+	z-index: -1;
+}
+#content .philosophy-page h2 {
+	font-family: inherit;
+	color: var(--ink) !important;
+	letter-spacing: -.025em;
+	line-height: 1.16;
+	margin: 0;
+	padding: 0;
+	text-wrap: balance;
+}
+#content .philosophy-intro h2 {
+	font-size: clamp(2rem, 4.6vw, 3.25rem);
+	letter-spacing: -.04em;
+	line-height: 1.06;
+	max-width: 55%;
+}
+#content .philosophy-page p {
+	margin: 0;
+	padding: 0;
+	text-wrap: pretty;
+}
+#content .philosophy-intro p {
+	margin-top: 1rem;
+	max-width: 51%;
+	font-size: 1.125rem;
+}
+#content .philosophy-intro strong {
+	color: var(--accent) !important;
+}
+.philosophy-principles {
+	counter-reset: principle;
+	margin: 1rem clamp(0px, 2vw, 24px);
+}
+.philosophy-principle {
+	display: grid;
+	grid-template-columns: 1.7rem 25% 1fr min(11%, 104px);
+	align-items: start;
+	gap: 1rem;
+	padding: 1.85rem 0;
+}
+.philosophy-art {
+	width: 100%;
+	align-self: center;
+	fill: #15535c;
+	background: radial-gradient(circle, var(--art-bg) 69%, transparent 70%);
+}
+.philosophy-principle + .philosophy-principle {
+	border-top: 1px solid var(--rule);
+}
+.philosophy-principle::before {
+	counter-increment: principle;
+	content: counter(principle, decimal-leading-zero);
+	color: var(--accent);
+	font: 600 .875rem/1.75rem ui-monospace, monospace;
+	letter-spacing: .06em;
+}
+#content .philosophy-principle h2 {
+	font-size: 1.45rem;
+	font-weight: 650;
+}
+.philosophy-page a.content-link {
+	color: var(--accent) !important;
+	text-decoration: underline;
+	text-underline-offset: .18em;
+	font-weight: 550;
+}
+.philosophy-page a.content-link[href^="http"]::after {
+	content: "\2197" / "";
+	display: inline-block;
+	margin-left: .18em;
+	font-size: .85em;
+	line-height: 1;
+	text-decoration: none;
+}
+.philosophy-page a:hover {
+	text-decoration-thickness: 2px;
+}
+.philosophy-page a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+#content .philosophy-page .philosophy-pledge {
+	padding: clamp(28px, 5vw, 48px) 16px;
+	background: #153f49;
+	border-radius: 20px;
+	text-align: center;
+	color: #fff;
+	font-size: clamp(1.35rem, 3.3vw, 2rem);
+	font-weight: 650;
+	line-height: 1.3;
+	letter-spacing: -.025em;
+	text-wrap: balance;
+}
+.philosophy-pledge span {
+	display: block;
+	color: #a5e6da;
+}
+@media (max-width: 850px) {
+	.philosophy-intro {
+		padding: 26px 22px 0;
+	}
+	#content .philosophy-intro h2,
+	#content .philosophy-intro p {
+		max-width: none;
+	}
+	.philosophy-intro svg {
+		display: block;
+		position: static;
+		width: min(100% + 44px, 360px);
+		max-width: none;
+		margin: 0 -22px 0 auto;
+	}
+	.philosophy-principle {
+		grid-template-columns: 1.5rem 1fr clamp(48px, 14vw, 76px);
+		align-items: center;
+		gap: .6rem;
+		padding: 1.4rem 0;
+	}
+	.philosophy-principle p {
+		grid-column: 1 / -1;
+	}
+	.philosophy-art {
+		grid-area: 1 / 3;
+	}
+}
+@media (max-width: 480px) {
+	.philosophy-principles { margin-inline: 0; }
+	.philosophy-page, #content .philosophy-intro p { font-size: 1rem; }
+	.philosophy-intro { padding-inline: 16px; }
+	.philosophy-intro svg { width: min(100% + 32px, 360px); margin-inline-end: -16px; }
+	#content .philosophy-page .philosophy-pledge { font-size: clamp(1rem, 5vw, 1.35rem); }
+}
