@@ -1,0 +1,50 @@
+#logo-table {
+	width: 100%;
+	padding: 10px 0 8px;
+	border-spacing: 24px 12px;
+}
+
+#logo-table td {
+	vertical-align: middle;
+}
+
+#logo-table .logo-image-cell img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+#logo-table tr.logo-primary .logo-image-cell img {
+	height: 76px;
+	width: auto;
+}
+
+#logo-table tr.logo-primary .logo-name-cell {
+	font-size: 1.2em;
+	font-weight: 600;
+}
+
+#logo-table tr.logo-part .logo-image-cell img {
+	width: 84px;
+	height: 84px;
+}
+
+#logo-table .logo-link-cell {
+	white-space: nowrap;
+	text-align: right;
+}
+
+@media (max-width: 600px) {
+	#logo-table {
+		border-spacing: 12px 12px;
+	}
+
+	#logo-table tr.logo-primary .logo-image-cell img {
+		height: 56px;
+	}
+
+	#logo-table tr.logo-part .logo-image-cell img {
+		width: 64px;
+		height: 64px;
+	}
+}
