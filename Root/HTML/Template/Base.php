@@ -8,7 +8,6 @@
 	<meta name='author' content="<?php echo $config['author'] ?>" >
 	<meta name='viewport' content="width=device-width, initial-scale=1.0, viewport-fit=cover" >
 	<meta name='format-detection' content='telephone=no'>
-	<?php require '../HTML/Fragment/Google_Plus_Meta.php' ?>
 	<?php require '../HTML/Fragment/OG_Meta.php' ?>
 	<?php require '../HTML/Fragment/FB_Meta.php' ?>
 	<?php require '../HTML/Fragment/Twitter_Meta.php' ?>
@@ -23,8 +22,6 @@
 		require '../JS/Fragment/GA_track.js'; ?>
 		<script <?php require '../JS/Fragment/Sentry_version.php' ?>></script>
 		<script>if (typeof Sentry !== 'undefined') {<?php require '../JS/Fragment/Sentry_exec.php' ?>}</script>
-		<script src='//apis.google.com/js/platform.js' async defer></script>
-		<script src='//platform.twitter.com/widgets.js' async></script>
 <?php	}
 	require '../JS/Fragment/JS.php';
 	require '../JS/Fragment/GTranslate.php';
