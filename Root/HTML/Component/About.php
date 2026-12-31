@@ -81,8 +81,12 @@ $woloExamples = [
 		</figure>
 
 		<blockquote class='about-philosophy-quote'>
-			<p>&ldquo;Meet me at the park at five&rdquo; – the time is <strong>clear</strong>.</p>
-			<p>Wolo Code makes saying <strong>where</strong> as easy as saying <strong>when</strong></p>
+			<img class='about-philosophy-icon about-philosophy-clock' src='/about/philosophy-clock.svg' width='96' height='96' loading='lazy' alt=''>
+			<div class='about-philosophy-text'>
+				<p>&ldquo;Meet me at the park at five&rdquo; – the time is <strong>clear</strong>.</p>
+				<p>Wolo Code makes saying <strong>where</strong> as easy as saying <strong>when</strong></p>
+			</div>
+			<img class='about-philosophy-icon about-philosophy-pin' src='/about/philosophy-pin.svg' width='96' height='96' loading='lazy' alt=''>
 		</blockquote>
 
 		<section id='location_solution_description' class='about-intro pagebreak' aria-labelledby='about-intro-heading'>

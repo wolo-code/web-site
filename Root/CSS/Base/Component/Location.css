@@ -1376,11 +1376,43 @@ html.dark-mode #location_qr .about-media-frame {
 }
 
 .about-philosophy-quote {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: clamp(.75rem, 2.5vw, 1.75rem);
 	box-sizing: border-box;
 	width: min(100%, 860px);
 	margin: 0 auto clamp(1.5rem, 3vw, 2rem);
 	padding: clamp(1.25rem, 2.5vw, 1.75rem) 0;
 	text-align: center;
+}
+
+.about-philosophy-icon {
+	display: block;
+	width: clamp(64px, 9vw, 96px);
+	height: auto;
+	flex-shrink: 0;
+}
+
+.about-philosophy-text {
+	min-width: 0;
+}
+
+@media (max-width: 600px) {
+	.about-philosophy-quote {
+		grid-template-columns: repeat(2, auto);
+		justify-content: center;
+		gap: .75rem 1.5rem;
+	}
+
+	.about-philosophy-text {
+		grid-column: 1 / -1;
+		order: -1;
+	}
+
+	.about-philosophy-icon {
+		width: 72px;
+	}
 }
 
 #message .about-page .about-philosophy-quote p {

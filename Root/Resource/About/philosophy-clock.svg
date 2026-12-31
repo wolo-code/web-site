@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+  <title>Clock showing five o'clock</title>
+  <defs>
+    <radialGradient id="clock-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f3240" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#0f3240" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0f3240" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="clock-bezel" x1="18%" y1="8%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#89cde0"/>
+      <stop offset="35%" stop-color="#3595b0"/>
+      <stop offset="78%" stop-color="#14637a"/>
+      <stop offset="100%" stop-color="#0f4758"/>
+    </linearGradient>
+    <linearGradient id="clock-rim-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d5ebf2"/>
+      <stop offset="50%" stop-color="#f7fbfc"/>
+      <stop offset="100%" stop-color="#b8d5df"/>
+    </linearGradient>
+    <radialGradient id="clock-face" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#f1f7f9"/>
+      <stop offset="100%" stop-color="#dceaf0"/>
+    </radialGradient>
+    <linearGradient id="clock-glass" x1="15%" y1="5%" x2="65%" y2="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="hand-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.1" flood-color="#0d2c36" flood-opacity="0.22"/>
+    </filter>
+    <clipPath id="clock-face-clip">
+      <circle cx="60" cy="57" r="39.5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft ambient drop shadow -->
+  <ellipse cx="60" cy="107" rx="34" ry="6.5" fill="url(#clock-shadow)"/>
+
+  <!-- Subtle outer halo ring for dark-mode separation -->
+  <circle cx="60" cy="57" r="48.5" fill="#ffffff" fill-opacity="0.9"/>
+
+  <!-- Chamfered teal bezel -->
+  <circle cx="60" cy="57" r="46.5" fill="url(#clock-bezel)"/>
+
+  <!-- Brushed inner metal step -->
+  <circle cx="60" cy="57" r="41.5" fill="url(#clock-rim-inner)"/>
+
+  <!-- Recessed dial face -->
+  <circle cx="60" cy="57" r="39.5" fill="url(#clock-face)"/>
+
+  <!-- Subtle sector shading from 12 to 5 o'clock -->
+  <path d="M60 57 L60 22 A35 35 0 0 1 77.5 87.31 Z" fill="#177b96" fill-opacity="0.08"/>
+
+  <!-- Delicate inner track ring -->
+  <circle cx="60" cy="57" r="33.5" fill="none" stroke="#c3dbe4" stroke-width="0.75"/>
+
+  <!-- Hour indices -->
+  <g stroke-linecap="round">
+    <!-- Minor ticks -->
+    <line x1="76.5" y1="28.42" x2="74.75" y2="31.45" stroke="#85a6b3" stroke-width="1.6"/>
+    <line x1="88.58" y1="40.5" x2="85.55" y2="42.25" stroke="#85a6b3" stroke-width="1.6"/>
+    <line x1="88.58" y1="73.5" x2="85.55" y2="71.75" stroke="#85a6b3" stroke-width="1.6"/>
+    <line x1="43.5" y1="85.58" x2="45.25" y2="82.55" stroke="#85a6b3" stroke-width="1.6"/>
+    <line x1="31.42" y1="73.5" x2="34.45" y2="71.75" stroke="#85a6b3" stroke-width="1.6"/>
+    <line x1="31.42" y1="40.5" x2="34.45" y2="42.25" stroke="#85a6b3" stroke-width="1.6"/>
+    <line x1="43.5" y1="28.42" x2="45.25" y2="31.45" stroke="#85a6b3" stroke-width="1.6"/>
+
+    <!-- Cardinal markers (12, 3, 6, 9) -->
+    <line x1="60" y1="22.8" x2="60" y2="28.4" stroke="#163a47" stroke-width="2.6"/>
+    <line x1="94.2" y1="57" x2="88.6" y2="57" stroke="#163a47" stroke-width="2.4"/>
+    <line x1="60" y1="91.2" x2="60" y2="85.6" stroke="#163a47" stroke-width="2.4"/>
+    <line x1="25.8" y1="57" x2="31.4" y2="57" stroke="#163a47" stroke-width="2.4"/>
+
+    <!-- Emphasized 5 o'clock marker -->
+    <line x1="77.1" y1="86.62" x2="74.3" y2="81.77" stroke="#087b73" stroke-width="3"/>
+    <circle cx="78.8" cy="89.56" r="1.35" fill="#087b73"/>
+  </g>
+
+  <!-- Clock hands set to 5:00 -->
+  <g filter="url(#hand-shadow)">
+    <!-- Minute hand (12 o'clock) -->
+    <path d="M58.45 61 L59.1 29.8 Q60 27.6 60.9 29.8 L61.55 61 Q60 63 58.45 61 Z" fill="#123742"/>
+    <!-- Hour hand (5 o'clock = 150°) -->
+    <g transform="rotate(150 60 57)">
+      <path d="M57.9 62 L58.65 37.8 Q60 35.4 61.35 37.8 L62.1 62 Q60 64.2 57.9 62 Z" fill="#087b73"/>
+    </g>
+    <!-- Layered center cap -->
+    <circle cx="60" cy="57" r="4.6" fill="#123742"/>
+    <circle cx="60" cy="57" r="2.7" fill="#69b7cf"/>
+    <circle cx="60" cy="57" r="1.2" fill="#fff9ed"/>
+  </g>
+
+  <!-- Subtle curved crystal sheen -->
+  <g clip-path="url(#clock-face-clip)">
+    <path d="M16 48 Q46 14 104 34 L104 12 L16 12 Z" fill="url(#clock-glass)"/>
+  </g>
+</svg>
